@@ -42,6 +42,7 @@ export default function BlogCard({
             fallbackKey={`blog:${post.slug}`}
             alt={post.title}
             loading="lazy"
+            pictureClassName="block w-full h-full"
             className={`w-full h-full object-cover ${
               animationsEnabled
                 ? "transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"

@@ -109,6 +109,7 @@ export default function HeroSection({
             alt={section.heading || "Hero portrait"}
             loading="eager"
             fetchPriority="high"
+            pictureClassName="block w-full h-full"
             className={`w-full h-full object-cover object-center transition-opacity duration-300 ${
               motionOn && fluidReady ? "opacity-0" : "opacity-80"
             }`}

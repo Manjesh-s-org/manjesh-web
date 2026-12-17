@@ -145,6 +145,7 @@ export default function ClientMarqueeSection({
                           mobileSizes="120px"
                           fallbackKey={`client:${logo.name}`}
                           alt={logo.alt_text || logo.name}
+                          pictureClassName="block h-full"
                           className="h-full w-auto object-contain"
                         />
                       ) : (
@@ -189,7 +190,8 @@ export default function ClientMarqueeSection({
                 mobileSizes="56px"
                 fallbackKey="section:intro"
                 alt={introSection.heading || "Author"}
-                className="w-14 h-14 rounded-full object-cover grayscale shrink-0"
+                pictureClassName="block w-14 h-14 shrink-0"
+                className="w-14 h-14 rounded-full object-cover grayscale"
               />
               <div>
                 <p className="font-display text-[22px] lg:text-[26px] font-semibold uppercase leading-[1.1em] tracking-[-0.04em]">

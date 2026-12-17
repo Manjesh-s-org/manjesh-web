@@ -25,6 +25,7 @@ export default function BrandMark({
         mobileSizes="140px"
         alt={settings.site_name}
         loading="eager"
+        pictureClassName="inline-flex items-center"
         className={`${
           variant === "header"
             ? "h-[44px] lg:h-[clamp(40px,3.63vw,53px)] lg:mt-[6px]"

@@ -37,7 +37,8 @@ function ProjectCardBody({ project }: { project: ProjectItem }) {
         alt={project.title}
         loading="lazy"
         draggable={false}
-        className="absolute inset-0 h-full w-full object-cover"
+        pictureClassName="absolute inset-0 block h-full w-full"
+        className="h-full w-full object-cover"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-[#0f0f0f]/55 via-transparent to-[#0f0f0f]/20" />
 

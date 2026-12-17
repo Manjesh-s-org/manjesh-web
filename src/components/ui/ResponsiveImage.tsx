@@ -37,7 +37,7 @@ export default function ResponsiveImage({
   desktopSizes = "100vw",
   mobileSizes = "100vw",
   className = "",
-  pictureClassName = "contents",
+  pictureClassName = "block",
   loading = "lazy",
   decoding = "async",
   fetchPriority,

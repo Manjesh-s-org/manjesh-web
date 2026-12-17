@@ -149,7 +149,7 @@ export default function ContactCtaSection({
                 required
                 value={company}
                 onChange={(e) => setCompany(e.target.value)}
-                placeholder="Framer"
+                placeholder="Acme Studio"
                 className="w-full bg-transparent border border-[#0f0f0f] p-[12px] font-body text-[18px] leading-[1.2em] text-[#0f0f0f] placeholder:text-[#0f0f0f]/50 rounded-none focus:outline-none focus:shadow-[2px_2px_0px_0px_#0f0f0f] transition-shadow"
               />
             </div>
@@ -167,7 +167,7 @@ export default function ContactCtaSection({
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="jane@framer.com"
+                placeholder="jane@studio.com"
                 className="w-full bg-transparent border border-[#0f0f0f] p-[12px] font-body text-[18px] leading-[1.2em] text-[#0f0f0f] placeholder:text-[#0f0f0f]/50 rounded-none focus:outline-none focus:shadow-[2px_2px_0px_0px_#0f0f0f] transition-shadow"
               />
             </div>

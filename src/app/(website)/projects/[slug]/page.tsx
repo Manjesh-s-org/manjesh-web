@@ -49,20 +49,23 @@ async function ProjectDetailContent({
     <main className="flex-1 bg-[var(--canvas-dark,#0f0f0f)] text-[var(--surface-light,#dbdbd7)]">
       {/* Hero */}
       <section className="relative min-h-[75vh] lg:min-h-[90vh] flex flex-col justify-between overflow-hidden">
-        <ResponsiveImage
-          desktopUrl={project.hero_image_url || project.thumbnail_url}
-          mobileUrl={project.mobile_hero_image_url || project.mobile_thumbnail_url}
-          desktopWidth={1920}
-          mobileWidth={1080}
-          desktopSizes="100vw"
-          mobileSizes="100vw"
-          fallbackKey={`project:${project.slug}`}
-          alt={project.title}
-          loading="eager"
-          fetchPriority="high"
-          className="absolute inset-0 w-full h-full object-cover opacity-75"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0f0f0f] via-[#0f0f0f]/30 to-[#0f0f0f]/60" />
+        <div className="absolute inset-0 z-0 overflow-hidden">
+          <ResponsiveImage
+            desktopUrl={project.hero_image_url || project.thumbnail_url}
+            mobileUrl={project.mobile_hero_image_url || project.mobile_thumbnail_url}
+            desktopWidth={1920}
+            mobileWidth={1080}
+            desktopSizes="100vw"
+            mobileSizes="100vw"
+            fallbackKey={`project:${project.slug}`}
+            alt={project.title}
+            loading="eager"
+            fetchPriority="high"
+            pictureClassName="block w-full h-full"
+            className="w-full h-full object-cover opacity-75"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0f0f0f] via-[#0f0f0f]/30 to-[#0f0f0f]/60" />
+        </div>
 
         <div className="relative z-20">
           <SiteHeader
@@ -117,17 +120,29 @@ async function ProjectDetailContent({
               </p>
             </div>
           )}
-          {project.external_cta_label && project.external_cta_url && (
-            <a
-              href={project.external_cta_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-[#d9ff1c] text-[#0f0f0f] font-display text-[18px] font-semibold uppercase px-5 py-3"
-            >
-              {project.external_cta_label}
-              <ArrowUpRight className="w-5 h-5" />
-            </a>
-          )}
+          {project.external_cta_label &&
+            project.external_cta_url &&
+            !project.external_cta_url.toLowerCase().includes("framer.website") && (
+              project.external_cta_url.startsWith("/") ? (
+                <Link
+                  href={project.external_cta_url}
+                  className="inline-flex items-center gap-2 bg-[#d9ff1c] text-[#0f0f0f] font-display text-[18px] font-semibold uppercase px-5 py-3"
+                >
+                  {project.external_cta_label}
+                  <ArrowUpRight className="w-5 h-5" />
+                </Link>
+              ) : (
+                <a
+                  href={project.external_cta_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 bg-[#d9ff1c] text-[#0f0f0f] font-display text-[18px] font-semibold uppercase px-5 py-3"
+                >
+                  {project.external_cta_label}
+                  <ArrowUpRight className="w-5 h-5" />
+                </a>
+              )
+            )}
         </div>
       </section>
 
@@ -161,6 +176,7 @@ async function ProjectDetailContent({
                   fallbackKey={`project:${project.slug}`}
                   alt={m.caption || project.title}
                   loading="lazy"
+                  pictureClassName="block w-full h-full"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -206,6 +222,7 @@ async function ProjectDetailContent({
                   fallbackKey={`project:${p.slug}`}
                   alt={p.title}
                   loading="lazy"
+                  pictureClassName="block w-full h-full"
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0f0f0f]/85 via-transparent to-transparent" />
