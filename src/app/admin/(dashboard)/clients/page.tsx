@@ -43,6 +43,18 @@ export default function AdminClientsPage() {
           label: "Client Logo Image",
           type: "image",
           required: false,
+          spec: {
+            dimensions: "320 × 80 px",
+            ratio: "4:1 wide logo",
+            formats: "SVG / transparent PNG",
+            note: "Dark monochrome mark on transparent background (shown at 40px height on light strip).",
+          },
+          mobileSpec: {
+            dimensions: "240 × 64 px",
+            ratio: "compact mark",
+            formats: "SVG / transparent PNG",
+            note: "Optional compact logo mark for mobile marquee (32px height).",
+          },
           helpText: "Optional. Leave blank to render the client name as text.",
           mobileHelpText: "Optional compact/mobile logo (<1024px). Reuses desktop logo if blank.",
         },

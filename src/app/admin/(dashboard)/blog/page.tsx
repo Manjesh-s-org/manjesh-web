@@ -52,6 +52,18 @@ export default function AdminBlogPage() {
           mobileKey: "mobile_cover_image_url",
           label: "Article Cover Image",
           type: "image",
+          spec: {
+            dimensions: "1200 × 1350 px",
+            ratio: "8:9 near-square portrait",
+            formats: "JPG / WebP",
+            note: "Used in blog grid cards (1:1.05) and article sidebar (4:4.5).",
+          },
+          mobileSpec: {
+            dimensions: "900 × 945 px",
+            ratio: "1:1.05 portrait",
+            formats: "JPG / WebP",
+            note: "Optional compact crop for mobile blog cards & article header (<1024px).",
+          },
           mobileHelpText: "Optional (<1024px) for blog cards and article view on mobile.",
         },
         { key: "author_name", label: "Author Name", type: "text", required: true },

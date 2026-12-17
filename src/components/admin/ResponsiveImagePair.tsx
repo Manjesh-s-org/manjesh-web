@@ -1,7 +1,7 @@
 "use client";
 
 import { Monitor, Smartphone } from "lucide-react";
-import ImageUploadField from "@/components/admin/ImageUploadField";
+import ImageUploadField, { type ImageSpec } from "@/components/admin/ImageUploadField";
 
 /**
  * Paired Desktop + Mobile image uploader for the Admin Studio.
@@ -18,6 +18,8 @@ export default function ResponsiveImagePair({
   mobilePlaceholder = "Optional mobile image URL...",
   desktopHelpText,
   mobileHelpText = "Optional (<1024px). Automatically reuses the desktop image optimized for mobile if blank.",
+  desktopSpec,
+  mobileSpec,
 }: {
   label: string;
   desktopValue: string;
@@ -29,6 +31,8 @@ export default function ResponsiveImagePair({
   mobilePlaceholder?: string;
   desktopHelpText?: string;
   mobileHelpText?: string;
+  desktopSpec?: ImageSpec;
+  mobileSpec?: ImageSpec;
 }) {
   const hasMobile = Boolean(mobileValue.trim());
 
@@ -62,6 +66,7 @@ export default function ResponsiveImagePair({
             value={desktopValue}
             required={desktopRequired}
             placeholder={desktopPlaceholder}
+            spec={desktopSpec}
             onChange={onDesktopChange}
           />
           {desktopHelpText && (
@@ -79,6 +84,7 @@ export default function ResponsiveImagePair({
             value={mobileValue}
             required={false}
             placeholder={mobilePlaceholder}
+            spec={mobileSpec}
             onChange={onMobileChange}
           />
           {mobileHelpText && (

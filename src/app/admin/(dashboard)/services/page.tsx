@@ -51,6 +51,18 @@ export default function AdminServicesPage() {
           label: "Editorial Service Image",
           type: "image",
           required: true,
+          spec: {
+            dimensions: "900 × 1350 px",
+            ratio: "2:3 tall portrait",
+            formats: "JPG / PNG / WebP",
+            note: "Full-height left panel in desktop horizontal services scroll.",
+          },
+          mobileSpec: {
+            dimensions: "900 × 1125 px",
+            ratio: "4:5 portrait",
+            formats: "JPG / PNG / WebP",
+            note: "Full-width top image above each stacked service card on mobile (<1024px).",
+          },
           mobileHelpText: "Optional (<1024px) for stacked mobile service cards. Falls back to desktop image if blank.",
         },
         { key: "features", label: "Feature Pills (comma-separated)", type: "tags" },

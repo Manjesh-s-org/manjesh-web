@@ -89,6 +89,18 @@ export default function AdminSettingsPage() {
             label="Custom Brand Logo (Optional, overrides monogram)"
             desktopValue={String(form.logo_url ?? "")}
             mobileValue={String(form.mobile_logo_url ?? "")}
+            desktopSpec={{
+              dimensions: "320 × 106 px",
+              ratio: "approx 3:1 or vector",
+              formats: "SVG / transparent PNG",
+              note: "Rendered at ~53px height in desktop header & footer. Use transparent background.",
+            }}
+            mobileSpec={{
+              dimensions: "240 × 88 px",
+              ratio: "compact mark",
+              formats: "SVG / transparent PNG",
+              note: "Rendered at ~44px height in mobile header & menu drawer.",
+            }}
             onDesktopChange={(nextUrl) =>
               setForm((prev) => (prev ? { ...prev, logo_url: nextUrl } : prev))
             }
@@ -105,6 +117,12 @@ export default function AdminSettingsPage() {
             </label>
             <ImageUploadField
               value={String(form.favicon_url ?? "")}
+              spec={{
+                dimensions: "512 × 512 px",
+                ratio: "1:1 square",
+                formats: "PNG / SVG",
+                note: "Square icon used in browser tabs, bookmarks, and mobile shortcuts.",
+              }}
               onChange={(nextUrl) =>
                 setForm((prev) =>
                   prev ? { ...prev, favicon_url: nextUrl } : prev

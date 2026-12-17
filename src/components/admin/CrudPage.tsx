@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { Plus, Pencil, Trash2, Check, X, Search } from "lucide-react";
-import ImageUploadField from "@/components/admin/ImageUploadField";
+import ImageUploadField, { type ImageSpec } from "@/components/admin/ImageUploadField";
 import ResponsiveImagePair from "@/components/admin/ResponsiveImagePair";
 import ProjectMediaEditor, {
   type EditableProjectMediaItem,
@@ -28,6 +28,8 @@ export interface FieldConfig {
   helpText?: string;
   mobileKey?: string;
   mobileHelpText?: string;
+  spec?: ImageSpec;
+  mobileSpec?: ImageSpec;
 }
 
 export interface ColumnConfig<T = Record<string, unknown>> {
@@ -373,6 +375,8 @@ export default function CrudPage<T extends { id?: number }>({
                       desktopPlaceholder={f.placeholder}
                       desktopHelpText={f.helpText}
                       mobileHelpText={f.mobileHelpText}
+                      desktopSpec={f.spec}
+                      mobileSpec={f.mobileSpec}
                       onDesktopChange={(nextUrl) =>
                         setEditing((prev) =>
                           prev ? { ...prev, [f.key]: nextUrl } : prev
@@ -423,8 +427,11 @@ export default function CrudPage<T extends { id?: number }>({
                         value={String(val ?? "")}
                         required={f.required}
                         placeholder={f.placeholder}
+                        spec={f.spec}
                         onChange={(nextUrl) =>
-                          setEditing({ ...editing, [f.key]: nextUrl })
+                          setEditing((prev) =>
+                            prev ? { ...prev, [f.key]: nextUrl } : prev
+                          )
                         }
                       />
                     ) : (

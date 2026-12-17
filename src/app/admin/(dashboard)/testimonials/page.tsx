@@ -49,6 +49,18 @@ export default function AdminTestimonialsPage() {
           mobileKey: "mobile_avatar_url",
           label: "Client Portrait / Avatar",
           type: "image",
+          spec: {
+            dimensions: "800 × 1000 px",
+            ratio: "4:5 portrait",
+            formats: "JPG / PNG / WebP",
+            note: "Top-aligned portrait crop — keep client face in upper-center.",
+          },
+          mobileSpec: {
+            dimensions: "640 × 800 px",
+            ratio: "4:5 portrait",
+            formats: "JPG / PNG / WebP",
+            note: "Optional mobile portrait crop (<1024px).",
+          },
           mobileHelpText: "Optional (<1024px) mobile portrait. Falls back to desktop avatar if blank.",
         },
         { key: "sort_order", label: "Sort Order", type: "number" },

@@ -26,7 +26,17 @@ export default function AdminSeoPage() {
         { key: "meta_title", label: "Meta Title", type: "text", required: true },
         { key: "meta_description", label: "Meta Description", type: "textarea", required: true },
         { key: "canonical_url", label: "Canonical URL", type: "text" },
-        { key: "og_image_url", label: "Open Graph Image URL", type: "image" },
+        {
+          key: "og_image_url",
+          label: "Open Graph Image URL",
+          type: "image",
+          spec: {
+            dimensions: "1200 × 630 px",
+            ratio: "1.91:1 landscape",
+            formats: "JPG / PNG / WebP",
+            note: "Social link preview image for WhatsApp, LinkedIn, X, and Facebook.",
+          },
+        },
         { key: "robots_directive", label: "Robots Directive", type: "text", required: true },
       ]}
     />

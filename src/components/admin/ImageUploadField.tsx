@@ -1,7 +1,15 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Upload, X, Loader2 } from "lucide-react";
+import { Upload, X, Loader2, Info } from "lucide-react";
+
+export interface ImageSpec {
+  dimensions: string;
+  ratio?: string;
+  formats?: string;
+  maxSize?: string;
+  note?: string;
+}
 
 /**
  * Reusable drag-and-drop + file-picker image upload field for the Admin Studio.
@@ -19,18 +27,25 @@ export default function ImageUploadField({
   placeholder = "/media/... or https://...",
   required = false,
   variant = "desktop",
+  spec,
 }: {
   value: string;
   onChange: (nextUrl: string) => void;
   placeholder?: string;
   required?: boolean;
   variant?: "desktop" | "mobile";
+  spec?: ImageSpec;
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const sessionUploadsRef = useRef<Set<string>>(new Set());
   const [dragging, setDragging] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [previewDims, setPreviewDims] = useState<{
+    src: string;
+    width: number;
+    height: number;
+  } | null>(null);
 
   async function cleanupIfUnsavedSessionUpload(urlToCheck: string) {
     const trimmed = urlToCheck.trim();
@@ -93,8 +108,32 @@ export default function ImageUploadField({
     if (file) void uploadFile(file);
   }
 
+  const activeDims =
+    previewDims && previewDims.src === value ? previewDims : null;
+
   return (
     <div className="space-y-2">
+      {spec && (
+        <div className="border border-[#2b2b2b] bg-[#0f0f0f]/80 px-2.5 py-2 text-[11px] leading-snug space-y-1">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[#dbdbd7]/85">
+            <span className="inline-flex items-center gap-1 text-[#d9ff1c] font-mono font-medium">
+              <Info className="w-3 h-3 shrink-0" />
+              {spec.dimensions}
+            </span>
+            {spec.ratio && (
+              <span className="text-[#dbdbd7]/60">({spec.ratio})</span>
+            )}
+            <span className="text-[#dbdbd7]/45">
+              · {spec.formats || "JPG / PNG / WebP"} ·{" "}
+              {spec.maxSize || "Max 10 MB"}
+            </span>
+          </div>
+          {spec.note && (
+            <p className="text-[#dbdbd7]/55 text-[10.5px]">{spec.note}</p>
+          )}
+        </div>
+      )}
+
       <div
         onDragOver={(e) => {
           e.preventDefault();
@@ -151,21 +190,38 @@ export default function ImageUploadField({
       />
 
       {value && (
-        <div className="relative inline-block border border-[#2b2b2b] p-1.5 bg-[#0f0f0f]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={value}
-            alt={`${variant} preview`}
-            className="h-20 w-auto max-w-[180px] object-cover"
-          />
-          <button
-            type="button"
-            title={`Remove ${variant} image`}
-            onClick={handleClear}
-            className="absolute -top-2 -right-2 bg-[#0f0f0f] border border-[#5c5c5c] text-[#dbdbd7] hover:text-red-400 hover:border-red-400 p-1 cursor-pointer"
-          >
-            <X className="w-3 h-3" />
-          </button>
+        <div className="flex items-end gap-3">
+          <div className="relative inline-block border border-[#2b2b2b] p-1.5 bg-[#0f0f0f]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={value}
+              alt={`${variant} preview`}
+              onLoad={(e) => {
+                const img = e.currentTarget;
+                if (img.naturalWidth > 0 && img.naturalHeight > 0) {
+                  setPreviewDims({
+                    src: value,
+                    width: img.naturalWidth,
+                    height: img.naturalHeight,
+                  });
+                }
+              }}
+              className="h-20 w-auto max-w-[180px] object-cover"
+            />
+            <button
+              type="button"
+              title={`Remove ${variant} image`}
+              onClick={handleClear}
+              className="absolute -top-2 -right-2 bg-[#0f0f0f] border border-[#5c5c5c] text-[#dbdbd7] hover:text-red-400 hover:border-red-400 p-1 cursor-pointer"
+            >
+              <X className="w-3 h-3" />
+            </button>
+          </div>
+          {activeDims && (
+            <span className="text-[10.5px] font-mono text-[#dbdbd7]/55 pb-1">
+              Current: {activeDims.width} × {activeDims.height} px
+            </span>
+          )}
         </div>
       )}
     </div>

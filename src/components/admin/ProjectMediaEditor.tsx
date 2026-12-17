@@ -139,6 +139,18 @@ export default function ProjectMediaEditor({
                 label={`Slide #${idx + 1} Artwork`}
                 desktopValue={slide.media_url ?? ""}
                 mobileValue={slide.mobile_media_url ?? ""}
+                desktopSpec={{
+                  dimensions: "1600 × 1000 px",
+                  ratio: "16:10 landscape",
+                  formats: "JPG / PNG / WebP",
+                  note: "Full-width editorial showcase frame on the case study page.",
+                }}
+                mobileSpec={{
+                  dimensions: "900 × 1125 px",
+                  ratio: "4:5 or 1:1",
+                  formats: "JPG / PNG / WebP",
+                  note: "Compact mobile frame for gallery showcase (<1024px).",
+                }}
                 onDesktopChange={(nextUrl) =>
                   updateSlide(idx, { media_url: nextUrl })
                 }
