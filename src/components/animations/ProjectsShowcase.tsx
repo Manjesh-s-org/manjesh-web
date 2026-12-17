@@ -10,7 +10,7 @@ import {
   type MotionValue,
 } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import { getOptimizedImageUrl } from "@/lib/media";
+import ResponsiveImage from "@/components/ui/ResponsiveImage";
 import type { ProjectItem } from "@/types/cms";
 
 /** Scroll distance (in svh) of the pinned heading + card-grow scrub. */
@@ -26,12 +26,14 @@ const GROW_END = 0.9;
 function ProjectCardBody({ project }: { project: ProjectItem }) {
   return (
     <>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={getOptimizedImageUrl(project.thumbnail_url, {
-          width: 1600,
-          fallbackKey: `project:${project.slug}`,
-        })}
+      <ResponsiveImage
+        desktopUrl={project.thumbnail_url}
+        mobileUrl={project.mobile_thumbnail_url}
+        desktopWidth={1600}
+        mobileWidth={900}
+        desktopSizes="100vw"
+        mobileSizes="100vw"
+        fallbackKey={`project:${project.slug}`}
         alt={project.title}
         loading="lazy"
         draggable={false}

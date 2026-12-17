@@ -2,7 +2,11 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { Plus, Pencil, Trash2, Check, X, Search } from "lucide-react";
-import ImageUploadField from "@/components/admin/ImageUploadField";
+import ImageUploadField, { type ImageSpec } from "@/components/admin/ImageUploadField";
+import ResponsiveImagePair from "@/components/admin/ResponsiveImagePair";
+import ProjectMediaEditor, {
+  type EditableProjectMediaItem,
+} from "@/components/admin/ProjectMediaEditor";
 
 export type FieldType =
   | "text"
@@ -11,7 +15,8 @@ export type FieldType =
   | "boolean"
   | "select"
   | "tags"
-  | "image";
+  | "image"
+  | "project-media";
 
 export interface FieldConfig {
   key: string;
@@ -21,6 +26,10 @@ export interface FieldConfig {
   placeholder?: string;
   options?: string[];
   helpText?: string;
+  mobileKey?: string;
+  mobileHelpText?: string;
+  spec?: ImageSpec;
+  mobileSpec?: ImageSpec;
 }
 
 export interface ColumnConfig<T = Record<string, unknown>> {
@@ -300,7 +309,7 @@ export default function CrudPage<T extends { id?: number }>({
       {/* Edit / Create Modal */}
       {editing && (
         <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
-          <div className="bg-[#161616] border border-[#5c5c5c] w-full max-w-2xl max-h-[90vh] flex flex-col">
+          <div className="bg-[#161616] border border-[#5c5c5c] w-full max-w-3xl max-h-[90vh] flex flex-col">
             <div className="px-6 py-4 border-b border-[#2b2b2b] flex items-center justify-between">
               <h2 className="text-sm font-semibold uppercase tracking-wider">
                 {isNew ? `Create ${title}` : `Edit ${title}`}
@@ -336,6 +345,49 @@ export default function CrudPage<T extends { id?: number }>({
                       />
                       <span>{f.label}</span>
                     </label>
+                  );
+                }
+
+                if (f.type === "project-media") {
+                  const mediaItems = Array.isArray(val)
+                    ? (val as EditableProjectMediaItem[])
+                    : [];
+                  return (
+                    <ProjectMediaEditor
+                      key={f.key}
+                      items={mediaItems}
+                      onChange={(next) =>
+                        setEditing({ ...editing, [f.key]: next })
+                      }
+                    />
+                  );
+                }
+
+                if (f.type === "image" && f.mobileKey) {
+                  const mobileKey = f.mobileKey;
+                  return (
+                    <ResponsiveImagePair
+                      key={f.key}
+                      label={f.label}
+                      desktopValue={String(val ?? "")}
+                      mobileValue={String(editing[mobileKey] ?? "")}
+                      desktopRequired={f.required}
+                      desktopPlaceholder={f.placeholder}
+                      desktopHelpText={f.helpText}
+                      mobileHelpText={f.mobileHelpText}
+                      desktopSpec={f.spec}
+                      mobileSpec={f.mobileSpec}
+                      onDesktopChange={(nextUrl) =>
+                        setEditing((prev) =>
+                          prev ? { ...prev, [f.key]: nextUrl } : prev
+                        )
+                      }
+                      onMobileChange={(nextUrl) =>
+                        setEditing((prev) =>
+                          prev ? { ...prev, [mobileKey]: nextUrl } : prev
+                        )
+                      }
+                    />
                   );
                 }
 
@@ -375,8 +427,11 @@ export default function CrudPage<T extends { id?: number }>({
                         value={String(val ?? "")}
                         required={f.required}
                         placeholder={f.placeholder}
+                        spec={f.spec}
                         onChange={(nextUrl) =>
-                          setEditing({ ...editing, [f.key]: nextUrl })
+                          setEditing((prev) =>
+                            prev ? { ...prev, [f.key]: nextUrl } : prev
+                          )
                         }
                       />
                     ) : (

@@ -9,6 +9,7 @@ export interface SiteSettings {
   contact_phone: string;
   footer_wordmark: string;
   logo_url: string | null;
+  mobile_logo_url: string | null;
   favicon_url: string | null;
   color_canvas_dark: string;
   color_surface_charcoal: string;
@@ -62,6 +63,7 @@ export interface PageSection {
   cta_label: string | null;
   cta_href: string | null;
   media_url: string | null;
+  mobile_media_url: string | null;
   secondary_media_url: string | null;
   meta_json: Record<string, unknown> | null;
   sort_order: number;
@@ -72,6 +74,7 @@ export interface ClientLogo {
   id: number;
   name: string;
   logo_url: string;
+  mobile_logo_url: string | null;
   alt_text: string;
   sort_order: number;
   is_published: boolean;
@@ -81,6 +84,7 @@ export interface ProjectMedia {
   id: number;
   project_id: number;
   media_url: string;
+  mobile_media_url: string | null;
   caption: string | null;
   section_title: string | null;
   section_body: string | null;
@@ -95,7 +99,9 @@ export interface ProjectItem {
   description: string;
   year: string;
   thumbnail_url: string;
+  mobile_thumbnail_url: string | null;
   hero_image_url: string | null;
+  mobile_hero_image_url: string | null;
   deliverables: string[];
   timeline_text: string | null;
   external_cta_label: string | null;
@@ -117,6 +123,7 @@ export interface ServiceItem {
   price_amount: string;
   price_label: string;
   image_url: string;
+  mobile_image_url: string | null;
   features: string[];
   sort_order: number;
   is_published: boolean;
@@ -138,6 +145,7 @@ export interface TestimonialItem {
   client_name: string;
   designation: string;
   avatar_url: string | null;
+  mobile_avatar_url: string | null;
   sort_order: number;
   is_published: boolean;
 }
@@ -149,6 +157,7 @@ export interface BlogPost {
   excerpt: string;
   content_markdown: string;
   cover_image_url: string | null;
+  mobile_cover_image_url: string | null;
   author_name: string;
   author_role: string;
   tags: string[];

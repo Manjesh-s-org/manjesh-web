@@ -35,15 +35,16 @@ export async function POST(request: NextRequest) {
 
   const res = await dbExecute(
     `INSERT INTO blog_posts (
-      title, slug, excerpt, content_markdown, cover_image_url,
+      title, slug, excerpt, content_markdown, cover_image_url, mobile_cover_image_url,
       author_name, author_role, tags_json, published_at, is_published, sort_order
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     [
       d.title,
       d.slug,
       d.excerpt,
       d.content_markdown,
       d.cover_image_url || null,
+      d.mobile_cover_image_url || null,
       d.author_name,
       d.author_role,
       JSON.stringify(d.tags),
@@ -68,14 +69,18 @@ export async function PUT(request: NextRequest) {
   const d = parsed.data;
 
   const prevRows = await dbQuery<RowDataPacket[]>(
-    "SELECT cover_image_url FROM blog_posts WHERE id = ? LIMIT 1",
+    "SELECT cover_image_url, mobile_cover_image_url FROM blog_posts WHERE id = ? LIMIT 1",
     [d.id]
   );
   const prevUrl = prevRows[0]?.cover_image_url ? String(prevRows[0].cover_image_url) : null;
+  const prevMobileUrl = prevRows[0]?.mobile_cover_image_url
+    ? String(prevRows[0].mobile_cover_image_url)
+    : null;
 
   await dbExecute(
     `UPDATE blog_posts SET
-      title = ?, slug = ?, excerpt = ?, content_markdown = ?, cover_image_url = ?,
+      title = ?, slug = ?, excerpt = ?, content_markdown = ?,
+      cover_image_url = ?, mobile_cover_image_url = ?,
       author_name = ?, author_role = ?, tags_json = ?, published_at = ?, is_published = ?, sort_order = ?
     WHERE id = ?`,
     [
@@ -84,6 +89,7 @@ export async function PUT(request: NextRequest) {
       d.excerpt,
       d.content_markdown,
       d.cover_image_url || null,
+      d.mobile_cover_image_url || null,
       d.author_name,
       d.author_role,
       JSON.stringify(d.tags),
@@ -95,6 +101,7 @@ export async function PUT(request: NextRequest) {
   );
   invalidatePublicTags([CACHE_TAGS.BLOG], ["/blog", "/about", "/contact", `/blog/${d.slug}`]);
   await cleanupReplacedMedia(prevUrl, d.cover_image_url);
+  await cleanupReplacedMedia(prevMobileUrl, d.mobile_cover_image_url);
   return NextResponse.json({ ok: true });
 }
 
@@ -106,13 +113,17 @@ export async function DELETE(request: NextRequest) {
   if (!id) return NextResponse.json({ error: "Missing id" }, { status: 400 });
 
   const prevRows = await dbQuery<RowDataPacket[]>(
-    "SELECT cover_image_url FROM blog_posts WHERE id = ? LIMIT 1",
+    "SELECT cover_image_url, mobile_cover_image_url FROM blog_posts WHERE id = ? LIMIT 1",
     [id]
   );
   await dbExecute("DELETE FROM blog_posts WHERE id = ?", [id]);
   invalidatePublicTags([CACHE_TAGS.BLOG], ["/blog", "/about", "/contact"]);
   await cleanupReplacedMedia(
     prevRows[0]?.cover_image_url ? String(prevRows[0].cover_image_url) : null,
+    null
+  );
+  await cleanupReplacedMedia(
+    prevRows[0]?.mobile_cover_image_url ? String(prevRows[0].mobile_cover_image_url) : null,
     null
   );
   return NextResponse.json({ ok: true });

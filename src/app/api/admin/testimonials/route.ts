@@ -30,13 +30,14 @@ export async function POST(request: NextRequest) {
   const d = parsed.data;
 
   const res = await dbExecute(
-    "INSERT INTO testimonials (headline, quote, client_name, designation, avatar_url, sort_order, is_published) VALUES (?, ?, ?, ?, ?, ?, ?)",
+    "INSERT INTO testimonials (headline, quote, client_name, designation, avatar_url, mobile_avatar_url, sort_order, is_published) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
     [
       d.headline,
       d.quote,
       d.client_name,
       d.designation,
       d.avatar_url || null,
+      d.mobile_avatar_url || null,
       d.sort_order,
       d.is_published ? 1 : 0,
     ]
@@ -57,19 +58,23 @@ export async function PUT(request: NextRequest) {
   const d = parsed.data;
 
   const prevRows = await dbQuery<RowDataPacket[]>(
-    "SELECT avatar_url FROM testimonials WHERE id = ? LIMIT 1",
+    "SELECT avatar_url, mobile_avatar_url FROM testimonials WHERE id = ? LIMIT 1",
     [d.id]
   );
   const prevUrl = prevRows[0]?.avatar_url ? String(prevRows[0].avatar_url) : null;
+  const prevMobileUrl = prevRows[0]?.mobile_avatar_url
+    ? String(prevRows[0].mobile_avatar_url)
+    : null;
 
   await dbExecute(
-    "UPDATE testimonials SET headline = ?, quote = ?, client_name = ?, designation = ?, avatar_url = ?, sort_order = ?, is_published = ? WHERE id = ?",
+    "UPDATE testimonials SET headline = ?, quote = ?, client_name = ?, designation = ?, avatar_url = ?, mobile_avatar_url = ?, sort_order = ?, is_published = ? WHERE id = ?",
     [
       d.headline,
       d.quote,
       d.client_name,
       d.designation,
       d.avatar_url || null,
+      d.mobile_avatar_url || null,
       d.sort_order,
       d.is_published ? 1 : 0,
       d.id,
@@ -77,6 +82,7 @@ export async function PUT(request: NextRequest) {
   );
   invalidatePublicTags([CACHE_TAGS.TESTIMONIALS], ["/", "/about"]);
   await cleanupReplacedMedia(prevUrl, d.avatar_url);
+  await cleanupReplacedMedia(prevMobileUrl, d.mobile_avatar_url);
   return NextResponse.json({ ok: true });
 }
 
@@ -88,11 +94,15 @@ export async function DELETE(request: NextRequest) {
   if (!id) return NextResponse.json({ error: "Missing id" }, { status: 400 });
 
   const prevRows = await dbQuery<RowDataPacket[]>(
-    "SELECT avatar_url FROM testimonials WHERE id = ? LIMIT 1",
+    "SELECT avatar_url, mobile_avatar_url FROM testimonials WHERE id = ? LIMIT 1",
     [id]
   );
   await dbExecute("DELETE FROM testimonials WHERE id = ?", [id]);
   invalidatePublicTags([CACHE_TAGS.TESTIMONIALS], ["/", "/about"]);
   await cleanupReplacedMedia(prevRows[0]?.avatar_url ? String(prevRows[0].avatar_url) : null, null);
+  await cleanupReplacedMedia(
+    prevRows[0]?.mobile_avatar_url ? String(prevRows[0].mobile_avatar_url) : null,
+    null
+  );
   return NextResponse.json({ ok: true });
 }

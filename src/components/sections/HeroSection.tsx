@@ -1,13 +1,28 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import RollingText from "@/components/animations/RollingText";
 import HeroFluidCanvas from "@/components/animations/HeroFluidCanvas";
+import ResponsiveImage from "@/components/ui/ResponsiveImage";
 import { isMotionEnabled } from "@/lib/motion";
-import { getOptimizedImageUrl } from "@/lib/media";
+import { getResponsiveImageSources } from "@/lib/media";
 import type { PageSection, SiteSettings } from "@/types/cms";
+
+function subscribeMobileViewport(callback: () => void) {
+  const mq = window.matchMedia("(max-width: 1023px)");
+  mq.addEventListener("change", callback);
+  return () => mq.removeEventListener("change", callback);
+}
+
+function getMobileViewportSnapshot(): boolean | null {
+  return window.matchMedia("(max-width: 1023px)").matches;
+}
+
+function getMobileViewportServerSnapshot(): boolean | null {
+  return null;
+}
 
 function splitHeroHeading(raw: string): [string, string] {
   const text = (raw || "WE EVOLOVE\nBRANDS FORWARD").trim();
@@ -43,14 +58,38 @@ export default function HeroSection({
   children?: React.ReactNode;
 }) {
   const sectionRef = useRef<HTMLElement>(null);
-  const [fluidReady, setFluidReady] = useState(false);
-  const handleFluidReady = useCallback(() => setFluidReady(true), []);
+  const isMobile = useSyncExternalStore(
+    subscribeMobileViewport,
+    getMobileViewportSnapshot,
+    getMobileViewportServerSnapshot
+  );
+
   const motionOn = isMotionEnabled(settings);
   const [line1, line2] = splitHeroHeading(section.heading || "");
-  const heroMediaUrl = getOptimizedImageUrl(section.media_url, {
-    width: 1920,
+  const heroSources = getResponsiveImageSources({
+    desktopUrl: section.media_url,
+    mobileUrl: section.mobile_media_url,
+    desktopWidth: 1920,
+    mobileWidth: 1080,
     fallbackKey: "section:hero",
+    mobileFallbackKey: "section:hero:mobile",
   });
+
+  const activeFluidUrl =
+    isMobile === null
+      ? ""
+      : isMobile
+        ? heroSources.mobileSrc
+        : heroSources.desktopSrc;
+
+  const [fluidReadyUrl, setFluidReadyUrl] = useState<string | null>(null);
+  const handleFluidReady = useCallback(() => {
+    if (activeFluidUrl) {
+      setFluidReadyUrl(activeFluidUrl);
+    }
+  }, [activeFluidUrl]);
+  const fluidReady = Boolean(activeFluidUrl && fluidReadyUrl === activeFluidUrl);
+  const hasHeroMedia = Boolean(heroSources.desktopSrc || heroSources.mobileSrc);
 
   return (
     <section
@@ -58,19 +97,24 @@ export default function HeroSection({
       className="relative min-h-[85vh] lg:min-h-screen bg-[var(--canvas-black,#000000)] text-[#dbdbd7] flex flex-col justify-between overflow-hidden"
     >
       {/* Background Portrait + Interactive WebGL Fluid Distortion */}
-      {heroMediaUrl && (
+      {hasHeroMedia && (
         <div className="absolute inset-0 z-0 overflow-hidden">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={heroMediaUrl}
+          <ResponsiveImage
+            desktopUrl={section.media_url}
+            mobileUrl={section.mobile_media_url}
+            desktopWidth={1920}
+            mobileWidth={1080}
+            fallbackKey="section:hero"
+            mobileFallbackKey="section:hero:mobile"
             alt={section.heading || "Hero portrait"}
             loading="eager"
+            fetchPriority="high"
             className={`w-full h-full object-cover object-center transition-opacity duration-300 ${
               motionOn && fluidReady ? "opacity-0" : "opacity-80"
             }`}
           />
           <HeroFluidCanvas
-            imageUrl={heroMediaUrl}
+            imageUrl={activeFluidUrl}
             containerRef={sectionRef}
             enabled={motionOn}
             onReady={handleFluidReady}

@@ -1,8 +1,77 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Check } from "lucide-react";
-import ImageUploadField from "@/components/admin/ImageUploadField";
+import { Check, Smartphone } from "lucide-react";
+import type { ImageSpec } from "@/components/admin/ImageUploadField";
+import ResponsiveImagePair from "@/components/admin/ResponsiveImagePair";
+
+function getSectionImageSpecs(sectionKey: string): {
+  desktop: ImageSpec;
+  mobile: ImageSpec;
+} {
+  switch (sectionKey) {
+    case "hero":
+      return {
+        desktop: {
+          dimensions: "1920 × 1080 px",
+          ratio: "16:9 landscape",
+          formats: "JPG / WebP",
+          note: "Full-screen hero background & fluid effect. Keep subject centered with space for headline.",
+        },
+        mobile: {
+          dimensions: "1080 × 1920 px",
+          ratio: "9:16 or 3:5 portrait",
+          formats: "JPG / WebP",
+          note: "Full-screen vertical portrait for mobile (<1024px) & fluid effect.",
+        },
+      };
+    case "intro":
+      return {
+        desktop: {
+          dimensions: "512 × 512 px",
+          ratio: "1:1 square",
+          formats: "JPG / PNG / WebP",
+          note: "Displayed as a circular grayscale author portrait (56×56px). Keep face centered.",
+        },
+        mobile: {
+          dimensions: "256 × 256 px",
+          ratio: "1:1 square",
+          formats: "JPG / PNG / WebP",
+          note: "Optional mobile portrait crop (auto-reuses desktop image if blank).",
+        },
+      };
+    case "about_hero":
+      return {
+        desktop: {
+          dimensions: "1080 × 1440 px",
+          ratio: "3:4 or 3:5 portrait",
+          formats: "JPG / WebP",
+          note: "Centered vertical grayscale portrait behind difference-blend display title.",
+        },
+        mobile: {
+          dimensions: "750 × 1250 px",
+          ratio: "3:5 portrait",
+          formats: "JPG / WebP",
+          note: "Optional tight vertical crop for mobile About hero (<1024px).",
+        },
+      };
+    default:
+      return {
+        desktop: {
+          dimensions: "1600 × 1000 px",
+          ratio: "16:10 landscape",
+          formats: "JPG / PNG / WebP",
+          note: "Standard wide section artwork.",
+        },
+        mobile: {
+          dimensions: "900 × 1200 px",
+          ratio: "3:4 portrait",
+          formats: "JPG / PNG / WebP",
+          note: "Optional vertical artwork for mobile screens (<1024px).",
+        },
+      };
+  }
+}
 
 interface PageRow {
   id: number;
@@ -22,6 +91,7 @@ interface SectionRow {
   cta_label: string | null;
   cta_href: string | null;
   media_url: string | null;
+  mobile_media_url: string | null;
   meta_json?: Record<string, unknown> | null;
   sort_order: number;
   is_enabled: number | boolean;
@@ -155,6 +225,12 @@ export default function AdminPagesPage() {
                 >
                   {sec.is_enabled ? "Enabled" : "Hidden"}
                 </span>
+                {sec.mobile_media_url && (
+                  <span className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 uppercase border border-[#d9ff1c]/50 text-[#d9ff1c]">
+                    <Smartphone className="w-3 h-3" />
+                    Mobile Image
+                  </span>
+                )}
               </div>
               <p className="text-xs text-[#dbdbd7]/70 truncate max-w-xl">
                 {sec.heading || sec.body || "(Configured via linked module)"}
@@ -177,7 +253,7 @@ export default function AdminPagesPage() {
         <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
           <form
             onSubmit={saveSection}
-            className="bg-[#161616] border border-[#5c5c5c] w-full max-w-xl max-h-[90vh] overflow-y-auto p-6 space-y-4"
+            className="bg-[#161616] border border-[#5c5c5c] w-full max-w-3xl max-h-[90vh] overflow-y-auto p-6 space-y-4"
           >
             <h2 className="text-sm font-semibold uppercase tracking-wider text-[#d9ff1c]">
               Edit Section: {editing.section_key}
@@ -440,17 +516,33 @@ export default function AdminPagesPage() {
               </div>
             ))}
 
-            <div>
-              <label className="block text-xs uppercase tracking-wider text-[#dbdbd7]/70 mb-1">
-                Media Image
-              </label>
-              <ImageUploadField
-                value={String(editing.media_url ?? "")}
-                onChange={(nextUrl) =>
-                  setEditing({ ...editing, media_url: nextUrl })
-                }
-              />
-            </div>
+            {(() => {
+              const specs = getSectionImageSpecs(editing.section_key);
+              return (
+                <ResponsiveImagePair
+                  label="Section Media Image"
+                  desktopValue={String(editing.media_url ?? "")}
+                  mobileValue={String(editing.mobile_media_url ?? "")}
+                  desktopSpec={specs.desktop}
+                  mobileSpec={specs.mobile}
+                  onDesktopChange={(nextUrl) =>
+                    setEditing((prev) =>
+                      prev ? { ...prev, media_url: nextUrl } : prev
+                    )
+                  }
+                  onMobileChange={(nextUrl) =>
+                    setEditing((prev) =>
+                      prev ? { ...prev, mobile_media_url: nextUrl } : prev
+                    )
+                  }
+                  mobileHelpText={
+                    editing.section_key === "hero"
+                      ? "Portrait hero image shown on mobile (<1024px) including the fluid distortion background. Falls back to desktop image if blank."
+                      : "Optional (<1024px). Automatically reuses the desktop image optimized for mobile if blank."
+                  }
+                />
+              );
+            })()}
 
             <div>
               <label className="block text-xs uppercase tracking-wider text-[#dbdbd7]/70 mb-1">

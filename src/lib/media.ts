@@ -5,6 +5,7 @@
 export const LOCAL_MEDIA_FALLBACKS: Record<string, string> = {
   // Page sections
   "section:hero": "/media/rho2iJxmjId3hQNU4AJs2vYxeI.jpg",
+  "section:hero:mobile": "/media/mjnO04DiymMWxKj9xBE79n0qM0A.jpg",
   "section:intro": "/media/mjnO04DiymMWxKj9xBE79n0qM0A.jpg",
   "section:about_hero": "/media/mjnO04DiymMWxKj9xBE79n0qM0A.jpg",
 
@@ -39,10 +40,22 @@ export const LOCAL_MEDIA_FALLBACKS: Record<string, string> = {
   "blog:why-your-brand-isn-t-just-a-logo": "/media/4jCHxxaEgl9hD3dfOiYKjiLPh4.jpg",
 };
 
+function isSvgUrl(url: string): boolean {
+  return /\.svg($|\?)/i.test(url);
+}
+
+function isCloudinaryImageUrl(url: string): boolean {
+  return (
+    url.includes("res.cloudinary.com") &&
+    url.includes("/image/upload/") &&
+    !isSvgUrl(url)
+  );
+}
+
 /**
  * Resolves an image URL (falling back to local `/media/...` if empty) and
  * applies Cloudinary automatic format & quality optimization (`f_auto,q_auto`)
- * whenever the URL is hosted on Cloudinary.
+ * whenever the URL is a raster image hosted on Cloudinary.
  */
 export function getOptimizedImageUrl(
   url: string | null | undefined,
@@ -54,8 +67,7 @@ export function getOptimizedImageUrl(
 
   if (!resolved) return "";
 
-  if (resolved.includes("res.cloudinary.com") && resolved.includes("/upload/")) {
-    // Avoid duplicating transformations if already present
+  if (isCloudinaryImageUrl(resolved)) {
     const [prefix, rest] = resolved.split("/upload/");
     if (rest && !rest.startsWith("f_auto")) {
       const transforms = ["f_auto", "q_auto"];
@@ -65,4 +77,94 @@ export function getOptimizedImageUrl(
   }
 
   return resolved;
+}
+
+/**
+ * Generates a responsive `srcSet` string for Cloudinary raster images so browsers
+ * download the smallest appropriate width for the device DPR and viewport.
+ * Returns undefined for SVGs or non-Cloudinary assets.
+ */
+export function getResponsiveSrcSet(
+  url: string | null | undefined,
+  widths: ReadonlyArray<number>
+): string | undefined {
+  const raw = (url || "").trim();
+  if (!raw || !isCloudinaryImageUrl(raw)) return undefined;
+
+  const uniqueWidths = Array.from(new Set(widths.filter((w) => w > 0))).sort(
+    (a, b) => a - b
+  );
+  if (uniqueWidths.length === 0) return undefined;
+
+  return uniqueWidths
+    .map((w) => `${getOptimizedImageUrl(raw, { width: w })} ${w}w`)
+    .join(", ");
+}
+
+export interface ResponsiveImageSources {
+  desktopSrc: string;
+  desktopSrcSet?: string;
+  mobileSrc: string;
+  mobileSrcSet?: string;
+  hasSeparateMobile: boolean;
+}
+
+/**
+ * Resolves desktop & mobile image sources with clean fallback logic:
+ * - If admin uploaded a custom mobile image -> mobile uses it (at mobile widths).
+ * - If admin uploaded a custom desktop image but NO mobile image -> mobile reuses
+ *   the desktop image resized down to mobile widths (never leaks a stale local fallback).
+ * - If neither is set -> desktop uses `fallbackKey` and mobile uses `mobileFallbackKey`
+ *   (or `fallbackKey`).
+ */
+export function getResponsiveImageSources(params: {
+  desktopUrl?: string | null;
+  mobileUrl?: string | null;
+  desktopWidth?: number;
+  mobileWidth?: number;
+  fallbackKey?: string;
+  mobileFallbackKey?: string;
+}): ResponsiveImageSources {
+  const desktopWidth = params.desktopWidth ?? 1600;
+  const mobileWidth = params.mobileWidth ?? 900;
+
+  const customDesktop = (params.desktopUrl || "").trim();
+  const customMobile = (params.mobileUrl || "").trim();
+
+  const fallbackDesktop = params.fallbackKey
+    ? LOCAL_MEDIA_FALLBACKS[params.fallbackKey] || ""
+    : "";
+  const fallbackMobile = params.mobileFallbackKey
+    ? LOCAL_MEDIA_FALLBACKS[params.mobileFallbackKey] || fallbackDesktop
+    : fallbackDesktop;
+
+  const resolvedDesktopRaw = customDesktop || fallbackDesktop;
+  const resolvedMobileRaw =
+    customMobile || (customDesktop ? customDesktop : fallbackMobile);
+
+  const desktopWidths = [
+    Math.min(768, desktopWidth),
+    Math.min(1280, desktopWidth),
+    desktopWidth,
+  ];
+  const mobileWidths = [
+    Math.min(480, mobileWidth),
+    Math.min(720, mobileWidth),
+    mobileWidth,
+  ];
+
+  const desktopSrc = getOptimizedImageUrl(resolvedDesktopRaw, {
+    width: desktopWidth,
+  });
+  const mobileSrc = getOptimizedImageUrl(resolvedMobileRaw, {
+    width: mobileWidth,
+  });
+
+  return {
+    desktopSrc,
+    desktopSrcSet: getResponsiveSrcSet(resolvedDesktopRaw, desktopWidths),
+    mobileSrc,
+    mobileSrcSet: getResponsiveSrcSet(resolvedMobileRaw, mobileWidths),
+    hasSeparateMobile: Boolean(resolvedMobileRaw && resolvedMobileRaw !== resolvedDesktopRaw),
+  };
 }

@@ -30,8 +30,8 @@ export async function POST(request: NextRequest) {
   const d = parsed.data;
 
   const res = await dbExecute(
-    "INSERT INTO client_logos (name, logo_url, alt_text, sort_order, is_published) VALUES (?, ?, ?, ?, ?)",
-    [d.name, d.logo_url, d.alt_text, d.sort_order, d.is_published ? 1 : 0]
+    "INSERT INTO client_logos (name, logo_url, mobile_logo_url, alt_text, sort_order, is_published) VALUES (?, ?, ?, ?, ?, ?)",
+    [d.name, d.logo_url, d.mobile_logo_url || null, d.alt_text, d.sort_order, d.is_published ? 1 : 0]
   );
   invalidatePublicTags([CACHE_TAGS.CLIENT_LOGOS], ["/", "/about"]);
   return NextResponse.json({ ok: true, id: res.insertId });
@@ -49,17 +49,21 @@ export async function PUT(request: NextRequest) {
   const d = parsed.data;
 
   const prevRows = await dbQuery<RowDataPacket[]>(
-    "SELECT logo_url FROM client_logos WHERE id = ? LIMIT 1",
+    "SELECT logo_url, mobile_logo_url FROM client_logos WHERE id = ? LIMIT 1",
     [d.id]
   );
   const prevUrl = prevRows[0]?.logo_url ? String(prevRows[0].logo_url) : null;
+  const prevMobileUrl = prevRows[0]?.mobile_logo_url
+    ? String(prevRows[0].mobile_logo_url)
+    : null;
 
   await dbExecute(
-    "UPDATE client_logos SET name = ?, logo_url = ?, alt_text = ?, sort_order = ?, is_published = ? WHERE id = ?",
-    [d.name, d.logo_url, d.alt_text, d.sort_order, d.is_published ? 1 : 0, d.id]
+    "UPDATE client_logos SET name = ?, logo_url = ?, mobile_logo_url = ?, alt_text = ?, sort_order = ?, is_published = ? WHERE id = ?",
+    [d.name, d.logo_url, d.mobile_logo_url || null, d.alt_text, d.sort_order, d.is_published ? 1 : 0, d.id]
   );
   invalidatePublicTags([CACHE_TAGS.CLIENT_LOGOS], ["/", "/about"]);
   await cleanupReplacedMedia(prevUrl, d.logo_url);
+  await cleanupReplacedMedia(prevMobileUrl, d.mobile_logo_url);
   return NextResponse.json({ ok: true });
 }
 
@@ -71,11 +75,15 @@ export async function DELETE(request: NextRequest) {
   if (!id) return NextResponse.json({ error: "Missing id" }, { status: 400 });
 
   const prevRows = await dbQuery<RowDataPacket[]>(
-    "SELECT logo_url FROM client_logos WHERE id = ? LIMIT 1",
+    "SELECT logo_url, mobile_logo_url FROM client_logos WHERE id = ? LIMIT 1",
     [id]
   );
   await dbExecute("DELETE FROM client_logos WHERE id = ?", [id]);
   invalidatePublicTags([CACHE_TAGS.CLIENT_LOGOS], ["/", "/about"]);
   await cleanupReplacedMedia(prevRows[0]?.logo_url ? String(prevRows[0].logo_url) : null, null);
+  await cleanupReplacedMedia(
+    prevRows[0]?.mobile_logo_url ? String(prevRows[0].mobile_logo_url) : null,
+    null
+  );
   return NextResponse.json({ ok: true });
 }

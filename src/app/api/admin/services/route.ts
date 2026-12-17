@@ -52,8 +52,8 @@ export async function POST(request: NextRequest) {
     const id = await withTransaction(async (conn) => {
       const [res] = await conn.execute<ResultSetHeader>(
         `INSERT INTO services (
-          sequence_number, title, description, price_amount, price_label, image_url, sort_order, is_published
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+          sequence_number, title, description, price_amount, price_label, image_url, mobile_image_url, sort_order, is_published
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [
           d.sequence_number,
           d.title,
@@ -61,6 +61,7 @@ export async function POST(request: NextRequest) {
           d.price_amount,
           d.price_label,
           d.image_url,
+          d.mobile_image_url || null,
           d.sort_order,
           d.is_published ? 1 : 0,
         ]
@@ -99,16 +100,19 @@ export async function PUT(request: NextRequest) {
     const serviceId = d.id!;
 
     const prevRows = await dbQuery<RowDataPacket[]>(
-      "SELECT image_url FROM services WHERE id = ? LIMIT 1",
+      "SELECT image_url, mobile_image_url FROM services WHERE id = ? LIMIT 1",
       [serviceId]
     );
     const prevUrl = prevRows[0]?.image_url ? String(prevRows[0].image_url) : null;
+    const prevMobileUrl = prevRows[0]?.mobile_image_url
+      ? String(prevRows[0].mobile_image_url)
+      : null;
 
     await withTransaction(async (conn) => {
       await conn.execute(
         `UPDATE services SET
           sequence_number = ?, title = ?, description = ?, price_amount = ?,
-          price_label = ?, image_url = ?, sort_order = ?, is_published = ?
+          price_label = ?, image_url = ?, mobile_image_url = ?, sort_order = ?, is_published = ?
         WHERE id = ?`,
         [
           d.sequence_number,
@@ -117,6 +121,7 @@ export async function PUT(request: NextRequest) {
           d.price_amount,
           d.price_label,
           d.image_url,
+          d.mobile_image_url || null,
           d.sort_order,
           d.is_published ? 1 : 0,
           serviceId,
@@ -133,6 +138,7 @@ export async function PUT(request: NextRequest) {
 
     invalidatePublicTags([CACHE_TAGS.SERVICES], ["/"]);
     await cleanupReplacedMedia(prevUrl, d.image_url);
+    await cleanupReplacedMedia(prevMobileUrl, d.mobile_image_url);
     return NextResponse.json({ ok: true });
   } catch (err) {
     console.error("Service update error:", err);
@@ -148,11 +154,15 @@ export async function DELETE(request: NextRequest) {
   if (!id) return NextResponse.json({ error: "Missing id" }, { status: 400 });
 
   const prevRows = await dbQuery<RowDataPacket[]>(
-    "SELECT image_url FROM services WHERE id = ? LIMIT 1",
+    "SELECT image_url, mobile_image_url FROM services WHERE id = ? LIMIT 1",
     [id]
   );
   await dbExecute("DELETE FROM services WHERE id = ?", [id]);
   invalidatePublicTags([CACHE_TAGS.SERVICES], ["/"]);
   await cleanupReplacedMedia(prevRows[0]?.image_url ? String(prevRows[0].image_url) : null, null);
+  await cleanupReplacedMedia(
+    prevRows[0]?.mobile_image_url ? String(prevRows[0].mobile_image_url) : null,
+    null
+  );
   return NextResponse.json({ ok: true });
 }

@@ -4,7 +4,8 @@ import { connection } from "next/server";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import ContactCtaSection from "@/components/sections/ContactCtaSection";
-import { getOptimizedImageUrl } from "@/lib/media";
+import ResponsiveImage from "@/components/ui/ResponsiveImage";
+import { getResponsiveImageSources } from "@/lib/media";
 import BlogCard from "@/components/sections/BlogCard";
 import { isMotionEnabled } from "@/lib/motion";
 import {
@@ -90,18 +91,29 @@ async function BlogDetailContent({
 
         {/* 2-Column Article Body: Cover Image Left, Rich Text Right */}
         {(() => {
-          const coverSrc = getOptimizedImageUrl(post.cover_image_url, {
-            width: 1400,
+          const coverSources = getResponsiveImageSources({
+            desktopUrl: post.cover_image_url,
+            mobileUrl: post.mobile_cover_image_url,
+            desktopWidth: 1400,
+            mobileWidth: 900,
             fallbackKey: `blog:${post.slug}`,
           });
+          const hasCover = Boolean(coverSources.desktopSrc || coverSources.mobileSrc);
           return (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start pt-4">
-              {coverSrc && (
+              {hasCover && (
                 <div className="lg:col-span-5 aspect-[4/4.5] w-full overflow-hidden bg-[#1a1a1a]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={coverSrc}
+                  <ResponsiveImage
+                    desktopUrl={post.cover_image_url}
+                    mobileUrl={post.mobile_cover_image_url}
+                    desktopWidth={1400}
+                    mobileWidth={900}
+                    desktopSizes="42vw"
+                    mobileSizes="100vw"
+                    fallbackKey={`blog:${post.slug}`}
                     alt={post.title}
+                    loading="eager"
+                    fetchPriority="high"
                     className="w-full h-full object-cover"
                   />
                 </div>
@@ -109,7 +121,7 @@ async function BlogDetailContent({
 
               <div
                 className={`${
-                  coverSrc ? "lg:col-span-7" : "lg:col-span-8"
+                  hasCover ? "lg:col-span-7" : "lg:col-span-8"
                 } space-y-6`}
               >
             {paragraphs.map((block, idx) => {

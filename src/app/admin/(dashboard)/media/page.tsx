@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Upload, Link2, Trash2, Copy } from "lucide-react";
+import { Upload, Link2, Trash2, Copy, Info } from "lucide-react";
 
 interface MediaRow {
   id: number;
@@ -162,6 +162,20 @@ export default function AdminMediaPage() {
             <Upload className="w-4 h-4 text-[#d9ff1c]" />
             Upload Image
           </h2>
+          <div className="border border-[#2b2b2b] bg-[#0f0f0f]/80 px-3 py-2 text-[11px] text-[#dbdbd7]/70 space-y-1">
+            <p className="inline-flex items-center gap-1.5 text-[#d9ff1c] font-mono font-medium">
+              <Info className="w-3 h-3 shrink-0" />
+              Recommended Image Sizes (JPG / PNG / WebP / SVG · Max 10 MB)
+            </p>
+            <p className="text-[10.5px] leading-relaxed text-[#dbdbd7]/60">
+              Hero: <strong className="text-[#dbdbd7]/85">1920×1080</strong> (Desktop) / <strong className="text-[#dbdbd7]/85">1080×1920</strong> (Mobile) ·
+              Projects: <strong className="text-[#dbdbd7]/85">1920×1200</strong> / <strong className="text-[#dbdbd7]/85">900×1600</strong> ·
+              Services: <strong className="text-[#dbdbd7]/85">900×1350</strong> / <strong className="text-[#dbdbd7]/85">900×1125</strong> ·
+              Blog: <strong className="text-[#dbdbd7]/85">1200×1350</strong> ·
+              OG: <strong className="text-[#dbdbd7]/85">1200×630</strong> ·
+              Logos: <strong className="text-[#dbdbd7]/85">SVG / transparent PNG</strong>
+            </p>
+          </div>
           <label
             onDragOver={(e) => e.preventDefault()}
             onDrop={(e) => {

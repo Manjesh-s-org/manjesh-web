@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { getOptimizedImageUrl } from "@/lib/media";
+import ResponsiveImage from "@/components/ui/ResponsiveImage";
+import { getResponsiveImageSources } from "@/lib/media";
 import type { BlogPost } from "@/types/cms";
 
 export default function BlogCard({
@@ -15,21 +16,30 @@ export default function BlogCard({
 }) {
   const Heading = headingAs;
 
-  const coverSrc = getOptimizedImageUrl(post.cover_image_url, {
-    width: 1200,
+  const coverSources = getResponsiveImageSources({
+    desktopUrl: post.cover_image_url,
+    mobileUrl: post.mobile_cover_image_url,
+    desktopWidth: 1200,
+    mobileWidth: 800,
     fallbackKey: `blog:${post.slug}`,
   });
+  const hasCover = Boolean(coverSources.desktopSrc || coverSources.mobileSrc);
 
   return (
     <Link
       href={`/blog/${post.slug}`}
       className={`group flex flex-col gap-5 ${className}`}
     >
-      {coverSrc && (
+      {hasCover && (
         <div className="aspect-[1/1.05] w-full overflow-hidden bg-[#1a1a1a]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={coverSrc}
+          <ResponsiveImage
+            desktopUrl={post.cover_image_url}
+            mobileUrl={post.mobile_cover_image_url}
+            desktopWidth={1200}
+            mobileWidth={800}
+            desktopSizes="50vw"
+            mobileSizes="100vw"
+            fallbackKey={`blog:${post.slug}`}
             alt={post.title}
             loading="lazy"
             className={`w-full h-full object-cover ${

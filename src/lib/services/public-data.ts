@@ -41,6 +41,7 @@ export async function getSiteSettings(): Promise<SiteSettings> {
     contact_phone: String(r.contact_phone),
     footer_wordmark: String(r.footer_wordmark),
     logo_url: r.logo_url ? String(r.logo_url) : null,
+    mobile_logo_url: r.mobile_logo_url ? String(r.mobile_logo_url) : null,
     favicon_url: r.favicon_url ? String(r.favicon_url) : null,
     color_canvas_dark: String(r.color_canvas_dark),
     color_surface_charcoal: String(r.color_surface_charcoal),
@@ -116,6 +117,7 @@ export async function getPageSections(slug: string): Promise<PageSection[]> {
     cta_label: r.cta_label ? String(r.cta_label) : null,
     cta_href: r.cta_href ? String(r.cta_href) : null,
     media_url: r.media_url ? String(r.media_url) : null,
+    mobile_media_url: r.mobile_media_url ? String(r.mobile_media_url) : null,
     secondary_media_url: r.secondary_media_url
       ? String(r.secondary_media_url)
       : null,
@@ -133,12 +135,13 @@ export async function getClientLogos(): Promise<ClientLogo[]> {
   cacheTag(CACHE_TAGS.CLIENT_LOGOS);
 
   const rows = await dbQuery<RowDataPacket[]>(
-    "SELECT id, name, logo_url, alt_text, sort_order, is_published FROM client_logos WHERE is_published = 1 ORDER BY sort_order ASC"
+    "SELECT id, name, logo_url, mobile_logo_url, alt_text, sort_order, is_published FROM client_logos WHERE is_published = 1 ORDER BY sort_order ASC"
   );
   return rows.map((r) => ({
     id: Number(r.id),
     name: String(r.name),
     logo_url: String(r.logo_url),
+    mobile_logo_url: r.mobile_logo_url ? String(r.mobile_logo_url) : null,
     alt_text: String(r.alt_text || r.name),
     sort_order: Number(r.sort_order),
     is_published: Boolean(r.is_published),
@@ -183,7 +186,9 @@ export async function getPublishedProjects(
     description: String(p.description),
     year: String(p.year),
     thumbnail_url: String(p.thumbnail_url),
+    mobile_thumbnail_url: p.mobile_thumbnail_url ? String(p.mobile_thumbnail_url) : null,
     hero_image_url: p.hero_image_url ? String(p.hero_image_url) : null,
+    mobile_hero_image_url: p.mobile_hero_image_url ? String(p.mobile_hero_image_url) : null,
     deliverables:
       typeof p.deliverables_json === "string"
         ? JSON.parse(p.deliverables_json)
@@ -235,6 +240,7 @@ export async function getProjectBySlug(slug: string): Promise<ProjectItem | null
     id: Number(m.id),
     project_id: Number(m.project_id),
     media_url: String(m.media_url),
+    mobile_media_url: m.mobile_media_url ? String(m.mobile_media_url) : null,
     caption: m.caption ? String(m.caption) : null,
     section_title: m.section_title ? String(m.section_title) : null,
     section_body: m.section_body ? String(m.section_body) : null,
@@ -249,7 +255,9 @@ export async function getProjectBySlug(slug: string): Promise<ProjectItem | null
     description: String(p.description),
     year: String(p.year),
     thumbnail_url: String(p.thumbnail_url),
+    mobile_thumbnail_url: p.mobile_thumbnail_url ? String(p.mobile_thumbnail_url) : null,
     hero_image_url: p.hero_image_url ? String(p.hero_image_url) : null,
+    mobile_hero_image_url: p.mobile_hero_image_url ? String(p.mobile_hero_image_url) : null,
     deliverables:
       typeof p.deliverables_json === "string"
         ? JSON.parse(p.deliverables_json)
@@ -300,6 +308,7 @@ export async function getPublishedServices(): Promise<ServiceItem[]> {
     price_amount: String(s.price_amount),
     price_label: String(s.price_label),
     image_url: String(s.image_url),
+    mobile_image_url: s.mobile_image_url ? String(s.mobile_image_url) : null,
     features: featMap.get(Number(s.id)) ?? [],
     sort_order: Number(s.sort_order),
     is_published: Boolean(s.is_published),
@@ -337,6 +346,7 @@ export async function getTestimonials(): Promise<TestimonialItem[]> {
     client_name: String(r.client_name),
     designation: String(r.designation),
     avatar_url: r.avatar_url ? String(r.avatar_url) : null,
+    mobile_avatar_url: r.mobile_avatar_url ? String(r.mobile_avatar_url) : null,
     sort_order: Number(r.sort_order),
     is_published: Boolean(r.is_published),
   }));
@@ -356,6 +366,7 @@ export async function getPublishedBlogPosts(): Promise<BlogPost[]> {
     excerpt: String(r.excerpt),
     content_markdown: String(r.content_markdown),
     cover_image_url: r.cover_image_url ? String(r.cover_image_url) : null,
+    mobile_cover_image_url: r.mobile_cover_image_url ? String(r.mobile_cover_image_url) : null,
     author_name: String(r.author_name),
     author_role: String(r.author_role),
     tags:
@@ -386,6 +397,7 @@ export async function getBlogPostBySlug(slug: string): Promise<BlogPost | null> 
     excerpt: String(r.excerpt),
     content_markdown: String(r.content_markdown),
     cover_image_url: r.cover_image_url ? String(r.cover_image_url) : null,
+    mobile_cover_image_url: r.mobile_cover_image_url ? String(r.mobile_cover_image_url) : null,
     author_name: String(r.author_name),
     author_role: String(r.author_role),
     tags:

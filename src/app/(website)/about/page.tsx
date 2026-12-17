@@ -3,7 +3,8 @@ import { Suspense } from "react";
 import { connection } from "next/server";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
-import { getOptimizedImageUrl } from "@/lib/media";
+import ResponsiveImage from "@/components/ui/ResponsiveImage";
+import { getResponsiveImageSources } from "@/lib/media";
 import ClientMarqueeSection from "@/components/sections/ClientMarqueeSection";
 import TestimonialsSection from "@/components/sections/TestimonialsSection";
 import ContactCtaSection from "@/components/sections/ContactCtaSection";
@@ -82,16 +83,26 @@ async function AboutPageContent() {
         />
 
         {(() => {
-          const aboutHeroImg = getOptimizedImageUrl(heroSec?.media_url, {
-            width: 1200,
+          const aboutHeroSources = getResponsiveImageSources({
+            desktopUrl: heroSec?.media_url,
+            mobileUrl: heroSec?.mobile_media_url,
+            desktopWidth: 1200,
+            mobileWidth: 900,
             fallbackKey: "section:about_hero",
           });
-          return aboutHeroImg ? (
+          return aboutHeroSources.desktopSrc || aboutHeroSources.mobileSrc ? (
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={aboutHeroImg}
+              <ResponsiveImage
+                desktopUrl={heroSec?.media_url}
+                mobileUrl={heroSec?.mobile_media_url}
+                desktopWidth={1200}
+                mobileWidth={900}
+                desktopSizes="60vw"
+                mobileSizes="100vw"
+                fallbackKey="section:about_hero"
                 alt={settings.site_name}
+                loading="eager"
+                fetchPriority="high"
                 className="h-[78%] w-auto object-cover grayscale"
               />
             </div>

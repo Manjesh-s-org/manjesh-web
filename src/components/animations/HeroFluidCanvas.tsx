@@ -246,9 +246,10 @@ export default function HeroFluidCanvas({
 }) {
   const prefersReduced = useReducedMotion();
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [ready, setReady] = useState(false);
+  const [readyUrl, setReadyUrl] = useState<string | null>(null);
 
-  const active = enabled && !prefersReduced;
+  const active = enabled && !prefersReduced && Boolean(imageUrl);
+  const ready = active && readyUrl === imageUrl;
 
   useEffect(() => {
     if (!active) return;
@@ -628,7 +629,7 @@ export default function HeroFluidCanvas({
 
         if (!notifiedReady) {
           notifiedReady = true;
-          setReady(true);
+          setReadyUrl(imageUrl);
           onReady?.();
         }
       }
