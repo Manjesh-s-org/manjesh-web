@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+:root {
+  --canvas-dark: #0f0f0f;
+  --canvas-black: #000000;
+  --surface-charcoal: #2e2e2e;
+  --surface-light: #dbdbd7;
+  --accent-lime: #d4ff00;
+  --border-muted: #5c5c5c;
+  --ink-muted: #7a7a7a;
+  --backdrop-dark: #0505054d;
+}
+
+@supports (color: color(display-p3 1 1 1)) {
+  :root {
+    --accent-lime: color(display-p3 0.862569 0.99187 0.308872);
+  }
+}
+
+@theme inline {
+  --font-display: var(--font-antonio), "Antonio", sans-serif;
+  --font-body: var(--font-ibm-plex-sans), "IBM Plex Sans", sans-serif;
+  --font-supporting: var(--font-instrument-sans), "Instrument Sans", sans-serif;
+}
+
+::selection {
+  background-color: var(--canvas-dark);
+  color: var(--accent-lime);
+}
+
+.font-display {
+  font-family: var(--font-antonio), "Antonio", sans-serif;
+  font-feature-settings: "blwf", "cv03", "cv04", "cv09", "cv11";
+}
+
+.font-body {
+  font-family: var(--font-ibm-plex-sans), "IBM Plex Sans", sans-serif;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll var(--marquee-duration, 26s) linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* ---- Page-load 5-column lime wipe (matches Framer .framer-nbbMM) ---- */
+.page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  pointer-events: none;
+  background: transparent;
+}
+
+.page-loader-col {
+  flex: none;
+  width: 20%;
+  height: 100%;
+  background: var(--accent-lime, #d4ff00);
+  /* hairline overlap prevents sub-pixel seams between columns */
+  box-shadow: 0 0 0 0.5px var(--accent-lime, #d4ff00);
+  transform-origin: top;
+  transform: scaleY(1);
+  animation: loader-col-out var(--col-duration, 380ms) cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+@keyframes loader-col-out {
+  to {
+    transform: scaleY(0);
+  }
+}
+
+/* Hover arrow on project cards: arrow points up-right, turns right on hover */
+.project-arrow {
+  transform: rotate(0deg);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .project-arrow {
+  transform: rotate(45deg);
+}
+
+/* Hero stepped film-grain overlay (matches reference Framer vt component) */
+@keyframes hero-grain-shift {
+  0% { transform: translate3d(0%, 0%, 0); }
+  10% { transform: translate3d(-5%, -10%, 0); }
+  20% { transform: translate3d(-15%, 5%, 0); }
+  30% { transform: translate3d(7%, -20%, 0); }
+  40% { transform: translate3d(-5%, 20%, 0); }
+  50% { transform: translate3d(-15%, 10%, 0); }
+  60% { transform: translate3d(15%, 0%, 0); }
+  70% { transform: translate3d(0%, 15%, 0); }
+  80% { transform: translate3d(3%, 25%, 0); }
+  90% { transform: translate3d(-10%, 10%, 0); }
+  100% { transform: translate3d(0%, 0%, 0); }
+}
+
+.hero-grain {
+  position: absolute;
+  inset: -150%;
+  width: 400%;
+  height: 400%;
+  opacity: 0.06;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+  animation: hero-grain-shift 8s steps(1, end) infinite;
+}
+
+@media (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+  .page-loader {
+    display: none;
+  }
+  .hero-grain {
+    animation: none;
+  }
+}

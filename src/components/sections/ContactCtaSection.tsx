@@ -1,0 +1,206 @@
+"use client";
+
+import { useState } from "react";
+import RollingText from "@/components/animations/RollingText";
+import { isMotionEnabled } from "@/lib/motion";
+import type { PageSection, SiteSettings } from "@/types/cms";
+
+export default function ContactCtaSection({
+  section,
+  settings,
+  fullBleedLime = false,
+}: {
+  section?: PageSection;
+  settings?: SiteSettings;
+  fullBleedLime?: boolean;
+}) {
+  const motionOn = settings ? isMotionEnabled(settings) : true;
+  const [name, setName] = useState("");
+  const [company, setCompany] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [status, setStatus] = useState<{
+    type: "success" | "error";
+    text: string;
+  } | null>(null);
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setSubmitting(true);
+    setStatus(null);
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, company, email, message }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setStatus({
+          type: "error",
+          text: data.error || "Please check your details and try again.",
+        });
+      } else {
+        setStatus({
+          type: "success",
+          text: data.message || "Thank you! Your inquiry has been received.",
+        });
+        setName("");
+        setCompany("");
+        setEmail("");
+        setMessage("");
+      }
+    } catch {
+      setStatus({
+        type: "error",
+        text: "Network error. Please try again shortly.",
+      });
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  return (
+    <section
+      className={
+        fullBleedLime
+          ? "bg-[var(--accent-lime,#d4ff00)] text-[var(--canvas-dark,#0f0f0f)]"
+          : "bg-[var(--canvas-dark,#0f0f0f)] px-3 pb-3 md:px-8 md:pb-8 lg:px-[80px] lg:pb-[80px]"
+      }
+    >
+      <div className="bg-[var(--accent-lime,#d4ff00)] text-[var(--canvas-dark,#0f0f0f)] px-5 py-20 md:px-10 lg:p-[80px] grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        {fullBleedLime && settings ? (
+          <div className="lg:col-span-5 order-2 lg:order-1 flex flex-col items-start gap-2 font-display text-[24px] lg:text-[28px] font-semibold uppercase leading-[1.1em] tracking-[-0.04em]">
+            <a href={`mailto:${settings.contact_email}`}>
+              <RollingText text={settings.contact_email} enabled={motionOn} />
+            </a>
+            <a href={`tel:${settings.contact_phone}`}>
+              <RollingText text={settings.contact_phone} enabled={motionOn} />
+            </a>
+          </div>
+        ) : (
+          <div className="lg:col-span-6">
+            <h2 className="font-display font-semibold uppercase text-[clamp(3.4rem,11vw,11.25rem)] leading-[0.95em] tracking-[-0.06em]">
+              {section?.heading || "HAVE A PROJECT IN MIND?"}
+            </h2>
+          </div>
+        )}
+
+        <div
+          className={`${
+            fullBleedLime ? "lg:col-span-7 order-1 lg:order-2" : "lg:col-span-6"
+          } space-y-8`}
+        >
+          {fullBleedLime && (
+            <h1 className="font-display font-semibold uppercase text-[clamp(3.8rem,11vw,11.25rem)] leading-[1em] tracking-[-0.06em]">
+              {section?.heading || "HAVE A PROJECT IN MIND?"}
+            </h1>
+          )}
+          <p className="font-body text-[18px] lg:text-[20px] leading-[1.35em]">
+            {section?.body ||
+              "Feel free to reach out and inquire about appointment or ask a question. Fill out the form with a short description of your idea, including placement and approximate size."}
+          </p>
+
+          <form onSubmit={handleSubmit} className="space-y-5">
+            <div>
+              <label
+                htmlFor="contact-name"
+                className="block font-display text-[16px] uppercase mb-1.5"
+              >
+                NAME
+              </label>
+              <input
+                id="contact-name"
+                type="text"
+                required
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Jane Smith"
+                className="w-full bg-transparent border border-[#0f0f0f] p-[12px] font-body text-[18px] leading-[1.2em] text-[#0f0f0f] placeholder:text-[#0f0f0f]/50 rounded-none focus:outline-none focus:shadow-[2px_2px_0px_0px_#0f0f0f] transition-shadow"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="contact-company"
+                className="block font-display text-[16px] uppercase mb-1.5"
+              >
+                COMPANY
+              </label>
+              <input
+                id="contact-company"
+                type="text"
+                required
+                value={company}
+                onChange={(e) => setCompany(e.target.value)}
+                placeholder="Framer"
+                className="w-full bg-transparent border border-[#0f0f0f] p-[12px] font-body text-[18px] leading-[1.2em] text-[#0f0f0f] placeholder:text-[#0f0f0f]/50 rounded-none focus:outline-none focus:shadow-[2px_2px_0px_0px_#0f0f0f] transition-shadow"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="contact-email"
+                className="block font-display text-[16px] uppercase mb-1.5"
+              >
+                EMAIL
+              </label>
+              <input
+                id="contact-email"
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="jane@framer.com"
+                className="w-full bg-transparent border border-[#0f0f0f] p-[12px] font-body text-[18px] leading-[1.2em] text-[#0f0f0f] placeholder:text-[#0f0f0f]/50 rounded-none focus:outline-none focus:shadow-[2px_2px_0px_0px_#0f0f0f] transition-shadow"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="contact-message"
+                className="block font-display text-[16px] uppercase mb-1.5"
+              >
+                MESSAGE
+              </label>
+              <textarea
+                id="contact-message"
+                rows={4}
+                required
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                placeholder="Hi there,"
+                className="w-full bg-transparent border border-[#0f0f0f] p-[12px] font-body text-[18px] leading-[1.2em] text-[#0f0f0f] placeholder:text-[#0f0f0f]/50 rounded-none focus:outline-none focus:shadow-[2px_2px_0px_0px_#0f0f0f] transition-shadow"
+              />
+            </div>
+
+            {status && (
+              <div
+                role="status"
+                className={`p-3 text-sm font-body border border-[#0f0f0f] ${
+                  status.type === "success"
+                    ? "bg-[#0f0f0f] text-[#d9ff1c]"
+                    : "bg-red-900 text-white"
+                }`}
+              >
+                {status.text}
+              </div>
+            )}
+
+            <button
+              type="submit"
+              disabled={submitting}
+              className="w-full lg:w-[198px] lg:ml-auto block h-[56px] bg-[#0f0f0f] text-[#dbdbd7] hover:text-[#d9ff1c] font-display text-[22px] font-semibold uppercase tracking-[-0.02em] pt-[10px] pb-[13px] rounded-none transition-colors disabled:opacity-60 cursor-pointer"
+            >
+              {submitting
+                ? "SENDING..."
+                : section?.cta_label || "BOOK A CALL"}
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  );
+}

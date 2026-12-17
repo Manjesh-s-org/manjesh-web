@@ -1,0 +1,201 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { connection } from "next/server";
+import SiteHeader from "@/components/layout/SiteHeader";
+import SiteFooter from "@/components/layout/SiteFooter";
+import { getOptimizedImageUrl } from "@/lib/media";
+import ClientMarqueeSection from "@/components/sections/ClientMarqueeSection";
+import TestimonialsSection from "@/components/sections/TestimonialsSection";
+import ContactCtaSection from "@/components/sections/ContactCtaSection";
+import AboutStorySection from "@/components/sections/AboutStorySection";
+import BlogCard from "@/components/sections/BlogCard";
+import Eyebrow from "@/components/ui/Eyebrow";
+import { isMotionEnabled } from "@/lib/motion";
+import {
+  getAboutStats,
+  getClientLogos,
+  getNavigationItems,
+  getPageSections,
+  getPublishedBlogPosts,
+  getSeoForRoute,
+  getSiteSettings,
+  getSocialLinks,
+  getTestimonials,
+} from "@/lib/services/public-data";
+
+export async function generateMetadata(): Promise<Metadata> {
+  try {
+    const seo = await getSeoForRoute("/about");
+    if (!seo) return { title: "About" };
+    return { title: seo.meta_title, description: seo.meta_description };
+  } catch {
+    return { title: "About" };
+  }
+}
+
+async function AboutPageContent() {
+  await connection();
+  const [
+    settings,
+    navItems,
+    socialLinks,
+    aboutSections,
+    homeSections,
+    logos,
+    stats,
+    testimonials,
+    posts,
+  ] = await Promise.all([
+    getSiteSettings(),
+    getNavigationItems(),
+    getSocialLinks(),
+    getPageSections("/about"),
+    getPageSections("/"),
+    getClientLogos(),
+    getAboutStats(),
+    getTestimonials(),
+    getPublishedBlogPosts(),
+  ]);
+
+  const headerNav = navItems.filter((n) => n.location === "header");
+  const footerNav = navItems.filter((n) => n.location === "footer");
+  const mobileNav = navItems.filter((n) => n.location === "mobile_drawer");
+
+  const heroSec = aboutSections.find((s) => s.section_key === "about_hero");
+  const introSec = aboutSections.find((s) => s.section_key === "about_intro");
+  const storySections = aboutSections.filter((s) => s.section_type === "story");
+  const marqueeSec = homeSections.find((s) => s.section_key === "marquee");
+  const testimonialsSec = homeSections.find((s) => s.section_key === "testimonials");
+  const contactSec = homeSections.find((s) => s.section_key === "contact_cta");
+
+  const heroLines = (heroSec?.heading || "TOMMY\nJACOBSON").split("\n");
+
+  return (
+    <main className="flex-1 bg-[var(--surface-light,#dbdbd7)] text-[var(--canvas-dark,#0f0f0f)]">
+      {/* Light Hero with mix-blend-mode: difference */}
+      <section className="relative min-h-[85vh] lg:min-h-screen flex flex-col justify-between overflow-hidden">
+        <SiteHeader
+          settings={settings}
+          headerNav={headerNav}
+          mobileNav={mobileNav}
+          theme="light"
+        />
+
+        {(() => {
+          const aboutHeroImg = getOptimizedImageUrl(heroSec?.media_url, {
+            width: 1200,
+            fallbackKey: "section:about_hero",
+          });
+          return aboutHeroImg ? (
+            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={aboutHeroImg}
+                alt={settings.site_name}
+                className="h-[78%] w-auto object-cover grayscale"
+              />
+            </div>
+          ) : null;
+        })()}
+
+        <div className="relative z-10 px-6 lg:px-[48px] pb-12 pt-8 flex flex-col justify-between flex-1">
+          <h1 className="font-display font-semibold uppercase text-[clamp(4.2rem,14vw,12rem)] leading-[0.88em] tracking-[-0.07em] text-white mix-blend-difference my-auto">
+            <span className="block">{heroLines[0]}</span>
+            {heroLines[1] && (
+              <span className="block lg:text-right">{heroLines[1]}</span>
+            )}
+          </h1>
+
+          {heroSec?.subheading && (
+            <p className="font-display text-[20px] lg:text-[28px] font-semibold uppercase tracking-[-0.04em] self-end max-w-md text-right">
+              {heroSec.subheading}
+            </p>
+          )}
+        </div>
+      </section>
+
+      {/* Logo Marquee */}
+      <ClientMarqueeSection
+        marqueeSection={marqueeSec}
+        logos={logos}
+        settings={settings}
+      />
+
+      {/* Intro + 4 Stats */}
+      <section className="bg-[var(--canvas-dark,#0f0f0f)] text-[var(--surface-light,#dbdbd7)] px-6 lg:px-[48px] py-20 lg:py-32 space-y-16">
+        {introSec && (
+          <div>
+            {introSec.eyebrow && <Eyebrow label={introSec.eyebrow} className="mb-6" />}
+            <p className="font-body font-medium text-[clamp(1.75rem,4.8vw,4.25rem)] leading-[1.18em] tracking-[-0.03em] max-w-5xl">
+              {introSec.body}
+            </p>
+          </div>
+        )}
+
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 pt-12 border-t border-[#5c5c5c]">
+          {stats.map((st) => (
+            <div key={st.id} className="space-y-2">
+              <p className="font-display text-[48px] lg:text-[72px] font-semibold text-[var(--accent-lime,#d9ff1c)] leading-none tracking-[-0.05em]">
+                {st.metric_value}
+              </p>
+              <p className="font-display text-[15px] lg:text-[18px] uppercase text-[#dbdbd7]/80">
+                {st.metric_label}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* The Story */}
+      <AboutStorySection storySections={storySections} settings={settings} />
+
+      {/* Testimonials */}
+      <TestimonialsSection
+        section={testimonialsSec}
+        testimonials={testimonials}
+        settings={settings}
+      />
+
+      {/* Blog Preview */}
+      {posts.length > 0 && (
+        <section className="bg-[var(--canvas-dark,#0f0f0f)] text-[var(--surface-light,#dbdbd7)] px-6 lg:px-[48px] py-20 lg:py-28 space-y-12">
+          <div>
+            <Eyebrow label="BLOG" className="mb-4" />
+            <h2 className="font-display font-semibold uppercase text-[clamp(3rem,8vw,7rem)] leading-[0.95em] tracking-[-0.05em]">
+              THOUGHTS FROM THE STUDIO
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-14 lg:gap-x-10 lg:gap-y-20">
+            {posts.slice(0, 4).map((post) => (
+              <BlogCard
+                key={post.id}
+                post={post}
+                animationsEnabled={isMotionEnabled(settings)}
+                headingAs="h3"
+              />
+            ))}
+          </div>
+        </section>
+      )}
+
+      <ContactCtaSection section={contactSec} settings={settings} />
+      <SiteFooter
+        settings={settings}
+        footerNav={footerNav}
+        socialLinks={socialLinks}
+      />
+    </main>
+  );
+}
+
+export default function AboutPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex-1 min-h-screen bg-[var(--surface-light,#dbdbd7)]" />
+      }
+    >
+      <AboutPageContent />
+    </Suspense>
+  );
+}

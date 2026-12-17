@@ -1,0 +1,1536 @@
+{
+  "exportedAt": "2026-12-17T08:22:29.076Z",
+  "tables": {
+    "site_settings": [
+      {
+        "id": 1,
+        "site_name": "MANJESH",
+        "brand_mark": "MJ",
+        "role_line_1": "FREELANCE CONSULTANT",
+        "role_line_2": "CREATIVE DIRECTOR",
+        "copyright_text": "2026 ©",
+        "contact_email": "INFO@MANJESH.DESIGN",
+        "contact_phone": "+91 9778215489",
+        "footer_wordmark": "MANJESH",
+        "logo_url": null,
+        "favicon_url": null,
+        "color_canvas_dark": "#0f0f0f",
+        "color_surface_charcoal": "#2b2b2b",
+        "color_surface_light": "#dbdbd7",
+        "color_accent_lime": "#d9ff1c",
+        "color_border_muted": "#5c5c5c",
+        "display_font": "Antonio",
+        "body_font": "IBM Plex Sans",
+        "animations_enabled": 1,
+        "animation_preset": "standard",
+        "marquee_speed_seconds": 26,
+        "hero_reveal_duration_ms": 800,
+        "updated_at": "2026-12-16T04:29:24.000Z"
+      }
+    ],
+    "navigation_items": [
+      {
+        "id": 1,
+        "label": "PROJECTS",
+        "href": "/projects",
+        "location": "header",
+        "sort_order": 1,
+        "is_published": 1,
+        "open_in_new_tab": 0,
+        "created_at": "2026-12-14T07:53:50.000Z",
+        "updated_at": "2026-12-14T07:53:50.000Z"
+      },
+      {
+        "id": 2,
+        "label": "ABOUT",
+        "href": "/about",
+        "location": "header",
+        "sort_order": 2,
+        "is_published": 1,
+        "open_in_new_tab": 0,
+        "created_at": "2026-12-14T07:53:50.000Z",
+        "updated_at": "2026-12-14T07:53:50.000Z"
+      },
+      {
+        "id": 3,
+        "label": "BLOG",
+        "href": "/blog",
+        "location": "header",
+        "sort_order": 3,
+        "is_published": 1,
+        "open_in_new_tab": 0,
+        "created_at": "2026-12-14T07:53:50.000Z",
+        "updated_at": "2026-12-14T07:53:50.000Z"
+      },
+      {
+        "id": 4,
+        "label": "CONTACT",
+        "href": "/contact",
+        "location": "header",
+        "sort_order": 4,
+        "is_published": 1,
+        "open_in_new_tab": 0,
+        "created_at": "2026-12-14T07:53:50.000Z",
+        "updated_at": "2026-12-14T07:53:50.000Z"
+      },
+      {
+        "id": 5,
+        "label": "PROJECTS",
+        "href": "/projects",
+        "location": "footer",
+        "sort_order": 1,
+        "is_published": 1,
+        "open_in_new_tab": 0,
+        "created_at": "2026-12-14T07:53:50.000Z",
+        "updated_at": "2026-12-14T07:53:50.000Z"
+      },
+      {
+        "id": 6,
+        "label": "ABOUT",
+        "href": "/about",
+        "location": "footer",
+        "sort_order": 2,
+        "is_published": 1,
+        "open_in_new_tab": 0,
+        "created_at": "2026-12-14T07:53:50.000Z",
+        "updated_at": "2026-12-14T07:53:50.000Z"
+      },
+      {
+        "id": 7,
+        "label": "BLOG",
+        "href": "/blog",
+        "location": "footer",
+        "sort_order": 3,
+        "is_published": 1,
+        "open_in_new_tab": 0,
+        "created_at": "2026-12-14T07:53:51.000Z",
+        "updated_at": "2026-12-14T07:53:51.000Z"
+      },
+      {
+        "id": 8,
+        "label": "CONTACT",
+        "href": "/contact",
+        "location": "footer",
+        "sort_order": 4,
+        "is_published": 1,
+        "open_in_new_tab": 0,
+        "created_at": "2026-12-14T07:53:51.000Z",
+        "updated_at": "2026-12-14T07:53:51.000Z"
+      },
+      {
+        "id": 9,
+        "label": "HOME",
+        "href": "/",
+        "location": "mobile_drawer",
+        "sort_order": 1,
+        "is_published": 1,
+        "open_in_new_tab": 0,
+        "created_at": "2026-12-14T07:53:51.000Z",
+        "updated_at": "2026-12-14T07:53:51.000Z"
+      },
+      {
+        "id": 10,
+        "label": "PROJECTS",
+        "href": "/projects",
+        "location": "mobile_drawer",
+        "sort_order": 2,
+        "is_published": 1,
+        "open_in_new_tab": 0,
+        "created_at": "2026-12-14T07:53:51.000Z",
+        "updated_at": "2026-12-14T07:53:51.000Z"
+      },
+      {
+        "id": 11,
+        "label": "ABOUT",
+        "href": "/about",
+        "location": "mobile_drawer",
+        "sort_order": 3,
+        "is_published": 1,
+        "open_in_new_tab": 0,
+        "created_at": "2026-12-14T07:53:51.000Z",
+        "updated_at": "2026-12-14T07:53:51.000Z"
+      },
+      {
+        "id": 12,
+        "label": "BLOG",
+        "href": "/blog",
+        "location": "mobile_drawer",
+        "sort_order": 4,
+        "is_published": 1,
+        "open_in_new_tab": 0,
+        "created_at": "2026-12-14T07:53:51.000Z",
+        "updated_at": "2026-12-14T07:53:51.000Z"
+      },
+      {
+        "id": 13,
+        "label": "CONTACT",
+        "href": "/contact",
+        "location": "mobile_drawer",
+        "sort_order": 5,
+        "is_published": 1,
+        "open_in_new_tab": 0,
+        "created_at": "2026-12-14T07:53:51.000Z",
+        "updated_at": "2026-12-14T07:53:51.000Z"
+      }
+    ],
+    "social_links": [
+      {
+        "id": 1,
+        "platform": "Instagram",
+        "label": "INSTAGRAM",
+        "url": "https://instagram.com",
+        "sort_order": 1,
+        "is_published": 1,
+        "created_at": "2026-12-14T07:53:52.000Z",
+        "updated_at": "2026-12-14T07:53:52.000Z"
+      },
+      {
+        "id": 2,
+        "platform": "Twitter",
+        "label": "TWITTER",
+        "url": "https://x.com",
+        "sort_order": 2,
+        "is_published": 1,
+        "created_at": "2026-12-14T07:53:52.000Z",
+        "updated_at": "2026-12-14T07:53:52.000Z"
+      },
+      {
+        "id": 3,
+        "platform": "FACEBOOK",
+        "label": "FACEBOOK",
+        "url": "https://facebook.com",
+        "sort_order": 3,
+        "is_published": 1,
+        "created_at": "2026-12-14T07:53:52.000Z",
+        "updated_at": "2026-12-16T04:37:28.000Z"
+      }
+    ],
+    "pages": [
+      {
+        "id": 1,
+        "slug": "/",
+        "title": "Home",
+        "theme_mode": "dark",
+        "is_published": 1,
+        "created_at": "2026-12-14T07:53:52.000Z",
+        "updated_at": "2026-12-14T07:53:52.000Z"
+      },
+      {
+        "id": 2,
+        "slug": "/projects",
+        "title": "Projects",
+        "theme_mode": "dark",
+        "is_published": 1,
+        "created_at": "2026-12-14T07:53:52.000Z",
+        "updated_at": "2026-12-14T07:53:52.000Z"
+      },
+      {
+        "id": 3,
+        "slug": "/about",
+        "title": "About",
+        "theme_mode": "light",
+        "is_published": 1,
+        "created_at": "2026-12-14T07:53:52.000Z",
+        "updated_at": "2026-12-14T07:53:52.000Z"
+      },
+      {
+        "id": 4,
+        "slug": "/blog",
+        "title": "Blog",
+        "theme_mode": "dark",
+        "is_published": 1,
+        "created_at": "2026-12-14T07:53:52.000Z",
+        "updated_at": "2026-12-14T07:53:52.000Z"
+      },
+      {
+        "id": 5,
+        "slug": "/contact",
+        "title": "Contact",
+        "theme_mode": "lime",
+        "is_published": 1,
+        "created_at": "2026-12-14T07:53:52.000Z",
+        "updated_at": "2026-12-14T07:53:52.000Z"
+      }
+    ],
+    "page_sections": [
+      {
+        "id": 1,
+        "page_id": 1,
+        "section_key": "hero",
+        "section_type": "hero",
+        "eyebrow": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+        "heading": "WE EVOLOVE\nBRANDS FORWARD",
+        "subheading": null,
+        "body": null,
+        "cta_label": "PROJECTS 2022-2025",
+        "cta_href": "/projects",
+        "media_url": "https://framerusercontent.com/images/rho2iJxmjId3hQNU4AJs2vYxeI.jpg?width=1920&height=1080",
+        "secondary_media_url": null,
+        "meta_json": {
+          "heading_scale": 100
+        },
+        "sort_order": 1,
+        "is_enabled": 1,
+        "created_at": "2026-12-14T07:53:53.000Z",
+        "updated_at": "2026-12-16T07:20:38.000Z"
+      },
+      {
+        "id": 2,
+        "page_id": 1,
+        "section_key": "marquee",
+        "section_type": "marquee",
+        "eyebrow": null,
+        "heading": "PROUDLY WROKED WITH",
+        "subheading": null,
+        "body": null,
+        "cta_label": null,
+        "cta_href": null,
+        "media_url": null,
+        "secondary_media_url": null,
+        "meta_json": null,
+        "sort_order": 2,
+        "is_enabled": 1,
+        "created_at": "2026-12-14T07:53:53.000Z",
+        "updated_at": "2026-12-14T07:53:53.000Z"
+      },
+      {
+        "id": 3,
+        "page_id": 1,
+        "section_key": "intro",
+        "section_type": "intro",
+        "eyebrow": "INTRO",
+        "heading": "MANJESH",
+        "subheading": "CREATIVE DIRECTOR",
+        "body": "I help brands define how they look, speak, and show up. As a freelance consultant and creative director, I shape strategy, identity, and digital work that holds up over time.",
+        "cta_label": null,
+        "cta_href": null,
+        "media_url": "https://framerusercontent.com/images/6qZGSKq9vol5yMLVhkaptucBWW4.png?width=256&height=256",
+        "secondary_media_url": null,
+        "meta_json": null,
+        "sort_order": 3,
+        "is_enabled": 1,
+        "created_at": "2026-12-14T07:53:53.000Z",
+        "updated_at": "2026-12-16T04:11:26.000Z"
+      },
+      {
+        "id": 4,
+        "page_id": 1,
+        "section_key": "projects",
+        "section_type": "projects",
+        "eyebrow": null,
+        "heading": "SELECTED\nPROJECTS",
+        "subheading": null,
+        "body": null,
+        "cta_label": null,
+        "cta_href": "/projects",
+        "media_url": null,
+        "secondary_media_url": null,
+        "meta_json": null,
+        "sort_order": 4,
+        "is_enabled": 1,
+        "created_at": "2026-12-14T07:53:53.000Z",
+        "updated_at": "2026-12-14T07:53:53.000Z"
+      },
+      {
+        "id": 5,
+        "page_id": 1,
+        "section_key": "services",
+        "section_type": "services",
+        "eyebrow": "SERVICES",
+        "heading": "END TO END SOLUTIONS",
+        "subheading": null,
+        "body": null,
+        "cta_label": null,
+        "cta_href": null,
+        "media_url": null,
+        "secondary_media_url": null,
+        "meta_json": null,
+        "sort_order": 5,
+        "is_enabled": 1,
+        "created_at": "2026-12-14T07:53:53.000Z",
+        "updated_at": "2026-12-14T07:53:53.000Z"
+      },
+      {
+        "id": 6,
+        "page_id": 1,
+        "section_key": "process",
+        "section_type": "process",
+        "eyebrow": "PROCESS",
+        "heading": null,
+        "subheading": null,
+        "body": "The process is built to move from clarity to execution without unnecessary back and forth. Each stage keeps the work focused, intentional, and aligned with real outcomes.",
+        "cta_label": null,
+        "cta_href": null,
+        "media_url": null,
+        "secondary_media_url": null,
+        "meta_json": null,
+        "sort_order": 6,
+        "is_enabled": 1,
+        "created_at": "2026-12-14T07:53:53.000Z",
+        "updated_at": "2026-12-14T07:53:53.000Z"
+      },
+      {
+        "id": 7,
+        "page_id": 1,
+        "section_key": "testimonials",
+        "section_type": "testimonials",
+        "eyebrow": "TESTIMONIALS",
+        "heading": "GOOD WORDS FROM MY CLIENTS",
+        "subheading": null,
+        "body": null,
+        "cta_label": null,
+        "cta_href": null,
+        "media_url": null,
+        "secondary_media_url": null,
+        "meta_json": null,
+        "sort_order": 7,
+        "is_enabled": 1,
+        "created_at": "2026-12-14T07:53:53.000Z",
+        "updated_at": "2026-12-14T07:53:53.000Z"
+      },
+      {
+        "id": 8,
+        "page_id": 1,
+        "section_key": "contact_cta",
+        "section_type": "contact_cta",
+        "eyebrow": null,
+        "heading": "HAVE A PROJECT IN MIND?",
+        "subheading": null,
+        "body": "Feel free to reach out and inquire about appointment or ask a question. Fill out the form with a short description of your idea, including placement and approximate size.",
+        "cta_label": "BOOK A CALL",
+        "cta_href": "/contact",
+        "media_url": null,
+        "secondary_media_url": null,
+        "meta_json": null,
+        "sort_order": 8,
+        "is_enabled": 1,
+        "created_at": "2026-12-14T07:53:53.000Z",
+        "updated_at": "2026-12-14T07:53:53.000Z"
+      },
+      {
+        "id": 9,
+        "page_id": 3,
+        "section_key": "about_hero",
+        "section_type": "about_hero",
+        "eyebrow": null,
+        "heading": "MANJESH",
+        "subheading": "SHAPING HOW BRANDS LOOK, SPEAK, AND EXIST",
+        "body": null,
+        "cta_label": null,
+        "cta_href": null,
+        "media_url": "https://framerusercontent.com/images/mjnO04DiymMWxKj9xBE79n0qM0A.jpg?width=648&height=1080",
+        "secondary_media_url": null,
+        "meta_json": null,
+        "sort_order": 1,
+        "is_enabled": 1,
+        "created_at": "2026-12-14T07:53:53.000Z",
+        "updated_at": "2026-12-16T03:40:20.000Z"
+      },
+      {
+        "id": 10,
+        "page_id": 3,
+        "section_key": "about_intro",
+        "section_type": "about_intro",
+        "eyebrow": "INTRO",
+        "heading": null,
+        "subheading": null,
+        "body": "Manjesh is a multidisciplinary creative strategist and designer crafting distinctive brands, meaningful identities, and impactful digital experiences through thoughtful strategy and design.",
+        "cta_label": null,
+        "cta_href": null,
+        "media_url": null,
+        "secondary_media_url": null,
+        "meta_json": null,
+        "sort_order": 2,
+        "is_enabled": 1,
+        "created_at": "2026-12-14T07:53:53.000Z",
+        "updated_at": "2026-12-16T07:29:44.000Z"
+      },
+      {
+        "id": 11,
+        "page_id": 3,
+        "section_key": "about_story_01",
+        "section_type": "story",
+        "eyebrow": "THE STORY",
+        "heading": "BUILT FOR CLARITY AND SCALE",
+        "subheading": "01 AT THE BEGINING",
+        "body": "What started as hands-on experimentation with typography, editorial layouts, and digital craft evolved into a focused independent consultancy helping ambitious brands cut through noise.",
+        "cta_label": null,
+        "cta_href": null,
+        "media_url": null,
+        "secondary_media_url": null,
+        "meta_json": null,
+        "sort_order": 3,
+        "is_enabled": 1,
+        "created_at": "2026-12-14T07:53:53.000Z",
+        "updated_at": "2026-12-14T07:53:53.000Z"
+      },
+      {
+        "id": 12,
+        "page_id": 3,
+        "section_key": "about_story_02",
+        "section_type": "story",
+        "eyebrow": "THE STORY",
+        "heading": "BUILT FOR CLARITY AND SCALE",
+        "subheading": "02 HOW IT EVOLVED",
+        "body": "Over two decades of creative direction across global markets taught me that restraint, sharp positioning, and systematic execution consistently outperform fleeting trends.",
+        "cta_label": null,
+        "cta_href": null,
+        "media_url": null,
+        "secondary_media_url": null,
+        "meta_json": null,
+        "sort_order": 4,
+        "is_enabled": 1,
+        "created_at": "2026-12-14T07:53:53.000Z",
+        "updated_at": "2026-12-14T07:53:53.000Z"
+      },
+      {
+        "id": 13,
+        "page_id": 5,
+        "section_key": "contact_hero",
+        "section_type": "contact_cta",
+        "eyebrow": null,
+        "heading": "HAVE A PROJECT IN MIND?",
+        "subheading": null,
+        "body": "Feel free to reach out and inquire about appointment or ask a question. Fill out the form with a short description of your idea, including placement and approximate size.",
+        "cta_label": "BOOK A CALL",
+        "cta_href": null,
+        "media_url": null,
+        "secondary_media_url": null,
+        "meta_json": null,
+        "sort_order": 1,
+        "is_enabled": 1,
+        "created_at": "2026-12-14T07:53:54.000Z",
+        "updated_at": "2026-12-14T07:53:54.000Z"
+      },
+      {
+        "id": 30001,
+        "page_id": 2,
+        "section_key": "projects_hero",
+        "section_type": "hero",
+        "eyebrow": null,
+        "heading": "SELECTED\nPROJECTS",
+        "subheading": null,
+        "body": null,
+        "cta_label": null,
+        "cta_href": null,
+        "media_url": null,
+        "secondary_media_url": null,
+        "meta_json": null,
+        "sort_order": 1,
+        "is_enabled": 1,
+        "created_at": "2026-12-16T03:36:21.000Z",
+        "updated_at": "2026-12-16T03:36:21.000Z"
+      },
+      {
+        "id": 30002,
+        "page_id": 4,
+        "section_key": "blog_hero",
+        "section_type": "hero",
+        "eyebrow": null,
+        "heading": "THOUGHTS FROM THE STUDIO",
+        "subheading": null,
+        "body": null,
+        "cta_label": null,
+        "cta_href": null,
+        "media_url": null,
+        "secondary_media_url": null,
+        "meta_json": null,
+        "sort_order": 1,
+        "is_enabled": 1,
+        "created_at": "2026-12-16T03:36:21.000Z",
+        "updated_at": "2026-12-16T03:36:21.000Z"
+      }
+    ],
+    "client_logos": [
+      {
+        "id": 1,
+        "name": "Goipsum",
+        "logo_url": "https://framerusercontent.com/images/PKgjZhXrUMJ9mIQd3VBbuz3cp9w.svg",
+        "alt_text": "Goipsum logo",
+        "sort_order": 1,
+        "is_published": 1,
+        "created_at": "2026-12-14T07:53:54.000Z",
+        "updated_at": "2026-12-14T07:53:54.000Z"
+      },
+      {
+        "id": 2,
+        "name": "Amara",
+        "logo_url": "https://framerusercontent.com/images/X7SRcS2kCuB6raVPZOIcIOUwzCA.svg",
+        "alt_text": "Amara logo",
+        "sort_order": 2,
+        "is_published": 1,
+        "created_at": "2026-12-14T07:53:54.000Z",
+        "updated_at": "2026-12-14T07:53:54.000Z"
+      },
+      {
+        "id": 3,
+        "name": "Liva",
+        "logo_url": "https://framerusercontent.com/images/ZgbEvoQ78n6uLlKdONkdgsQvI.svg",
+        "alt_text": "Liva logo",
+        "sort_order": 3,
+        "is_published": 1,
+        "created_at": "2026-12-14T07:53:54.000Z",
+        "updated_at": "2026-12-14T07:53:54.000Z"
+      },
+      {
+        "id": 4,
+        "name": "Kyan",
+        "logo_url": "https://framerusercontent.com/images/LnreWnHO7wuQohWoyxakIBrvSw0.svg",
+        "alt_text": "Kyan logo",
+        "sort_order": 4,
+        "is_published": 1,
+        "created_at": "2026-12-14T07:53:54.000Z",
+        "updated_at": "2026-12-14T07:53:54.000Z"
+      },
+      {
+        "id": 5,
+        "name": "LGPSM",
+        "logo_url": "https://framerusercontent.com/images/nXtiMPAq35jvmMg1vdq5TCS5Crg.svg",
+        "alt_text": "LGPSM logo",
+        "sort_order": 5,
+        "is_published": 1,
+        "created_at": "2026-12-14T07:53:54.000Z",
+        "updated_at": "2026-12-14T07:53:54.000Z"
+      },
+      {
+        "id": 6,
+        "name": "Logoipsum",
+        "logo_url": "https://framerusercontent.com/images/PknVJkUX7FzaohRL4qJ8mHFliw.svg",
+        "alt_text": "Logoipsum logo",
+        "sort_order": 6,
+        "is_published": 1,
+        "created_at": "2026-12-14T07:53:54.000Z",
+        "updated_at": "2026-12-14T07:53:54.000Z"
+      }
+    ],
+    "project_categories": [
+      {
+        "id": 1,
+        "name": "STRATEGY",
+        "slug": "strategy",
+        "created_at": "2026-12-14T07:53:55.000Z"
+      },
+      {
+        "id": 2,
+        "name": "3D ASSETS",
+        "slug": "3d-assets",
+        "created_at": "2026-12-14T07:53:55.000Z"
+      },
+      {
+        "id": 3,
+        "name": "BRAND GUIDELINES",
+        "slug": "brand-guidelines",
+        "created_at": "2026-12-14T07:53:55.000Z"
+      },
+      {
+        "id": 4,
+        "name": "NO CODE DEVELOPMENT",
+        "slug": "no-code-development",
+        "created_at": "2026-12-14T07:53:56.000Z"
+      },
+      {
+        "id": 5,
+        "name": "UX/UI",
+        "slug": "ux-ui",
+        "created_at": "2026-12-14T07:53:56.000Z"
+      },
+      {
+        "id": 6,
+        "name": "BRAND IDENTITY",
+        "slug": "brand-identity",
+        "created_at": "2026-12-14T07:53:57.000Z"
+      },
+      {
+        "id": 7,
+        "name": "PRODUCT EXPERIENCE",
+        "slug": "product-experience",
+        "created_at": "2026-12-14T07:53:57.000Z"
+      },
+      {
+        "id": 8,
+        "name": "VISUAL IDENTITY",
+        "slug": "visual-identity",
+        "created_at": "2026-12-14T07:53:58.000Z"
+      }
+    ],
+    "projects": [
+      {
+        "id": 1,
+        "title": "FRINGE SPORTS",
+        "slug": "fringe-sports",
+        "subtitle": "Designing for movement, personality, and a touch of chaos.",
+        "description": "A kinetic visual identity, 3D asset system, and digital product experience built for a modern athletic community.",
+        "year": "2024",
+        "thumbnail_url": "https://framerusercontent.com/images/cSox48DJKnYGp94pDZLZr4eK8.jpg?scale-down-to=2048",
+        "hero_image_url": "https://framerusercontent.com/images/cSox48DJKnYGp94pDZLZr4eK8.jpg?scale-down-to=2048",
+        "deliverables_json": [
+          "BOOKING FLOW",
+          "MOBILE APP UI",
+          "ADMIN DASHBOARD",
+          "DESIGN TOKENS"
+        ],
+        "timeline_text": "2 MONTHS, AUG 23",
+        "external_cta_label": "DOWNLOAD THE APP",
+        "external_cta_url": "https://td-axis.framer.website/projects/fringe-sports",
+        "client_quote": "Working with Tommy transformed how our athletes and members experience Fringe Sports across every digital touchpoint.",
+        "client_quote_author": "DANA L / HEAD OF PRODUCT",
+        "is_featured": 1,
+        "is_published": 1,
+        "sort_order": 1,
+        "created_at": "2026-12-14T07:53:55.000Z",
+        "updated_at": "2026-12-14T07:53:55.000Z"
+      },
+      {
+        "id": 2,
+        "title": "DRINK CO",
+        "slug": "drink-co",
+        "subtitle": "Challenging fashion stereotypes and celebrating the unexpected.",
+        "description": "End-to-end digital storefront, interactive 3D packaging showcase, and no-code launch architecture.",
+        "year": "2025",
+        "thumbnail_url": "https://framerusercontent.com/images/qPkudtqW3QUB5V7Pac8xJo22A.jpg?scale-down-to=2048",
+        "hero_image_url": "https://framerusercontent.com/images/qPkudtqW3QUB5V7Pac8xJo22A.jpg?scale-down-to=2048",
+        "deliverables_json": [
+          "WEB DESIGN",
+          "3D PACKAGING",
+          "NO-CODE BUILD",
+          "DESIGN SYSTEM"
+        ],
+        "timeline_text": "6 WEEKS, JAN 25",
+        "external_cta_label": "VIEW LIVE SITE",
+        "external_cta_url": "https://td-axis.framer.website/projects/drink-co",
+        "client_quote": "Bold, unapologetic, and effortless to scale as we launched new flavors globally.",
+        "client_quote_author": "MARA K / FOUNDER",
+        "is_featured": 1,
+        "is_published": 1,
+        "sort_order": 2,
+        "created_at": "2026-12-14T07:53:56.000Z",
+        "updated_at": "2026-12-14T07:53:56.000Z"
+      },
+      {
+        "id": 3,
+        "title": "SPREY ZEST",
+        "slug": "sprey-zest",
+        "subtitle": "Bold packaging and branding that brings excitement and personality.",
+        "description": "A vibrant identity system and product experience engineered to command shelf presence and social momentum.",
+        "year": "2025",
+        "thumbnail_url": "https://framerusercontent.com/images/9ZQUATqYK8Kanq7tqQjV3szSLM.jpg?scale-down-to=2048",
+        "hero_image_url": "https://framerusercontent.com/images/9ZQUATqYK8Kanq7tqQjV3szSLM.jpg?scale-down-to=2048",
+        "deliverables_json": [
+          "BRAND IDENTITY",
+          "PACKAGING",
+          "ART DIRECTION",
+          "E-COMMERCE UI"
+        ],
+        "timeline_text": "3 MONTHS, MAR 25",
+        "external_cta_label": "EXPLORE CASE STUDY",
+        "external_cta_url": "https://td-axis.framer.website/projects/sprey-zest",
+        "client_quote": "Our retail sell-through doubled within sixty days of rolling out the new visual system.",
+        "client_quote_author": "JORDAN V / VP BRAND",
+        "is_featured": 1,
+        "is_published": 1,
+        "sort_order": 3,
+        "created_at": "2026-12-14T07:53:57.000Z",
+        "updated_at": "2026-12-14T07:53:57.000Z"
+      },
+      {
+        "id": 4,
+        "title": "FAUXXX",
+        "slug": "fauxxx",
+        "subtitle": "Designing for movement, personality, and a touch of chaos.",
+        "description": "High-contrast editorial direction, custom 3D motion assets, and comprehensive brand guidelines.",
+        "year": "2026",
+        "thumbnail_url": "https://framerusercontent.com/images/4jCHxxaEgl9hD3dfOiYKjiLPh4.jpg?scale-down-to=2048",
+        "hero_image_url": "https://framerusercontent.com/images/4jCHxxaEgl9hD3dfOiYKjiLPh4.jpg?scale-down-to=2048",
+        "deliverables_json": [
+          "BRAND GUIDELINES",
+          "3D MOTION",
+          "CAMPAIGN DIRECTION",
+          "WEB UI"
+        ],
+        "timeline_text": "8 WEEKS, JAN 26",
+        "external_cta_label": "VIEW CAMPAIGN",
+        "external_cta_url": "https://td-axis.framer.website/projects/fauxxx",
+        "client_quote": "Every asset feels unmistakably ours—sharp, fearless, and built for culture.",
+        "client_quote_author": "SOPHIA R / CREATIVE LEAD",
+        "is_featured": 1,
+        "is_published": 1,
+        "sort_order": 4,
+        "created_at": "2026-12-14T07:53:57.000Z",
+        "updated_at": "2026-12-14T07:53:57.000Z"
+      },
+      {
+        "id": 5,
+        "title": "FORMULA VINTAGE",
+        "slug": "formula-vintage",
+        "subtitle": "Heritage motorsport storytelling translated into a modern digital archive.",
+        "description": "Visual identity, editorial curation, and responsive UX/UI for a collector motorsport platform.",
+        "year": "2025",
+        "thumbnail_url": "https://framerusercontent.com/images/cSox48DJKnYGp94pDZLZr4eK8.jpg?scale-down-to=2048",
+        "hero_image_url": "https://framerusercontent.com/images/cSox48DJKnYGp94pDZLZr4eK8.jpg?scale-down-to=2048",
+        "deliverables_json": [
+          "VISUAL IDENTITY",
+          "UX/UI",
+          "EDITORIAL ARCHIVE",
+          "DESIGN TOKENS"
+        ],
+        "timeline_text": "10 WEEKS, OCT 25",
+        "external_cta_label": "VISIT ARCHIVE",
+        "external_cta_url": "https://td-axis.framer.website/projects/formula-vintage",
+        "client_quote": "A rare balance of archival respect and contemporary digital speed.",
+        "client_quote_author": "LUCAS M / DIRECTOR",
+        "is_featured": 0,
+        "is_published": 1,
+        "sort_order": 5,
+        "created_at": "2026-12-14T07:53:58.000Z",
+        "updated_at": "2026-12-14T07:53:58.000Z"
+      }
+    ],
+    "project_category_map": [
+      {
+        "project_id": 1,
+        "category_id": 1,
+        "sort_order": 1
+      },
+      {
+        "project_id": 1,
+        "category_id": 2,
+        "sort_order": 2
+      },
+      {
+        "project_id": 1,
+        "category_id": 3,
+        "sort_order": 3
+      },
+      {
+        "project_id": 2,
+        "category_id": 2,
+        "sort_order": 3
+      },
+      {
+        "project_id": 2,
+        "category_id": 4,
+        "sort_order": 1
+      },
+      {
+        "project_id": 2,
+        "category_id": 5,
+        "sort_order": 2
+      },
+      {
+        "project_id": 3,
+        "category_id": 1,
+        "sort_order": 1
+      },
+      {
+        "project_id": 3,
+        "category_id": 6,
+        "sort_order": 2
+      },
+      {
+        "project_id": 3,
+        "category_id": 7,
+        "sort_order": 3
+      },
+      {
+        "project_id": 4,
+        "category_id": 1,
+        "sort_order": 1
+      },
+      {
+        "project_id": 4,
+        "category_id": 2,
+        "sort_order": 2
+      },
+      {
+        "project_id": 4,
+        "category_id": 3,
+        "sort_order": 3
+      },
+      {
+        "project_id": 5,
+        "category_id": 1,
+        "sort_order": 1
+      },
+      {
+        "project_id": 5,
+        "category_id": 5,
+        "sort_order": 3
+      },
+      {
+        "project_id": 5,
+        "category_id": 8,
+        "sort_order": 2
+      }
+    ],
+    "project_media": [
+      {
+        "id": 1,
+        "project_id": 1,
+        "media_url": "https://framerusercontent.com/images/cSox48DJKnYGp94pDZLZr4eK8.jpg?scale-down-to=2048",
+        "caption": null,
+        "section_title": "DIRECTION & SYSTEM",
+        "section_body": "Built around bold typographic hierarchy, tactile photography, and modular components that scale effortlessly across web and product surfaces.",
+        "sort_order": 1,
+        "created_at": "2026-12-14T07:53:56.000Z"
+      },
+      {
+        "id": 2,
+        "project_id": 2,
+        "media_url": "https://framerusercontent.com/images/qPkudtqW3QUB5V7Pac8xJo22A.jpg?scale-down-to=2048",
+        "caption": null,
+        "section_title": "DIRECTION & SYSTEM",
+        "section_body": "Built around bold typographic hierarchy, tactile photography, and modular components that scale effortlessly across web and product surfaces.",
+        "sort_order": 1,
+        "created_at": "2026-12-14T07:53:56.000Z"
+      },
+      {
+        "id": 3,
+        "project_id": 3,
+        "media_url": "https://framerusercontent.com/images/9ZQUATqYK8Kanq7tqQjV3szSLM.jpg?scale-down-to=2048",
+        "caption": null,
+        "section_title": "DIRECTION & SYSTEM",
+        "section_body": "Built around bold typographic hierarchy, tactile photography, and modular components that scale effortlessly across web and product surfaces.",
+        "sort_order": 1,
+        "created_at": "2026-12-14T07:53:57.000Z"
+      },
+      {
+        "id": 4,
+        "project_id": 4,
+        "media_url": "https://framerusercontent.com/images/4jCHxxaEgl9hD3dfOiYKjiLPh4.jpg?scale-down-to=2048",
+        "caption": null,
+        "section_title": "DIRECTION & SYSTEM",
+        "section_body": "Built around bold typographic hierarchy, tactile photography, and modular components that scale effortlessly across web and product surfaces.",
+        "sort_order": 1,
+        "created_at": "2026-12-14T07:53:58.000Z"
+      },
+      {
+        "id": 5,
+        "project_id": 5,
+        "media_url": "https://framerusercontent.com/images/cSox48DJKnYGp94pDZLZr4eK8.jpg?scale-down-to=2048",
+        "caption": null,
+        "section_title": "DIRECTION & SYSTEM",
+        "section_body": "Built around bold typographic hierarchy, tactile photography, and modular components that scale effortlessly across web and product surfaces.",
+        "sort_order": 1,
+        "created_at": "2026-12-14T07:53:58.000Z"
+      }
+    ],
+    "services": [
+      {
+        "id": 1,
+        "sequence_number": "01",
+        "title": "BRAND IDENTITY",
+        "description": "Built to give brands a clear point of view and a system they can actually use. Focused on creating a distinct visual direction that holds up across every touchpoint and stays consistent as the brand grows.",
+        "price_amount": "$3,000",
+        "price_label": "STARTING FROM",
+        "image_url": "https://framerusercontent.com/images/h2odWMGfala5pRxKzdXKoR8x8.png",
+        "sort_order": 1,
+        "is_published": 1,
+        "created_at": "2026-12-14T07:53:59.000Z",
+        "updated_at": "2026-12-14T07:53:59.000Z"
+      },
+      {
+        "id": 2,
+        "sequence_number": "02",
+        "title": "DIGITAL DESIGN",
+        "description": "Designed to translate brand direction into clear, usable digital experiences. The focus is on structure, clarity, and systems that make products easier to navigate and maintain over time at scale.",
+        "price_amount": "$1,500",
+        "price_label": "STARTING FROM",
+        "image_url": "https://framerusercontent.com/images/2o4B1xwRh8TCG6qcjoef2R999VA.png",
+        "sort_order": 2,
+        "is_published": 1,
+        "created_at": "2026-12-14T07:53:59.000Z",
+        "updated_at": "2026-12-14T07:53:59.000Z"
+      },
+      {
+        "id": 3,
+        "sequence_number": "03",
+        "title": "CREATIVE DIRECTION",
+        "description": "Guided to keep the work consistent, focused, and aligned as it scales. Ensures that every output follows a clear direction and maintains a strong and cohesive visual presence.",
+        "price_amount": "$3,500",
+        "price_label": "STARTING FROM",
+        "image_url": "https://framerusercontent.com/images/vyXkAemG1ZqF3HvVswQrEAT3m4.png",
+        "sort_order": 3,
+        "is_published": 1,
+        "created_at": "2026-12-14T07:54:00.000Z",
+        "updated_at": "2026-12-14T07:54:00.000Z"
+      },
+      {
+        "id": 4,
+        "sequence_number": "04",
+        "title": "BRAND STRATEGY",
+        "description": "Built to define what the brand stands for and how it positions itself clearly. Provides a foundation that guides decisions, messaging, and long-term direction.",
+        "price_amount": "$4,600",
+        "price_label": "STARTING FROM",
+        "image_url": "https://framerusercontent.com/images/CxYZVT0QzVbUKsFoPXCFlDVeINo.png",
+        "sort_order": 4,
+        "is_published": 1,
+        "created_at": "2026-12-14T07:54:00.000Z",
+        "updated_at": "2026-12-14T07:54:00.000Z"
+      }
+    ],
+    "service_features": [
+      {
+        "id": 1,
+        "service_id": 1,
+        "label": "VISUAL SYSTEMS",
+        "sort_order": 1
+      },
+      {
+        "id": 2,
+        "service_id": 1,
+        "label": "LOGO DESIGN",
+        "sort_order": 2
+      },
+      {
+        "id": 3,
+        "service_id": 1,
+        "label": "COLOR SYSTEMS",
+        "sort_order": 3
+      },
+      {
+        "id": 4,
+        "service_id": 1,
+        "label": "BRAND GUIDELINES",
+        "sort_order": 4
+      },
+      {
+        "id": 5,
+        "service_id": 1,
+        "label": "ART DIRECTION",
+        "sort_order": 5
+      },
+      {
+        "id": 6,
+        "service_id": 1,
+        "label": "IDENTITY AUDITS",
+        "sort_order": 6
+      },
+      {
+        "id": 7,
+        "service_id": 2,
+        "label": "WEBSITE DESIGN",
+        "sort_order": 1
+      },
+      {
+        "id": 8,
+        "service_id": 2,
+        "label": "LANDING PAGES",
+        "sort_order": 2
+      },
+      {
+        "id": 9,
+        "service_id": 2,
+        "label": "PRODUCT UI",
+        "sort_order": 3
+      },
+      {
+        "id": 10,
+        "service_id": 2,
+        "label": "DESIGN SYSTEMS",
+        "sort_order": 4
+      },
+      {
+        "id": 11,
+        "service_id": 2,
+        "label": "PROTOTYPING",
+        "sort_order": 5
+      },
+      {
+        "id": 12,
+        "service_id": 2,
+        "label": "PERFORMANCE OPTIMIZATION",
+        "sort_order": 6
+      },
+      {
+        "id": 13,
+        "service_id": 3,
+        "label": "CAMPAIGN DIRECTION",
+        "sort_order": 1
+      },
+      {
+        "id": 14,
+        "service_id": 3,
+        "label": "VISUAL STORYTELLING",
+        "sort_order": 2
+      },
+      {
+        "id": 15,
+        "service_id": 3,
+        "label": "BRAND CAMPAIGNS",
+        "sort_order": 3
+      },
+      {
+        "id": 16,
+        "service_id": 3,
+        "label": "CONTENT DIRECTION",
+        "sort_order": 4
+      },
+      {
+        "id": 17,
+        "service_id": 3,
+        "label": "SHOOT DIRECTION",
+        "sort_order": 5
+      },
+      {
+        "id": 18,
+        "service_id": 4,
+        "label": "BRAND ARCHITECTURE",
+        "sort_order": 1
+      },
+      {
+        "id": 19,
+        "service_id": 4,
+        "label": "MESSAGING FRAMEWORKS",
+        "sort_order": 2
+      },
+      {
+        "id": 20,
+        "service_id": 4,
+        "label": "AUDIENCE DEFINITION",
+        "sort_order": 3
+      },
+      {
+        "id": 21,
+        "service_id": 4,
+        "label": "VALUE PROPOSITION",
+        "sort_order": 4
+      }
+    ],
+    "process_steps": [
+      {
+        "id": 1,
+        "step_number": "01",
+        "title": "DISCOVERY",
+        "description": "We define the problem, audience, and opportunity before any creative direction begins.",
+        "sort_order": 1,
+        "is_published": 1,
+        "created_at": "2026-12-14T07:54:01.000Z",
+        "updated_at": "2026-12-14T07:54:01.000Z"
+      },
+      {
+        "id": 2,
+        "step_number": "02",
+        "title": "CONCEPT",
+        "description": "We define the problem, audience, and opportunity before any creative direction begins.",
+        "sort_order": 2,
+        "is_published": 1,
+        "created_at": "2026-12-14T07:54:01.000Z",
+        "updated_at": "2026-12-14T07:54:01.000Z"
+      },
+      {
+        "id": 3,
+        "step_number": "03",
+        "title": "EXECUTION",
+        "description": "We produce assets with precision and consistency across every channel and growth.",
+        "sort_order": 3,
+        "is_published": 1,
+        "created_at": "2026-12-14T07:54:01.000Z",
+        "updated_at": "2026-12-14T07:54:01.000Z"
+      },
+      {
+        "id": 4,
+        "step_number": "04",
+        "title": "LAUNCH",
+        "description": "We deliver, refine, and optimize for long-term impact.",
+        "sort_order": 4,
+        "is_published": 1,
+        "created_at": "2026-12-14T07:54:01.000Z",
+        "updated_at": "2026-12-14T07:54:01.000Z"
+      }
+    ],
+    "testimonials": [
+      {
+        "id": 1,
+        "headline": "THE WORK NEVER FEELS OVERWORKED",
+        "quote": "Manjesh brings a rare mix of taste, clarity, and calm to the process. Decisions feel considered, the work never feels overworked, and collaboration is straightforward and focused.",
+        "client_name": "NOAH MARCH",
+        "designation": "CO FOUNDER & CEO AT NU HOPE",
+        "avatar_url": "https://framerusercontent.com/images/6qZGSKq9vol5yMLVhkaptucBWW4.png?width=256&height=256",
+        "sort_order": 1,
+        "is_published": 1,
+        "created_at": "2026-12-14T07:54:01.000Z",
+        "updated_at": "2026-12-16T04:13:53.000Z"
+      },
+      {
+        "id": 2,
+        "headline": "CLEAR DECISIONS, STRONG OUTCOMES",
+        "quote": "Manjesh has a sharp sense for what matters and what doesn’t. The work feels intentional from the start, with decisions made confidently and without overexplaining. It’s rare to work with someone who knows how to simplify without losing character.",
+        "client_name": "ELENA BROOKS",
+        "designation": "FOUNDER AT STUDIO VALE",
+        "avatar_url": "https://framerusercontent.com/images/6qZGSKq9vol5yMLVhkaptucBWW4.png?width=256&height=256",
+        "sort_order": 2,
+        "is_published": 1,
+        "created_at": "2026-12-14T07:54:01.000Z",
+        "updated_at": "2026-12-16T04:14:07.000Z"
+      },
+      {
+        "id": 3,
+        "headline": "TASTE YOU CAN RELY ON",
+        "quote": "Manjesh brings clarity to complex problems. The work never feels busy or forced, and the restraint is what gives it strength. There’s a clear point of view, but also the discipline to stop before it becomes too much.",
+        "client_name": "MARCUS LEE",
+        "designation": "CREATIVE DIRECTOR AT NORTHLINE",
+        "avatar_url": "https://framerusercontent.com/images/6qZGSKq9vol5yMLVhkaptucBWW4.png?width=256&height=256",
+        "sort_order": 3,
+        "is_published": 1,
+        "created_at": "2026-12-14T07:54:02.000Z",
+        "updated_at": "2026-12-16T04:14:21.000Z"
+      }
+    ],
+    "blog_categories": [],
+    "blog_posts": [
+      {
+        "id": 1,
+        "title": "THE ANATOMY OF A STRONG BRAND LAUNCH",
+        "slug": "the-anatomy-of-a-strong-brand-launch",
+        "excerpt": "How positioning, visual discipline, and launch sequencing work together to create lasting momentum.",
+        "content_markdown": "A strong brand launch is rarely about volume—it is about alignment. When positioning, typography, product UI, and campaign storytelling reinforce the same core truth, audiences remember you.\n\n- Start with a sharp point of view before designing assets.\n- Build modular design tokens so launch pages stay cohesive.\n- Sequence your rollout across owned channels before paid amplification.",
+        "cover_image_url": "https://framerusercontent.com/images/cSox48DJKnYGp94pDZLZr4eK8.jpg?scale-down-to=2048",
+        "author_name": "TOMMY JACOBSON",
+        "author_role": "CREATIVE DIRECTOR",
+        "tags_json": [
+          "BRANDING",
+          "SOCIAL MEDIA",
+          "TECH"
+        ],
+        "published_at": "2026-01-14T18:30:00.000Z",
+        "is_published": 1,
+        "sort_order": 1,
+        "created_at": "2026-12-14T07:54:02.000Z",
+        "updated_at": "2026-12-14T07:54:02.000Z"
+      },
+      {
+        "id": 2,
+        "title": "THE POWER OF PRODUCT DESIGN THAT GETS OUT OF THE WAY",
+        "slug": "the-power-of-product-design-that-gets-out-of-the-way",
+        "excerpt": "Why clarity, hierarchy, and restraint outperform ornamental interfaces over time.",
+        "content_markdown": "Great product design feels inevitable. By stripping away decorative friction and establishing unmistakable typographic hierarchy, users move directly toward their goal.\n\n- Prioritize legibility and contrast.\n- Let motion clarify state transitions rather than distract.",
+        "cover_image_url": "https://framerusercontent.com/images/qPkudtqW3QUB5V7Pac8xJo22A.jpg?scale-down-to=2048",
+        "author_name": "TOMMY JACOBSON",
+        "author_role": "CREATIVE DIRECTOR",
+        "tags_json": [
+          "UX/UI",
+          "PRODUCT",
+          "SYSTEMS"
+        ],
+        "published_at": "2026-01-03T18:30:00.000Z",
+        "is_published": 1,
+        "sort_order": 2,
+        "created_at": "2026-12-14T07:54:02.000Z",
+        "updated_at": "2026-12-14T07:54:02.000Z"
+      },
+      {
+        "id": 3,
+        "title": "DON'T JUST POST. CAMPAIGN.",
+        "slug": "don-t-just-post-campaign",
+        "excerpt": "Turning scattered social output into cohesive creative direction that compounds brand equity.",
+        "content_markdown": "Posting daily without an overarching creative thesis dilutes your brand. Treat every drop as a focused campaign with a clear visual hook and measurable intent.",
+        "cover_image_url": "https://framerusercontent.com/images/9ZQUATqYK8Kanq7tqQjV3szSLM.jpg?scale-down-to=2048",
+        "author_name": "TOMMY JACOBSON",
+        "author_role": "CREATIVE DIRECTOR",
+        "tags_json": [
+          "CREATIVE DIRECTION",
+          "CAMPAIGNS"
+        ],
+        "published_at": "2025-12-11T18:30:00.000Z",
+        "is_published": 1,
+        "sort_order": 3,
+        "created_at": "2026-12-14T07:54:02.000Z",
+        "updated_at": "2026-12-14T07:54:02.000Z"
+      },
+      {
+        "id": 4,
+        "title": "WHY YOUR BRAND ISN'T JUST A LOGO",
+        "slug": "why-your-brand-isn-t-just-a-logo",
+        "excerpt": "A logo is a signature; a brand is the complete system of behavior, voice, and craft.",
+        "content_markdown": "Logos alone cannot carry a business. True brand equity lives in how your product feels, how your copy speaks, and how consistently your visual language shows up.",
+        "cover_image_url": "https://framerusercontent.com/images/4jCHxxaEgl9hD3dfOiYKjiLPh4.jpg?scale-down-to=2048",
+        "author_name": "TOMMY JACOBSON",
+        "author_role": "CREATIVE DIRECTOR",
+        "tags_json": [
+          "BRANDING",
+          "STRATEGY"
+        ],
+        "published_at": "2025-11-19T18:30:00.000Z",
+        "is_published": 1,
+        "sort_order": 4,
+        "created_at": "2026-12-14T07:54:02.000Z",
+        "updated_at": "2026-12-14T07:54:02.000Z"
+      }
+    ],
+    "faqs": [
+      {
+        "id": 1,
+        "question": "HOW LONG DO PROJECTS USUALLY TAKE?",
+        "answer": "Most brand identity and website engagements take between 4 and 8 weeks depending on scope, deliverables, and feedback cadence.",
+        "sort_order": 1,
+        "is_published": 1,
+        "created_at": "2026-12-14T07:54:02.000Z",
+        "updated_at": "2026-12-14T07:54:02.000Z"
+      },
+      {
+        "id": 2,
+        "question": "WHAT’S INCLUDED IN THE PROCESS?",
+        "answer": "Every engagement includes discovery, strategic positioning, visual direction, production-ready design systems, and launch support.",
+        "sort_order": 2,
+        "is_published": 1,
+        "created_at": "2026-12-14T07:54:02.000Z",
+        "updated_at": "2026-12-14T07:54:02.000Z"
+      },
+      {
+        "id": 3,
+        "question": "DO YOU HANDLE BRANDING AND WEBSITES?",
+        "answer": "Yes. Combining brand identity and digital design ensures your positioning translates seamlessly into the final web experience.",
+        "sort_order": 3,
+        "is_published": 1,
+        "created_at": "2026-12-14T07:54:03.000Z",
+        "updated_at": "2026-12-14T07:54:03.000Z"
+      },
+      {
+        "id": 4,
+        "question": "WHAT HAPPENS AFTER THE LAUNCH?",
+        "answer": "You receive full guidelines, reusable components, and optional ongoing creative direction retainer support as your team scales.",
+        "sort_order": 4,
+        "is_published": 1,
+        "created_at": "2026-12-14T07:54:03.000Z",
+        "updated_at": "2026-12-14T07:54:03.000Z"
+      },
+      {
+        "id": 5,
+        "question": "WHO WILL I BE WORKING WITH?",
+        "answer": "You work directly with me—Tommy Jacobson—from initial discovery through final delivery, with trusted specialist collaborators when needed.",
+        "sort_order": 5,
+        "is_published": 1,
+        "created_at": "2026-12-14T07:54:03.000Z",
+        "updated_at": "2026-12-14T07:54:03.000Z"
+      }
+    ],
+    "about_stats": [
+      {
+        "id": 1,
+        "metric_value": "350+",
+        "metric_label": "COMPLETED PROJECTS",
+        "sort_order": 1,
+        "is_published": 1
+      },
+      {
+        "id": 2,
+        "metric_value": "20+",
+        "metric_label": "YEARS IN THE GAME",
+        "sort_order": 2,
+        "is_published": 1
+      },
+      {
+        "id": 3,
+        "metric_value": "290+",
+        "metric_label": "HAPPY CLIENTS",
+        "sort_order": 3,
+        "is_published": 1
+      },
+      {
+        "id": 4,
+        "metric_value": "25+",
+        "metric_label": "COUNTRIES SERVED",
+        "sort_order": 4,
+        "is_published": 1
+      }
+    ],
+    "media_assets": [
+      {
+        "id": 1,
+        "title": "Hero Portrait",
+        "url": "https://framerusercontent.com/images/rho2iJxmjId3hQNU4AJs2vYxeI.jpg?width=1920&height=1080",
+        "public_id": null,
+        "mime_type": "image/jpeg",
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "alt_text": "Monochrome profile portrait in baseball cap",
+        "created_at": "2026-12-14T07:54:04.000Z",
+        "updated_at": "2026-12-14T07:54:04.000Z"
+      },
+      {
+        "id": 2,
+        "title": "About Hero Portrait",
+        "url": "https://framerusercontent.com/images/mjnO04DiymMWxKj9xBE79n0qM0A.jpg?width=648&height=1080",
+        "public_id": null,
+        "mime_type": "image/jpeg",
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "alt_text": "Tommy Jacobson monochrome studio portrait",
+        "created_at": "2026-12-14T07:54:04.000Z",
+        "updated_at": "2026-12-14T07:54:04.000Z"
+      },
+      {
+        "id": 3,
+        "title": "Tommy Jacobson Avatar",
+        "url": "https://framerusercontent.com/images/6qZGSKq9vol5yMLVhkaptucBWW4.png?width=256&height=256",
+        "public_id": null,
+        "mime_type": "image/png",
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "alt_text": "Tommy Jacobson avatar",
+        "created_at": "2026-12-14T07:54:04.000Z",
+        "updated_at": "2026-12-14T07:54:04.000Z"
+      },
+      {
+        "id": 4,
+        "title": "Fringe Sports Cover",
+        "url": "https://framerusercontent.com/images/cSox48DJKnYGp94pDZLZr4eK8.jpg?scale-down-to=2048",
+        "public_id": null,
+        "mime_type": "image/jpeg",
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "alt_text": "Fringe Sports campaign portrait",
+        "created_at": "2026-12-14T07:54:04.000Z",
+        "updated_at": "2026-12-14T07:54:04.000Z"
+      },
+      {
+        "id": 5,
+        "title": "Drink Co Cover",
+        "url": "https://framerusercontent.com/images/qPkudtqW3QUB5V7Pac8xJo22A.jpg?scale-down-to=2048",
+        "public_id": null,
+        "mime_type": "image/jpeg",
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "alt_text": "Drink Co visual showcase",
+        "created_at": "2026-12-14T07:54:04.000Z",
+        "updated_at": "2026-12-14T07:54:04.000Z"
+      },
+      {
+        "id": 6,
+        "title": "Sprey Zest Cover",
+        "url": "https://framerusercontent.com/images/9ZQUATqYK8Kanq7tqQjV3szSLM.jpg?scale-down-to=2048",
+        "public_id": null,
+        "mime_type": "image/jpeg",
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "alt_text": "Sprey Zest packaging design",
+        "created_at": "2026-12-14T07:54:04.000Z",
+        "updated_at": "2026-12-14T07:54:04.000Z"
+      },
+      {
+        "id": 7,
+        "title": "Fauxxx Cover",
+        "url": "https://framerusercontent.com/images/4jCHxxaEgl9hD3dfOiYKjiLPh4.jpg?scale-down-to=2048",
+        "public_id": null,
+        "mime_type": "image/jpeg",
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "alt_text": "Fauxxx editorial portrait",
+        "created_at": "2026-12-14T07:54:04.000Z",
+        "updated_at": "2026-12-14T07:54:04.000Z"
+      },
+      {
+        "id": 8,
+        "title": "Service 01 Brand Identity",
+        "url": "https://framerusercontent.com/images/h2odWMGfala5pRxKzdXKoR8x8.png",
+        "public_id": null,
+        "mime_type": "image/png",
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "alt_text": "Brand Identity editorial photography",
+        "created_at": "2026-12-14T07:54:04.000Z",
+        "updated_at": "2026-12-14T07:54:04.000Z"
+      },
+      {
+        "id": 9,
+        "title": "Service 02 Digital Design",
+        "url": "https://framerusercontent.com/images/2o4B1xwRh8TCG6qcjoef2R999VA.png",
+        "public_id": null,
+        "mime_type": "image/png",
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "alt_text": "Digital Design editorial photography",
+        "created_at": "2026-12-14T07:54:04.000Z",
+        "updated_at": "2026-12-14T07:54:04.000Z"
+      },
+      {
+        "id": 10,
+        "title": "Service 03 Creative Direction",
+        "url": "https://framerusercontent.com/images/vyXkAemG1ZqF3HvVswQrEAT3m4.png",
+        "public_id": null,
+        "mime_type": "image/png",
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "alt_text": "Creative Direction editorial photography",
+        "created_at": "2026-12-14T07:54:04.000Z",
+        "updated_at": "2026-12-14T07:54:04.000Z"
+      },
+      {
+        "id": 11,
+        "title": "Service 04 Brand Strategy",
+        "url": "https://framerusercontent.com/images/CxYZVT0QzVbUKsFoPXCFlDVeINo.png",
+        "public_id": null,
+        "mime_type": "image/png",
+        "width": null,
+        "height": null,
+        "bytes": null,
+        "alt_text": "Brand Strategy editorial photography",
+        "created_at": "2026-12-14T07:54:04.000Z",
+        "updated_at": "2026-12-14T07:54:04.000Z"
+      }
+    ],
+    "contact_submissions": [],
+    "seo_metadata": [
+      {
+        "id": 1,
+        "route_path": "/",
+        "meta_title": "Mnanjesh— Freelance Consultant & Creative Director",
+        "meta_description": "Shaping strategy, brand identity, and digital experiences that hold up over time.",
+        "canonical_url": null,
+        "og_image_url": null,
+        "robots_directive": "index, follow",
+        "updated_at": "2026-12-16T04:02:55.000Z"
+      },
+      {
+        "id": 2,
+        "route_path": "/projects",
+        "meta_title": "Selected Projects —  Manjesh",
+        "meta_description": "Explore selected brand identity, digital design, and creative direction case studies.",
+        "canonical_url": null,
+        "og_image_url": null,
+        "robots_directive": "index, follow",
+        "updated_at": "2026-12-16T04:04:17.000Z"
+      },
+      {
+        "id": 3,
+        "route_path": "/about",
+        "meta_title": "About — Manjesh",
+        "meta_description": "20+ years shaping how brands look, speak, and exist across global markets.",
+        "canonical_url": null,
+        "og_image_url": null,
+        "robots_directive": "index, follow",
+        "updated_at": "2026-12-16T04:03:36.000Z"
+      },
+      {
+        "id": 4,
+        "route_path": "/blog",
+        "meta_title": "Thoughts From The Studio — Manjesh",
+        "meta_description": "Essays on brand launches, product design, creative direction, and strategy.",
+        "canonical_url": null,
+        "og_image_url": null,
+        "robots_directive": "index, follow",
+        "updated_at": "2026-12-16T04:03:56.000Z"
+      },
+      {
+        "id": 5,
+        "route_path": "/contact",
+        "meta_title": "Contact —  Manjesh",
+        "meta_description": "Have a project in mind? Book a call or inquire about brand and digital engagements.",
+        "canonical_url": null,
+        "og_image_url": null,
+        "robots_directive": "index, follow",
+        "updated_at": "2026-12-16T04:04:08.000Z"
+      }
+    ]
+  }
+}
