@@ -84,8 +84,8 @@ export default function HeroSection({
       <div className="relative z-20">{children}</div>
 
       {/* Hero Display Headline & Bottom CTA */}
-      <div className="relative z-10 px-6 lg:px-[48px] pb-10 lg:pb-14 pt-12 flex flex-col justify-end flex-1">
-        <div className="my-auto py-8">
+      <div className="relative z-10 px-6 pb-10 pt-8 lg:pl-[7.7vw] lg:pr-[2.6vw] lg:pt-0 lg:pb-[clamp(32px,7.5vh,56px)] flex flex-col justify-between flex-1">
+        <div className="my-auto">
           {(() => {
             const rawScale = Number(section.meta_json?.heading_scale ?? 100);
             const scale = Number.isFinite(rawScale)
@@ -97,29 +97,30 @@ export default function HeroSection({
                   scale === 100
                     ? undefined
                     : {
-                        fontSize: `calc(clamp(4.1rem,13.2vw,11.875rem) * ${scale / 100})`,
+                        fontSize: `calc(clamp(4.1rem,min(12.6vw,26.2vh),11.875rem) * ${scale / 100})`,
                       }
                 }
-                className="font-display font-semibold uppercase text-[var(--accent-lime,#d4ff00)] text-[clamp(4.1rem,13.2vw,11.875rem)] leading-[0.9em] tracking-[-0.07em]"
+                className="font-display font-semibold uppercase text-[var(--accent-lime,#d4ff00)] text-[clamp(4.1rem,min(12.6vw,26.2vh),11.875rem)] leading-[0.9em] tracking-[-0.07em]"
               >
                 <span className="block">{line1}</span>
-                {line2 && <span className="block lg:pl-[16%]">{line2}</span>}
+                {line2 && <span className="block lg:pl-[10.9vw]">{line2}</span>}
               </h1>
             );
           })()}
         </div>
 
         {section.cta_label && section.cta_href && (
-          <div className="pt-4">
+          <div className="pt-2 lg:pt-0">
             <Link
               href={section.cta_href}
-              className="inline-flex items-center gap-2 font-display text-[24px] lg:text-[28px] font-semibold leading-[1.1em] tracking-[-0.04em] uppercase text-[var(--accent-lime,#d4ff00)]"
+              className="inline-flex items-center gap-2 font-display text-[22px] lg:text-[clamp(21px,1.92vw,28px)] font-semibold leading-[1.08em] tracking-[-0.04em] uppercase text-[var(--accent-lime,#d4ff00)]"
             >
               <RollingText
                 text={section.cta_label}
+                className="leading-[1.08em]"
                 enabled={isMotionEnabled(settings)}
               />
-              <ArrowUpRight className="w-6 h-6 shrink-0" />
+              <ArrowUpRight className="w-5 h-5 lg:w-[0.95em] lg:h-[0.95em] shrink-0" />
             </Link>
           </div>
         )}

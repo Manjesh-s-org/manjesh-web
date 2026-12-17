@@ -3,6 +3,32 @@ import { isMotionEnabled } from "@/lib/motion";
 import { getOptimizedImageUrl } from "@/lib/media";
 import type { ClientLogo, PageSection, SiteSettings } from "@/types/cms";
 
+export const DEFAULT_MARQUEE_TEXTS = [
+  "Creative Thinker",
+  "Strategic Problem Solver",
+  "Creative Director",
+  "Brand Strategist",
+  "Social Media Management",
+  "Digital Marketing Strategist",
+  "Content Creator",
+  "Visual Storyteller",
+  "Brand Development",
+  "Campaign Strategy",
+];
+
+function parseMarqueeTexts(raw: unknown): string[] {
+  if (Array.isArray(raw)) {
+    return raw.map((item) => String(item).trim()).filter(Boolean);
+  }
+  if (typeof raw === "string") {
+    return raw
+      .split(/[|\n]+/)
+      .map((item) => item.trim())
+      .filter(Boolean);
+  }
+  return [];
+}
+
 export default function ClientMarqueeSection({
   marqueeSection,
   introSection,
@@ -14,18 +40,51 @@ export default function ClientMarqueeSection({
   logos: ClientLogo[];
   settings: SiteSettings;
 }) {
-  const marqueeItems = [...logos, ...logos];
+  const meta = marqueeSection?.meta_json ?? null;
+  const rawMode = meta?.display_mode;
+  const displayMode: "text" | "logos" =
+    rawMode === "text" || rawMode === "logos"
+      ? rawMode
+      : logos.length > 0
+        ? "logos"
+        : "text";
+
+  const parsedTexts = parseMarqueeTexts(meta?.marquee_texts);
+  const textItems =
+    parsedTexts.length > 0 ? parsedTexts : DEFAULT_MARQUEE_TEXTS;
+
+  const showHeading =
+    typeof meta?.show_heading === "boolean"
+      ? meta.show_heading
+      : displayMode === "logos";
+
+  const motionOn = isMotionEnabled(settings);
+  const hasMarqueeContent =
+    Boolean(marqueeSection) &&
+    (displayMode === "text" ? textItems.length > 0 : logos.length > 0);
+
+  const marqueeLogoItems = [...logos, ...logos];
+  const marqueeTextItems = [...textItems, ...textItems];
 
   return (
     <section className="bg-[var(--surface-light,#dbdbd7)] text-[var(--canvas-dark,#0f0f0f)]">
-      {/* Client Logo Marquee */}
-      {marqueeSection && logos.length > 0 && (
-        <div className="border-b border-[var(--border-muted,#5c5c5c)] py-6 lg:py-8 overflow-hidden">
-          <div className="px-6 lg:px-[48px] mb-5">
-            <p className="font-display text-[16px] uppercase tracking-normal text-[#0f0f0f]/80">
-              {marqueeSection.heading}
-            </p>
-          </div>
+      {/* Marquee Strip (supports both Text/Titles mode and Client Logos mode) */}
+      {hasMarqueeContent && (
+        <div
+          className={`border-b border-[var(--border-muted,#5c5c5c)] overflow-hidden ${
+            displayMode === "text" && !showHeading
+              ? "py-5 lg:py-7"
+              : "py-6 lg:py-8"
+          }`}
+        >
+          {showHeading && marqueeSection?.heading && (
+            <div className="px-6 lg:px-[48px] mb-5">
+              <p className="font-display text-[16px] uppercase tracking-normal text-[#0f0f0f]/80">
+                {marqueeSection.heading}
+              </p>
+            </div>
+          )}
+
           <div
             className="overflow-hidden"
             style={
@@ -34,30 +93,66 @@ export default function ClientMarqueeSection({
               } as React.CSSProperties
             }
           >
-            <div
-              className={
-                isMotionEnabled(settings)
-                  ? "animate-marquee items-center gap-16 lg:gap-24 pr-16 lg:pr-24"
-                  : "flex flex-wrap items-center gap-12 px-6 lg:px-[48px]"
-              }
-            >
-              {marqueeItems.map((logo, idx) => (
-                <div
-                  key={`${logo.id}-${idx}`}
-                  className="shrink-0 h-8 lg:h-10 flex items-center opacity-85 hover:opacity-100 transition-opacity"
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={getOptimizedImageUrl(logo.logo_url, {
-                      width: 320,
-                      fallbackKey: `client:${logo.name}`,
-                    })}
-                    alt={logo.alt_text || logo.name}
-                    className="h-full w-auto object-contain"
-                  />
-                </div>
-              ))}
-            </div>
+            {displayMode === "text" ? (
+              <div
+                className={
+                  motionOn
+                    ? "animate-marquee items-center"
+                    : "flex flex-wrap items-center gap-y-3 px-6 lg:px-[48px]"
+                }
+              >
+                {(motionOn ? marqueeTextItems : textItems).map((label, idx, arr) => (
+                  <div
+                    key={`${label}-${idx}`}
+                    className="inline-flex items-center shrink-0"
+                  >
+                    <span className="font-supporting text-[19px] sm:text-[21px] lg:text-[24px] font-medium tracking-[-0.015em] leading-[1.2] text-[#0f0f0f] whitespace-nowrap">
+                      {label}
+                    </span>
+                    {(motionOn || idx < arr.length - 1) && (
+                      <span
+                        aria-hidden="true"
+                        className="mx-5 lg:mx-7 inline-block w-[2px] h-[22px] lg:h-[26px] bg-[var(--accent-lime,#d4ff00)] shrink-0"
+                      />
+                    )}
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div
+                className={
+                  motionOn
+                    ? "animate-marquee items-center gap-16 lg:gap-24 pr-16 lg:pr-24"
+                    : "flex flex-wrap items-center gap-12 px-6 lg:px-[48px]"
+                }
+              >
+                {(motionOn ? marqueeLogoItems : logos).map((logo, idx) => {
+                  const hasLogoUrl = Boolean(logo.logo_url?.trim());
+                  return (
+                    <div
+                      key={`${logo.id}-${idx}`}
+                      className="shrink-0 h-8 lg:h-10 flex items-center opacity-85 hover:opacity-100 transition-opacity"
+                    >
+                      {hasLogoUrl ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={getOptimizedImageUrl(logo.logo_url, {
+                            width: 320,
+                            fallbackKey: `client:${logo.name}`,
+                          })}
+                          alt={logo.alt_text || logo.name}
+                          className="h-full w-auto object-contain"
+                        />
+                      ) : (
+                        <span className="font-supporting text-[19px] lg:text-[22px] font-medium tracking-[-0.015em] text-[#0f0f0f] whitespace-nowrap">
+                          {logo.name}
+                        </span>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
           </div>
         </div>
       )}

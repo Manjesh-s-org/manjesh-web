@@ -22,10 +22,11 @@ export default function RollingText({
   }
 
   const chars = Array.from(text);
+  const hasLeading = /\bleading-/.test(className);
 
   return (
     <span
-      className={`group/roll relative inline-flex overflow-hidden leading-[1.1em] ${className}`}
+      className={`group/roll relative inline-flex overflow-hidden ${hasLeading ? "" : "leading-[1.1em]"} ${className}`.trim()}
     >
       <span className="inline-flex">
         {chars.map((char, i) => (

@@ -29,32 +29,32 @@ export default function SiteHeader({
       <header className={`relative z-30 w-full ${inkClass}`}>
         <nav
           aria-label="Primary"
-          className="w-full px-6 pt-6 pb-4 lg:h-[144px] lg:px-[48px] lg:pt-[32px] lg:pb-0 flex items-start justify-between gap-2 bg-transparent"
+          className="w-full px-6 pt-6 pb-4 lg:px-[2.6vw] lg:pt-[18px] lg:pb-0 flex items-start justify-between gap-2 bg-transparent"
         >
-          {/* Column 1: TJ Logo (18% width matching Framer .framer-1oa4p7q) */}
+          {/* Column 1: Brand Monogram (18% width, aligned top & bottom with 2 header lines) */}
           <div className="lg:w-[18%] shrink-0">
             <Link
               href="/"
               aria-label={settings.site_name}
-              className="inline-block hover:opacity-80 transition-opacity"
+              className="inline-flex items-start leading-none hover:opacity-80 transition-opacity"
             >
-              <BrandMark settings={settings} />
+              <BrandMark settings={settings} variant="header" />
             </Link>
           </div>
 
-          {/* Middle Group: Role Lines + Nav Links (flex: 2 0 0, gap: 80px matching Framer .framer-1edov7g) */}
+          {/* Middle Group: Role Lines + Nav Links */}
           <div className="hidden lg:flex lg:flex-1 lg:items-start lg:gap-[80px]">
             {/* Column 2: Role Lines */}
             <div className="flex-[2]">
-              <h3 className="font-display text-[28px] font-semibold leading-[1.08em] tracking-[-0.04em] uppercase">
+              <h3 className="font-display text-[clamp(21px,1.92vw,28px)] font-semibold leading-[1.08em] tracking-[-0.04em] uppercase">
                 {settings.role_line_1}
               </h3>
-              <h3 className="font-display text-[28px] font-semibold leading-[1.08em] tracking-[-0.04em] uppercase">
+              <h3 className="font-display text-[clamp(21px,1.92vw,28px)] font-semibold leading-[1.08em] tracking-[-0.04em] uppercase">
                 {settings.role_line_2}
               </h3>
             </div>
 
-            {/* Column 3: Vertical Nav Links (tight stack, gap: 0) */}
+            {/* Column 3: Vertical Nav Links (tight stack matching role line height) */}
             <div className="flex-1 flex flex-col items-start gap-0">
               {headerNav.map((item) => (
                 <Link
@@ -62,10 +62,11 @@ export default function SiteHeader({
                   href={item.href}
                   target={item.open_in_new_tab ? "_blank" : undefined}
                   rel={item.open_in_new_tab ? "noopener noreferrer" : undefined}
-                  className="inline-flex font-display text-[28px] font-semibold leading-[1.05em] tracking-[-0.04em] uppercase"
+                  className="inline-flex font-display text-[clamp(21px,1.92vw,28px)] font-semibold leading-[1.08em] tracking-[-0.04em] uppercase"
                 >
                   <RollingText
                     text={item.label}
+                    className="leading-[1.08em]"
                     enabled={isMotionEnabled(settings)}
                   />
                 </Link>
@@ -75,7 +76,7 @@ export default function SiteHeader({
 
           {/* Column 4: Copyright (Desktop) */}
           <div className="hidden lg:block shrink-0 text-right pl-6">
-            <span className="font-display text-[28px] font-semibold leading-[1.08em] tracking-[-0.04em] uppercase">
+            <span className="block font-display text-[clamp(21px,1.92vw,28px)] font-semibold leading-[1.08em] tracking-[-0.04em] uppercase">
               {settings.copyright_text}
             </span>
           </div>
