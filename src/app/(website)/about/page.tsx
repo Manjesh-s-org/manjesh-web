@@ -103,7 +103,8 @@ async function AboutPageContent() {
                 alt={settings.site_name}
                 loading="eager"
                 fetchPriority="high"
-                className="h-[78%] w-auto object-cover grayscale"
+                pictureClassName="block h-[78%]"
+                className="h-full w-auto object-cover grayscale"
               />
             </div>
           ) : null;

@@ -114,6 +114,7 @@ async function BlogDetailContent({
                     alt={post.title}
                     loading="eager"
                     fetchPriority="high"
+                    pictureClassName="block w-full h-full"
                     className="w-full h-full object-cover"
                   />
                 </div>

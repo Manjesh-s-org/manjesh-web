@@ -42,7 +42,8 @@ function ServicePanel({
           alt={service.title}
           loading="lazy"
           draggable={false}
-          className="absolute inset-0 h-full w-full object-cover"
+          pictureClassName="absolute inset-0 block h-full w-full"
+          className="h-full w-full object-cover"
         />
       </div>
 

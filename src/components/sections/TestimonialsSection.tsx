@@ -118,6 +118,7 @@ export default function TestimonialsSection({
                     mobileSizes="(max-width: 1023px) 420px, 100vw"
                     fallbackKey="testimonial:0"
                     alt={current.client_name}
+                    pictureClassName="block h-full w-full"
                     className="h-full w-full object-cover object-top"
                   />
                 ) : (
