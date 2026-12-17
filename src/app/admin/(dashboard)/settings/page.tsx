@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Check } from "lucide-react";
 import ImageUploadField from "@/components/admin/ImageUploadField";
+import ResponsiveImagePair from "@/components/admin/ResponsiveImagePair";
 
 export default function AdminSettingsPage() {
   const [form, setForm] = useState<Record<string, unknown> | null>(null);
@@ -83,23 +84,32 @@ export default function AdminSettingsPage() {
           {textField("copyright_text", "Copyright Text")}
           {textField("footer_wordmark", "Footer Giant Wordmark")}
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-          <div>
-            <label className="block text-xs uppercase tracking-wider text-[#dbdbd7]/70 mb-1.5">
-              Custom Logo Image (Optional, overrides monogram)
-            </label>
-            <ImageUploadField
-              value={String(form.logo_url ?? "")}
-              onChange={(nextUrl) => setForm({ ...form, logo_url: nextUrl })}
-            />
-          </div>
+        <div className="space-y-4 pt-2">
+          <ResponsiveImagePair
+            label="Custom Brand Logo (Optional, overrides monogram)"
+            desktopValue={String(form.logo_url ?? "")}
+            mobileValue={String(form.mobile_logo_url ?? "")}
+            onDesktopChange={(nextUrl) =>
+              setForm((prev) => (prev ? { ...prev, logo_url: nextUrl } : prev))
+            }
+            onMobileChange={(nextUrl) =>
+              setForm((prev) =>
+                prev ? { ...prev, mobile_logo_url: nextUrl } : prev
+              )
+            }
+            mobileHelpText="Optional mobile logo (<1024px) shown in mobile header/drawer/footer. Falls back to desktop logo if blank."
+          />
           <div>
             <label className="block text-xs uppercase tracking-wider text-[#dbdbd7]/70 mb-1.5">
               Favicon Image (Optional)
             </label>
             <ImageUploadField
               value={String(form.favicon_url ?? "")}
-              onChange={(nextUrl) => setForm({ ...form, favicon_url: nextUrl })}
+              onChange={(nextUrl) =>
+                setForm((prev) =>
+                  prev ? { ...prev, favicon_url: nextUrl } : prev
+                )
+              }
             />
           </div>
         </div>

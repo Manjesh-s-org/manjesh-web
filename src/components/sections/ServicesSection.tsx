@@ -3,8 +3,8 @@
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import Eyebrow from "@/components/ui/Eyebrow";
+import ResponsiveImage from "@/components/ui/ResponsiveImage";
 import { isMotionEnabled } from "@/lib/motion";
-import { getOptimizedImageUrl } from "@/lib/media";
 import type { PageSection, ServiceItem, SiteSettings } from "@/types/cms";
 
 /** Width of the heading panel (vw) before the first service panel. */
@@ -31,12 +31,14 @@ function ServicePanel({
           horizontal ? "lg:w-[39vw] lg:shrink-0" : "lg:w-[39%] lg:shrink-0"
         }`}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={getOptimizedImageUrl(service.image_url, {
-            width: 1200,
-            fallbackKey: `service:${service.sequence_number}`,
-          })}
+        <ResponsiveImage
+          desktopUrl={service.image_url}
+          mobileUrl={service.mobile_image_url}
+          desktopWidth={1200}
+          mobileWidth={900}
+          desktopSizes="40vw"
+          mobileSizes="100vw"
+          fallbackKey={`service:${service.sequence_number}`}
           alt={service.title}
           loading="lazy"
           draggable={false}

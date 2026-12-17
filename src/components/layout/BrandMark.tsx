@@ -1,9 +1,9 @@
 import type { SiteSettings } from "@/types/cms";
-import { getOptimizedImageUrl } from "@/lib/media";
+import ResponsiveImage from "@/components/ui/ResponsiveImage";
 
 /**
  * Renders the dynamic brand monogram (e.g. TJ, MJ, BJ, CJ) from site_settings.brand_mark,
- * or a custom logo image if site_settings.logo_url is set.
+ * or custom desktop/mobile logo images if configured in site_settings.
  */
 export default function BrandMark({
   settings,
@@ -14,12 +14,17 @@ export default function BrandMark({
   className?: string;
   variant?: "default" | "header";
 }) {
-  if (settings.logo_url) {
+  if (settings.logo_url || settings.mobile_logo_url) {
     return (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img
-        src={getOptimizedImageUrl(settings.logo_url, { width: 240 })}
+      <ResponsiveImage
+        desktopUrl={settings.logo_url}
+        mobileUrl={settings.mobile_logo_url}
+        desktopWidth={320}
+        mobileWidth={240}
+        desktopSizes="180px"
+        mobileSizes="140px"
         alt={settings.site_name}
+        loading="eager"
         className={`${
           variant === "header"
             ? "h-[44px] lg:h-[clamp(40px,3.63vw,53px)] lg:mt-[6px]"

@@ -32,16 +32,19 @@ export async function PUT(request: NextRequest) {
     const d = parsed.data;
 
     const prevRows = await dbQuery<RowDataPacket[]>(
-      "SELECT logo_url, favicon_url FROM site_settings LIMIT 1"
+      "SELECT logo_url, mobile_logo_url, favicon_url FROM site_settings LIMIT 1"
     );
     const prevLogo = prevRows[0]?.logo_url ? String(prevRows[0].logo_url) : null;
+    const prevMobileLogo = prevRows[0]?.mobile_logo_url
+      ? String(prevRows[0].mobile_logo_url)
+      : null;
     const prevFavicon = prevRows[0]?.favicon_url ? String(prevRows[0].favicon_url) : null;
 
     await dbExecute(
       `UPDATE site_settings SET
         site_name = ?, brand_mark = ?, role_line_1 = ?, role_line_2 = ?,
         copyright_text = ?, contact_email = ?, contact_phone = ?, footer_wordmark = ?,
-        logo_url = ?, favicon_url = ?,
+        logo_url = ?, mobile_logo_url = ?, favicon_url = ?,
         color_canvas_dark = ?, color_surface_charcoal = ?, color_surface_light = ?,
         color_accent_lime = ?, color_border_muted = ?,
         display_font = ?, body_font = ?,
@@ -57,6 +60,7 @@ export async function PUT(request: NextRequest) {
         d.contact_phone,
         d.footer_wordmark,
         d.logo_url || null,
+        d.mobile_logo_url || null,
         d.favicon_url || null,
         d.color_canvas_dark,
         d.color_surface_charcoal,
@@ -74,6 +78,7 @@ export async function PUT(request: NextRequest) {
 
     invalidatePublicTags([CACHE_TAGS.SITE_SETTINGS], ["/", "/about", "/projects", "/blog", "/contact"]);
     await cleanupReplacedMedia(prevLogo, d.logo_url);
+    await cleanupReplacedMedia(prevMobileLogo, d.mobile_logo_url);
     await cleanupReplacedMedia(prevFavicon, d.favicon_url);
     return NextResponse.json({ ok: true });
   } catch (err) {

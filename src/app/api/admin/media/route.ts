@@ -3,7 +3,13 @@ import { RowDataPacket } from "mysql2/promise";
 import { dbExecute, dbQuery } from "@/lib/db/pool";
 import { requireAdminApi } from "@/lib/auth/api-guard";
 import { isCloudinaryConfigured } from "@/lib/env";
-import { configureCloudinary, deleteFromCloudinary } from "@/lib/cloudinary";
+import { CACHE_TAGS, invalidatePublicTags } from "@/lib/cache-tags";
+import {
+  clearMediaUrlReferences,
+  configureCloudinary,
+  deleteFromCloudinary,
+  isMediaUrlReferenced,
+} from "@/lib/cloudinary";
 
 const ALLOWED_MIME = new Set([
   "image/jpeg",
@@ -72,6 +78,7 @@ export async function POST(request: NextRequest) {
     const file = formData.get("file");
     const title = String(formData.get("title") || "").trim();
     const altText = String(formData.get("alt_text") || "").trim();
+    const variant = String(formData.get("variant") || "").trim();
 
     if (!(file instanceof File)) {
       return NextResponse.json({ error: "No file provided" }, { status: 400 });
@@ -90,6 +97,7 @@ export async function POST(request: NextRequest) {
     }
 
     const cld = configureCloudinary();
+    const folder = variant === "mobile" ? "td-axis-cms/mobile" : "td-axis-cms";
 
     const buffer = Buffer.from(await file.arrayBuffer());
     const uploaded = await new Promise<{
@@ -101,7 +109,7 @@ export async function POST(request: NextRequest) {
     }>((resolve, reject) => {
       const stream = cld.uploader.upload_stream(
         {
-          folder: "td-axis-cms",
+          folder,
           resource_type: file.type.startsWith("video/") ? "video" : "image",
         },
         (err, result) => {
@@ -112,11 +120,14 @@ export async function POST(request: NextRequest) {
       stream.end(buffer);
     });
 
+    const assetTitle =
+      title || (variant === "mobile" ? `[Mobile] ${file.name}` : file.name);
+
     const res = await dbExecute(
       `INSERT INTO media_assets (title, url, public_id, mime_type, width, height, bytes, alt_text)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
       [
-        title || file.name,
+        assetTitle,
         uploaded.secure_url,
         uploaded.public_id,
         file.type,
@@ -148,19 +159,39 @@ export async function DELETE(request: NextRequest) {
     );
     if (rows[0]) {
       const mime = String(rows[0].mime_type || "");
+      const assetUrl = rows[0].url ? String(rows[0].url) : "";
       await deleteFromCloudinary({
         publicId: rows[0].public_id ? String(rows[0].public_id) : null,
-        url: rows[0].url ? String(rows[0].url) : null,
+        url: assetUrl || null,
         resourceType: mime.startsWith("video/") ? "video" : "image",
       });
+      if (assetUrl) {
+        await clearMediaUrlReferences(assetUrl);
+        invalidatePublicTags(
+          [
+            CACHE_TAGS.SITE_SETTINGS,
+            CACHE_TAGS.PAGES,
+            CACHE_TAGS.CLIENT_LOGOS,
+            CACHE_TAGS.PROJECTS,
+            CACHE_TAGS.SERVICES,
+            CACHE_TAGS.TESTIMONIALS,
+            CACHE_TAGS.BLOG,
+            CACHE_TAGS.SEO,
+          ],
+          ["/", "/about", "/projects", "/blog", "/contact"]
+        );
+      }
     }
     await dbExecute("DELETE FROM media_assets WHERE id = ?", [id]);
     return NextResponse.json({ ok: true });
   }
 
   if (urlParam) {
-    await deleteFromCloudinary({ url: urlParam });
-    await dbExecute("DELETE FROM media_assets WHERE url = ?", [urlParam]);
+    // Only delete unreferenced temporary uploads so saved CMS records are never broken
+    if (!(await isMediaUrlReferenced(urlParam))) {
+      await deleteFromCloudinary({ url: urlParam });
+      await dbExecute("DELETE FROM media_assets WHERE url = ?", [urlParam]);
+    }
     return NextResponse.json({ ok: true });
   }
 

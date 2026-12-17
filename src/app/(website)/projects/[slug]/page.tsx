@@ -6,7 +6,7 @@ import { ArrowUpRight } from "lucide-react";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import ContactCtaSection from "@/components/sections/ContactCtaSection";
-import { getOptimizedImageUrl } from "@/lib/media";
+import ResponsiveImage from "@/components/ui/ResponsiveImage";
 import Eyebrow from "@/components/ui/Eyebrow";
 import {
   getNavigationItems,
@@ -49,13 +49,17 @@ async function ProjectDetailContent({
     <main className="flex-1 bg-[var(--canvas-dark,#0f0f0f)] text-[var(--surface-light,#dbdbd7)]">
       {/* Hero */}
       <section className="relative min-h-[75vh] lg:min-h-[90vh] flex flex-col justify-between overflow-hidden">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={getOptimizedImageUrl(project.hero_image_url || project.thumbnail_url, {
-            width: 1920,
-            fallbackKey: `project:${project.slug}`,
-          })}
+        <ResponsiveImage
+          desktopUrl={project.hero_image_url || project.thumbnail_url}
+          mobileUrl={project.mobile_hero_image_url || project.mobile_thumbnail_url}
+          desktopWidth={1920}
+          mobileWidth={1080}
+          desktopSizes="100vw"
+          mobileSizes="100vw"
+          fallbackKey={`project:${project.slug}`}
           alt={project.title}
+          loading="eager"
+          fetchPriority="high"
           className="absolute inset-0 w-full h-full object-cover opacity-75"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0f0f0f] via-[#0f0f0f]/30 to-[#0f0f0f]/60" />
@@ -147,13 +151,16 @@ async function ProjectDetailContent({
                 </div>
               )}
               <div className="w-full h-[360px] sm:h-[520px] lg:h-[680px] overflow-hidden bg-[#1a1a1a]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={getOptimizedImageUrl(m.media_url, {
-                    width: 1600,
-                    fallbackKey: `project:${project.slug}`,
-                  })}
+                <ResponsiveImage
+                  desktopUrl={m.media_url}
+                  mobileUrl={m.mobile_media_url}
+                  desktopWidth={1600}
+                  mobileWidth={900}
+                  desktopSizes="95vw"
+                  mobileSizes="100vw"
+                  fallbackKey={`project:${project.slug}`}
                   alt={m.caption || project.title}
+                  loading="lazy"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -189,13 +196,16 @@ async function ProjectDetailContent({
                 href={`/projects/${p.slug}`}
                 className="group relative block h-[340px] overflow-hidden bg-[#1a1a1a]"
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={getOptimizedImageUrl(p.thumbnail_url, {
-                    width: 1200,
-                    fallbackKey: `project:${p.slug}`,
-                  })}
+                <ResponsiveImage
+                  desktopUrl={p.thumbnail_url}
+                  mobileUrl={p.mobile_thumbnail_url}
+                  desktopWidth={1200}
+                  mobileWidth={800}
+                  desktopSizes="50vw"
+                  mobileSizes="100vw"
+                  fallbackKey={`project:${p.slug}`}
                   alt={p.title}
+                  loading="lazy"
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0f0f0f]/85 via-transparent to-transparent" />

@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Check } from "lucide-react";
-import ImageUploadField from "@/components/admin/ImageUploadField";
+import { Check, Smartphone } from "lucide-react";
+import ResponsiveImagePair from "@/components/admin/ResponsiveImagePair";
 
 interface PageRow {
   id: number;
@@ -22,6 +22,7 @@ interface SectionRow {
   cta_label: string | null;
   cta_href: string | null;
   media_url: string | null;
+  mobile_media_url: string | null;
   meta_json?: Record<string, unknown> | null;
   sort_order: number;
   is_enabled: number | boolean;
@@ -155,6 +156,12 @@ export default function AdminPagesPage() {
                 >
                   {sec.is_enabled ? "Enabled" : "Hidden"}
                 </span>
+                {sec.mobile_media_url && (
+                  <span className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 uppercase border border-[#d9ff1c]/50 text-[#d9ff1c]">
+                    <Smartphone className="w-3 h-3" />
+                    Mobile Image
+                  </span>
+                )}
               </div>
               <p className="text-xs text-[#dbdbd7]/70 truncate max-w-xl">
                 {sec.heading || sec.body || "(Configured via linked module)"}
@@ -177,7 +184,7 @@ export default function AdminPagesPage() {
         <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
           <form
             onSubmit={saveSection}
-            className="bg-[#161616] border border-[#5c5c5c] w-full max-w-xl max-h-[90vh] overflow-y-auto p-6 space-y-4"
+            className="bg-[#161616] border border-[#5c5c5c] w-full max-w-3xl max-h-[90vh] overflow-y-auto p-6 space-y-4"
           >
             <h2 className="text-sm font-semibold uppercase tracking-wider text-[#d9ff1c]">
               Edit Section: {editing.section_key}
@@ -440,17 +447,26 @@ export default function AdminPagesPage() {
               </div>
             ))}
 
-            <div>
-              <label className="block text-xs uppercase tracking-wider text-[#dbdbd7]/70 mb-1">
-                Media Image
-              </label>
-              <ImageUploadField
-                value={String(editing.media_url ?? "")}
-                onChange={(nextUrl) =>
-                  setEditing({ ...editing, media_url: nextUrl })
-                }
-              />
-            </div>
+            <ResponsiveImagePair
+              label="Section Media Image"
+              desktopValue={String(editing.media_url ?? "")}
+              mobileValue={String(editing.mobile_media_url ?? "")}
+              onDesktopChange={(nextUrl) =>
+                setEditing((prev) =>
+                  prev ? { ...prev, media_url: nextUrl } : prev
+                )
+              }
+              onMobileChange={(nextUrl) =>
+                setEditing((prev) =>
+                  prev ? { ...prev, mobile_media_url: nextUrl } : prev
+                )
+              }
+              mobileHelpText={
+                editing.section_key === "hero"
+                  ? "Portrait hero image shown on mobile (<1024px) including the fluid distortion background. Falls back to desktop image if blank."
+                  : "Optional (<1024px). Automatically reuses the desktop image optimized for mobile if blank."
+              }
+            />
 
             <div>
               <label className="block text-xs uppercase tracking-wider text-[#dbdbd7]/70 mb-1">

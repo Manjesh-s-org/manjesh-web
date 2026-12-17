@@ -4,8 +4,9 @@ import { useCallback, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Eyebrow from "@/components/ui/Eyebrow";
+import ResponsiveImage from "@/components/ui/ResponsiveImage";
 import { EASE_OUT_EXPO, isMotionEnabled } from "@/lib/motion";
-import { getOptimizedImageUrl } from "@/lib/media";
+import { getResponsiveImageSources } from "@/lib/media";
 import type { PageSection, SiteSettings, TestimonialItem } from "@/types/cms";
 
 function LimeQuoteMark() {
@@ -100,14 +101,22 @@ export default function TestimonialsSection({
               className="relative w-full aspect-[4/5] max-w-[420px] lg:max-w-none overflow-hidden bg-[#1a1a1a]/10"
             >
               {(() => {
-                const avatarSrc = getOptimizedImageUrl(current.avatar_url, {
-                  width: 800,
+                const avatarSources = getResponsiveImageSources({
+                  desktopUrl: current.avatar_url,
+                  mobileUrl: current.mobile_avatar_url,
+                  desktopWidth: 800,
+                  mobileWidth: 640,
                   fallbackKey: "testimonial:0",
                 });
-                return avatarSrc ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={avatarSrc}
+                return avatarSources.desktopSrc || avatarSources.mobileSrc ? (
+                  <ResponsiveImage
+                    desktopUrl={current.avatar_url}
+                    mobileUrl={current.mobile_avatar_url}
+                    desktopWidth={800}
+                    mobileWidth={640}
+                    desktopSizes="(min-width: 1024px) 33vw, 420px"
+                    mobileSizes="(max-width: 1023px) 420px, 100vw"
+                    fallbackKey="testimonial:0"
                     alt={current.client_name}
                     className="h-full w-full object-cover object-top"
                   />

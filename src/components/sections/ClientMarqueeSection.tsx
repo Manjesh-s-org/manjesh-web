@@ -1,6 +1,6 @@
 import Eyebrow from "@/components/ui/Eyebrow";
+import ResponsiveImage from "@/components/ui/ResponsiveImage";
 import { isMotionEnabled } from "@/lib/motion";
-import { getOptimizedImageUrl } from "@/lib/media";
 import type { ClientLogo, PageSection, SiteSettings } from "@/types/cms";
 
 export const DEFAULT_MARQUEE_TEXTS = [
@@ -127,19 +127,23 @@ export default function ClientMarqueeSection({
                 }
               >
                 {(motionOn ? marqueeLogoItems : logos).map((logo, idx) => {
-                  const hasLogoUrl = Boolean(logo.logo_url?.trim());
+                  const hasLogoUrl = Boolean(
+                    logo.logo_url?.trim() || logo.mobile_logo_url?.trim()
+                  );
                   return (
                     <div
                       key={`${logo.id}-${idx}`}
                       className="shrink-0 h-8 lg:h-10 flex items-center opacity-85 hover:opacity-100 transition-opacity"
                     >
                       {hasLogoUrl ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          src={getOptimizedImageUrl(logo.logo_url, {
-                            width: 320,
-                            fallbackKey: `client:${logo.name}`,
-                          })}
+                        <ResponsiveImage
+                          desktopUrl={logo.logo_url}
+                          mobileUrl={logo.mobile_logo_url}
+                          desktopWidth={320}
+                          mobileWidth={240}
+                          desktopSizes="160px"
+                          mobileSizes="120px"
+                          fallbackKey={`client:${logo.name}`}
                           alt={logo.alt_text || logo.name}
                           className="h-full w-auto object-contain"
                         />
@@ -176,20 +180,17 @@ export default function ClientMarqueeSection({
           {/* Author Bar */}
           <div className="mt-14 lg:mt-20 pt-8 border-t border-[var(--border-muted,#5c5c5c)] flex items-center justify-between gap-6">
             <div className="flex items-center gap-4">
-              {(() => {
-                const introImg = getOptimizedImageUrl(introSection.media_url, {
-                  width: 240,
-                  fallbackKey: "section:intro",
-                });
-                return introImg ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={introImg}
-                    alt={introSection.heading || "Author"}
-                    className="w-14 h-14 rounded-full object-cover grayscale shrink-0"
-                  />
-                ) : null;
-              })()}
+              <ResponsiveImage
+                desktopUrl={introSection.media_url}
+                mobileUrl={introSection.mobile_media_url}
+                desktopWidth={240}
+                mobileWidth={160}
+                desktopSizes="56px"
+                mobileSizes="56px"
+                fallbackKey="section:intro"
+                alt={introSection.heading || "Author"}
+                className="w-14 h-14 rounded-full object-cover grayscale shrink-0"
+              />
               <div>
                 <p className="font-display text-[22px] lg:text-[26px] font-semibold uppercase leading-[1.1em] tracking-[-0.04em]">
                   {introSection.heading}
