@@ -9,10 +9,12 @@ export default function RollingText({
   text,
   className = "",
   enabled = true,
+  triggerOnGroup = false,
 }: {
   text: string;
   className?: string;
   enabled?: boolean;
+  triggerOnGroup?: boolean;
 }) {
   const prefersReduced = useReducedMotion();
   const animate = enabled && !prefersReduced;
@@ -23,6 +25,9 @@ export default function RollingText({
 
   const chars = Array.from(text);
   const hasLeading = /\bleading-/.test(className);
+  const hoverTransformClass = triggerOnGroup
+    ? "group-hover:-translate-y-full group-focus-visible:-translate-y-full group-hover/roll:-translate-y-full"
+    : "group-hover/roll:-translate-y-full";
 
   return (
     <span
@@ -33,7 +38,7 @@ export default function RollingText({
           <span
             key={`a-${i}`}
             style={{ transitionDelay: `${i * 15}ms` }}
-            className="inline-block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/roll:-translate-y-full"
+            className={`inline-block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${hoverTransformClass}`}
           >
             {char === " " ? "\u00A0" : char}
           </span>
@@ -47,7 +52,7 @@ export default function RollingText({
           <span
             key={`b-${i}`}
             style={{ transitionDelay: `${i * 15}ms` }}
-            className="inline-block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/roll:-translate-y-full"
+            className={`inline-block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${hoverTransformClass}`}
           >
             {char === " " ? "\u00A0" : char}
           </span>

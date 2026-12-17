@@ -113,14 +113,20 @@ export default function HeroSection({
           <div className="pt-2 lg:pt-0">
             <Link
               href={section.cta_href}
-              className="inline-flex items-center gap-2 font-display text-[22px] lg:text-[clamp(21px,1.92vw,28px)] font-semibold leading-[1.08em] tracking-[-0.04em] uppercase text-[var(--accent-lime,#d4ff00)]"
+              className="group hero-cta-link inline-flex items-center gap-2 font-display text-[22px] lg:text-[clamp(21px,1.92vw,28px)] font-semibold leading-[1.08em] tracking-[-0.04em] uppercase text-[var(--accent-lime,#d4ff00)]"
             >
               <RollingText
                 text={section.cta_label}
                 className="leading-[1.08em]"
-                enabled={isMotionEnabled(settings)}
+                enabled={motionOn}
+                triggerOnGroup
               />
-              <ArrowUpRight className="w-5 h-5 lg:w-[0.95em] lg:h-[0.95em] shrink-0" />
+              <ArrowUpRight
+                strokeWidth={2.4}
+                className={`w-5 h-5 lg:w-[0.95em] lg:h-[0.95em] shrink-0 ${
+                  motionOn ? "hero-cta-arrow" : ""
+                }`}
+              />
             </Link>
           </div>
         )}

@@ -95,6 +95,16 @@
   transform: rotate(45deg);
 }
 
+/* Hero CTA arrow (PROJECTS 2022-2025): up-right at rest, rotates clockwise to straight down on hover */
+.hero-cta-arrow {
+  transform: rotate(0deg);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hero-cta-link:hover .hero-cta-arrow,
+.hero-cta-link:focus-visible .hero-cta-arrow {
+  transform: rotate(135deg);
+}
+
 /* Hero stepped film-grain overlay (matches reference Framer vt component) */
 @keyframes hero-grain-shift {
   0% { transform: translate3d(0%, 0%, 0); }
@@ -138,5 +148,8 @@
   }
   .hero-grain {
     animation: none;
+  }
+  .hero-cta-arrow {
+    transition: none;
   }
 }
