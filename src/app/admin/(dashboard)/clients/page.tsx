@@ -6,7 +6,7 @@ export default function AdminClientsPage() {
   return (
     <CrudPage
       title="CLIENT LOGOS"
-      subtitle="Manage partner logos rendered in the infinite marquee."
+      subtitle="Manage partner logos rendered when the Marquee section is set to Client Logos mode (in Pages & Sections)."
       endpoint="/api/admin/clients"
       defaultValues={{
         name: "",
@@ -27,7 +27,13 @@ export default function AdminClientsPage() {
       ]}
       fields={[
         { key: "name", label: "Client Name", type: "text", required: true },
-        { key: "logo_url", label: "SVG / Logo URL", type: "image", required: true },
+        {
+          key: "logo_url",
+          label: "SVG / Logo URL",
+          type: "image",
+          required: false,
+          helpText: "Optional. Leave blank to render the client name as text.",
+        },
         { key: "alt_text", label: "Alt Text", type: "text" },
         { key: "sort_order", label: "Sort Order", type: "number" },
         { key: "is_published", label: "Published", type: "boolean" },

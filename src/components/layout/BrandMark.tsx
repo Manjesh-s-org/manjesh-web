@@ -8,9 +8,11 @@ import { getOptimizedImageUrl } from "@/lib/media";
 export default function BrandMark({
   settings,
   className = "",
+  variant = "default",
 }: {
   settings: SiteSettings;
   className?: string;
+  variant?: "default" | "header";
 }) {
   if (settings.logo_url) {
     return (
@@ -18,7 +20,11 @@ export default function BrandMark({
       <img
         src={getOptimizedImageUrl(settings.logo_url, { width: 240 })}
         alt={settings.site_name}
-        className={`h-[48px] lg:h-[61px] w-auto object-contain ${className}`}
+        className={`${
+          variant === "header"
+            ? "h-[44px] lg:h-[clamp(40px,3.63vw,53px)] lg:mt-[6px]"
+            : "h-[48px] lg:h-[61px]"
+        } w-auto object-contain ${className}`}
       />
     );
   }
@@ -27,7 +33,11 @@ export default function BrandMark({
 
   return (
     <span
-      className={`inline-flex items-center justify-start font-display font-bold uppercase tracking-[-0.08em] leading-[0.82] select-none text-[44px] lg:text-[58px] ${className}`}
+      className={`inline-flex items-start justify-start font-display font-bold uppercase tracking-[-0.08em] select-none ${
+        variant === "header"
+          ? "text-[44px] leading-[0.82] lg:text-[clamp(49px,4.48vw,65.3px)] lg:leading-[0.81]"
+          : "text-[44px] lg:text-[58px] leading-[0.82]"
+      } ${className}`}
       aria-hidden="true"
     >
       {mark}

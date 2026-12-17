@@ -64,11 +64,26 @@ export default function AdminPagesPage() {
   async function saveSection(e: React.FormEvent) {
     e.preventDefault();
     if (!editing) return;
+    let normalizedMeta = editing.meta_json ?? null;
+    if (
+      editing.section_key === "marquee" &&
+      normalizedMeta &&
+      typeof normalizedMeta.marquee_texts === "string"
+    ) {
+      normalizedMeta = {
+        ...normalizedMeta,
+        marquee_texts: normalizedMeta.marquee_texts
+          .split(/[|\n]+/)
+          .map((s) => s.trim())
+          .filter(Boolean),
+      };
+    }
     const res = await fetch("/api/admin/pages", {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         ...editing,
+        meta_json: normalizedMeta,
         is_enabled: Boolean(editing.is_enabled),
       }),
     });
@@ -294,6 +309,109 @@ export default function AdminPagesPage() {
                   );
                 })()}
               </div>
+            ) : editing.section_key === "marquee" ? (
+              (() => {
+                const mode =
+                  editing.meta_json?.display_mode === "logos" ? "logos" : "text";
+                const showHeading =
+                  typeof editing.meta_json?.show_heading === "boolean"
+                    ? editing.meta_json.show_heading
+                    : mode === "logos";
+                const rawTexts = editing.meta_json?.marquee_texts;
+                const textsValue = Array.isArray(rawTexts)
+                  ? rawTexts.join(" | ")
+                  : typeof rawTexts === "string"
+                    ? rawTexts
+                    : "";
+
+                return (
+                  <div className="border border-[#2b2b2b] bg-[#0f0f0f] p-4 space-y-4">
+                    <div>
+                      <label className="block text-xs uppercase tracking-wider text-[#dbdbd7]/70 mb-2">
+                        Marquee Display Mode
+                      </label>
+                      <div className="grid grid-cols-2 gap-2">
+                        {(
+                          [
+                            ["text", "Text / Titles Strip"],
+                            ["logos", "Client Logos"],
+                          ] as const
+                        ).map(([value, label]) => (
+                          <button
+                            key={value}
+                            type="button"
+                            onClick={() =>
+                              setEditing({
+                                ...editing,
+                                meta_json: {
+                                  ...(editing.meta_json ?? {}),
+                                  display_mode: value,
+                                  show_heading: value === "logos",
+                                },
+                              })
+                            }
+                            className={`px-3 py-2 text-xs uppercase tracking-wider border cursor-pointer ${
+                              mode === value
+                                ? "bg-[#d9ff1c] text-[#0f0f0f] border-[#d9ff1c] font-semibold"
+                                : "border-[#5c5c5c] text-[#dbdbd7] hover:border-[#d9ff1c]"
+                            }`}
+                          >
+                            {label}
+                          </button>
+                        ))}
+                      </div>
+                      <p className="text-[11px] text-[#dbdbd7]/50 mt-1.5">
+                        Switch between scrolling text titles and partner logos anytime without losing either list.
+                      </p>
+                    </div>
+
+                    <label className="flex items-center gap-3 text-xs uppercase tracking-wider cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={showHeading}
+                        onChange={(e) =>
+                          setEditing({
+                            ...editing,
+                            meta_json: {
+                              ...(editing.meta_json ?? {}),
+                              show_heading: e.target.checked,
+                            },
+                          })
+                        }
+                        className="accent-[#d9ff1c] w-4 h-4"
+                      />
+                      <span>Show Heading Label Above Marquee</span>
+                    </label>
+
+                    {mode === "text" && (
+                      <div>
+                        <label className="block text-xs uppercase tracking-wider text-[#dbdbd7]/70 mb-1">
+                          Marquee Text Items (separate with | or new lines)
+                        </label>
+                        <textarea
+                          rows={4}
+                          value={textsValue}
+                          onChange={(e) => {
+                            setEditing({
+                              ...editing,
+                              meta_json: {
+                                ...(editing.meta_json ?? {}),
+                                display_mode: "text",
+                                marquee_texts: e.target.value,
+                              },
+                            });
+                          }}
+                          placeholder="Creative Thinker | Strategic Problem Solver | Creative Director"
+                          className="w-full bg-[#161616] border border-[#5c5c5c] px-3 py-2 text-xs text-[#dbdbd7]"
+                        />
+                        <p className="text-[11px] text-[#dbdbd7]/50 mt-1">
+                          Rendered with lime vertical separators (|) in the scrolling band.
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                );
+              })()
             ) : null}
 
             {(

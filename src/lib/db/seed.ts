@@ -175,13 +175,29 @@ async function seedPagesAndSections() {
         key: "marquee",
         type: "marquee",
         eyebrow: null,
-        heading: "PROUDLY WROKED WITH",
+        heading: "PROUDLY WORKED WITH",
         subheading: null,
         body: null,
         cta_label: null,
         cta_href: null,
         media_url: null,
         secondary_media_url: null,
+        meta_json: {
+          display_mode: "text",
+          show_heading: false,
+          marquee_texts: [
+            "Creative Thinker",
+            "Strategic Problem Solver",
+            "Creative Director",
+            "Brand Strategist",
+            "Social Media Management",
+            "Digital Marketing Strategist",
+            "Content Creator",
+            "Visual Storyteller",
+            "Brand Development",
+            "Campaign Strategy",
+          ],
+        },
         sort_order: 2,
       },
       {
@@ -265,11 +281,12 @@ async function seedPagesAndSections() {
     ];
 
     for (const s of homeSections) {
+      const meta = "meta_json" in s && s.meta_json ? JSON.stringify(s.meta_json) : null;
       await conn.execute(
         `INSERT INTO page_sections (
           page_id, section_key, section_type, eyebrow, heading, subheading, body,
-          cta_label, cta_href, media_url, secondary_media_url, sort_order, is_enabled
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)`,
+          cta_label, cta_href, media_url, secondary_media_url, meta_json, sort_order, is_enabled
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)`,
         [
           homeId,
           s.key,
@@ -282,6 +299,7 @@ async function seedPagesAndSections() {
           s.cta_href,
           s.media_url,
           s.secondary_media_url,
+          meta,
           s.sort_order,
         ]
       );

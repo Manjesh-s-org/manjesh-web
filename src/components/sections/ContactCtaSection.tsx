@@ -70,14 +70,28 @@ export default function ContactCtaSection({
           : "bg-[var(--canvas-dark,#0f0f0f)] px-3 pb-3 md:px-8 md:pb-8 lg:px-[80px] lg:pb-[80px]"
       }
     >
-      <div className="bg-[var(--accent-lime,#d4ff00)] text-[var(--canvas-dark,#0f0f0f)] px-5 py-20 md:px-10 lg:p-[80px] grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      <div
+        className={
+          fullBleedLime
+            ? "bg-[var(--accent-lime,#d4ff00)] text-[var(--canvas-dark,#0f0f0f)] px-6 pt-16 pb-20 md:px-10 lg:px-[4.5vw] lg:pt-[clamp(110px,22vh,210px)] lg:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-start"
+            : "bg-[var(--accent-lime,#d4ff00)] text-[var(--canvas-dark,#0f0f0f)] px-5 py-20 md:px-10 lg:p-[80px] grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start"
+        }
+      >
         {fullBleedLime && settings ? (
-          <div className="lg:col-span-5 order-2 lg:order-1 flex flex-col items-start gap-2 font-display text-[24px] lg:text-[28px] font-semibold uppercase leading-[1.1em] tracking-[-0.04em]">
+          <div className="lg:col-span-4 order-2 lg:order-1 flex flex-col items-start gap-0 font-display text-[22px] lg:text-[clamp(21px,1.92vw,28px)] font-semibold uppercase leading-[1.08em] tracking-[-0.04em]">
             <a href={`mailto:${settings.contact_email}`}>
-              <RollingText text={settings.contact_email} enabled={motionOn} />
+              <RollingText
+                text={settings.contact_email}
+                className="leading-[1.08em]"
+                enabled={motionOn}
+              />
             </a>
             <a href={`tel:${settings.contact_phone}`}>
-              <RollingText text={settings.contact_phone} enabled={motionOn} />
+              <RollingText
+                text={settings.contact_phone}
+                className="leading-[1.08em]"
+                enabled={motionOn}
+              />
             </a>
           </div>
         ) : (
@@ -90,11 +104,11 @@ export default function ContactCtaSection({
 
         <div
           className={`${
-            fullBleedLime ? "lg:col-span-7 order-1 lg:order-2" : "lg:col-span-6"
+            fullBleedLime ? "lg:col-span-8 order-1 lg:order-2" : "lg:col-span-6"
           } space-y-8`}
         >
           {fullBleedLime && (
-            <h1 className="font-display font-semibold uppercase text-[clamp(3.8rem,11vw,11.25rem)] leading-[1em] tracking-[-0.06em]">
+            <h1 className="font-display font-semibold uppercase text-[clamp(3.6rem,11.4vw,12rem)] leading-[0.98em] tracking-[-0.06em]">
               {section?.heading || "HAVE A PROJECT IN MIND?"}
             </h1>
           )}
