@@ -1,9 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Check, Smartphone } from "lucide-react";
+import { Check, Smartphone, X } from "lucide-react";
 import type { ImageSpec } from "@/components/admin/ImageUploadField";
 import ResponsiveImagePair from "@/components/admin/ResponsiveImagePair";
+
+const TWO_LINE_HEADING_SECTIONS = new Set([
+  "hero",
+  "about_hero",
+  "projects",
+  "projects_hero",
+]);
 
 function getSectionImageSpecs(sectionKey: string): {
   desktop: ImageSpec;
@@ -45,13 +52,13 @@ function getSectionImageSpecs(sectionKey: string): {
         desktop: {
           dimensions: "1080 × 1440 px",
           ratio: "3:4 or 3:5 portrait",
-          formats: "JPG / WebP",
-          note: "Centered vertical grayscale portrait behind difference-blend display title.",
+          formats: "PNG (transparent) / WebP / JPG",
+          note: "Full-height centered grayscale portrait behind the difference-blend title. Use a vertical portrait (transparent cutout or dark close-up subject) so the title flips cleanly between black and white.",
         },
         mobile: {
           dimensions: "750 × 1250 px",
           ratio: "3:5 portrait",
-          formats: "JPG / WebP",
+          formats: "PNG (transparent) / WebP / JPG",
           note: "Optional tight vertical crop for mobile About hero (<1024px).",
         },
       };
@@ -130,6 +137,15 @@ export default function AdminPagesPage() {
       active = false;
     };
   }, []);
+
+  useEffect(() => {
+    if (!editing) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setEditing(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [editing]);
 
   async function saveSection(e: React.FormEvent) {
     e.preventDefault();
@@ -250,14 +266,29 @@ export default function AdminPagesPage() {
       </div>
 
       {editing && (
-        <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+        <div
+          className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4"
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) setEditing(null);
+          }}
+        >
           <form
             onSubmit={saveSection}
             className="bg-[#161616] border border-[#5c5c5c] w-full max-w-3xl max-h-[90vh] overflow-y-auto p-6 space-y-4"
           >
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-[#d9ff1c]">
-              Edit Section: {editing.section_key}
-            </h2>
+            <div className="flex items-center justify-between gap-4">
+              <h2 className="text-sm font-semibold uppercase tracking-wider text-[#d9ff1c]">
+                Edit Section: {editing.section_key}
+              </h2>
+              <button
+                type="button"
+                onClick={() => setEditing(null)}
+                aria-label="Close modal"
+                className="text-[#dbdbd7]/60 hover:text-[#dbdbd7] cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
 
             <label className="flex items-center gap-3 text-xs uppercase tracking-wider cursor-pointer">
               <input
@@ -285,7 +316,7 @@ export default function AdminPagesPage() {
               />
             </div>
 
-            {editing.section_key === "hero" ? (
+            {TWO_LINE_HEADING_SECTIONS.has(editing.section_key) ? (
               <div className="space-y-3">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
@@ -302,7 +333,14 @@ export default function AdminPagesPage() {
                           heading: line2 ? `${e.target.value}\n${line2}` : e.target.value,
                         });
                       }}
-                      placeholder="e.g. WE EVOLVE"
+                      placeholder={
+                        editing.section_key === "about_hero"
+                          ? "e.g. HELLO I'M"
+                          : editing.section_key === "projects" ||
+                              editing.section_key === "projects_hero"
+                            ? "e.g. SELECTED"
+                            : "e.g. WE EVOLVE"
+                      }
                       className="w-full bg-[#0f0f0f] border border-[#5c5c5c] px-3 py-2 text-xs"
                     />
                   </div>
@@ -320,70 +358,78 @@ export default function AdminPagesPage() {
                           heading: e.target.value ? `${line1}\n${e.target.value}` : line1,
                         });
                       }}
-                      placeholder="e.g. BRANDS FORWARD"
+                      placeholder={
+                        editing.section_key === "about_hero"
+                          ? "e.g. MANJESH KM"
+                          : editing.section_key === "projects" ||
+                              editing.section_key === "projects_hero"
+                            ? "e.g. PROJECTS"
+                            : "e.g. BRANDS FORWARD"
+                      }
                       className="w-full bg-[#0f0f0f] border border-[#5c5c5c] px-3 py-2 text-xs"
                     />
                   </div>
                 </div>
 
-                {/* Fine-tune Heading Font Size Controller */}
-                {(() => {
-                  const scale = Number(editing.meta_json?.heading_scale ?? 100);
-                  const setScale = (next: number) => {
-                    const clamped = Math.min(150, Math.max(50, Math.round(next)));
-                    setEditing({
-                      ...editing,
-                      meta_json: {
-                        ...(editing.meta_json ?? {}),
-                        heading_scale: clamped,
-                      },
-                    });
-                  };
-                  return (
-                    <div className="border border-[#2b2b2b] bg-[#0f0f0f] p-3 space-y-2">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs uppercase tracking-wider text-[#dbdbd7]/70">
-                          Heading Font Size:{" "}
-                          <strong className="text-[#d9ff1c]">{scale}%</strong>
-                        </span>
-                        <div className="flex items-center gap-1.5">
-                          <button
-                            type="button"
-                            onClick={() => setScale(scale - 2)}
-                            className="border border-[#5c5c5c] px-2.5 py-1 text-xs hover:border-[#d9ff1c] cursor-pointer"
-                            aria-label="Decrease font size"
-                          >
-                            −
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => setScale(scale + 2)}
-                            className="border border-[#5c5c5c] px-2.5 py-1 text-xs hover:border-[#d9ff1c] cursor-pointer"
-                            aria-label="Increase font size"
-                          >
-                            +
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => setScale(100)}
-                            className="border border-[#5c5c5c] px-2 py-1 text-[10px] uppercase tracking-wider text-[#dbdbd7]/70 hover:border-[#d9ff1c] cursor-pointer"
-                          >
-                            Reset
-                          </button>
+                {/* Fine-tune Heading Font Size Controller (Home Hero) */}
+                {editing.section_key === "hero" &&
+                  (() => {
+                    const scale = Number(editing.meta_json?.heading_scale ?? 100);
+                    const setScale = (next: number) => {
+                      const clamped = Math.min(150, Math.max(50, Math.round(next)));
+                      setEditing({
+                        ...editing,
+                        meta_json: {
+                          ...(editing.meta_json ?? {}),
+                          heading_scale: clamped,
+                        },
+                      });
+                    };
+                    return (
+                      <div className="border border-[#2b2b2b] bg-[#0f0f0f] p-3 space-y-2">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-xs uppercase tracking-wider text-[#dbdbd7]/70">
+                            Heading Font Size:{" "}
+                            <strong className="text-[#d9ff1c]">{scale}%</strong>
+                          </span>
+                          <div className="flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => setScale(scale - 2)}
+                              className="border border-[#5c5c5c] px-2.5 py-1 text-xs hover:border-[#d9ff1c] cursor-pointer"
+                              aria-label="Decrease font size"
+                            >
+                              −
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setScale(scale + 2)}
+                              className="border border-[#5c5c5c] px-2.5 py-1 text-xs hover:border-[#d9ff1c] cursor-pointer"
+                              aria-label="Increase font size"
+                            >
+                              +
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setScale(100)}
+                              className="border border-[#5c5c5c] px-2 py-1 text-[10px] uppercase tracking-wider text-[#dbdbd7]/70 hover:border-[#d9ff1c] cursor-pointer"
+                            >
+                              Reset
+                            </button>
+                          </div>
                         </div>
+                        <input
+                          type="range"
+                          min={50}
+                          max={150}
+                          step={1}
+                          value={scale}
+                          onChange={(e) => setScale(Number(e.target.value))}
+                          className="w-full accent-[#d9ff1c] cursor-pointer"
+                        />
                       </div>
-                      <input
-                        type="range"
-                        min={50}
-                        max={150}
-                        step={1}
-                        value={scale}
-                        onChange={(e) => setScale(Number(e.target.value))}
-                        className="w-full accent-[#d9ff1c] cursor-pointer"
-                      />
-                    </div>
-                  );
-                })()}
+                    );
+                  })()}
               </div>
             ) : editing.section_key === "marquee" ? (
               (() => {
@@ -493,7 +539,7 @@ export default function AdminPagesPage() {
             {(
               [
                 ["eyebrow", "Eyebrow"],
-                ...(editing.section_key === "hero"
+                ...(TWO_LINE_HEADING_SECTIONS.has(editing.section_key)
                   ? []
                   : ([["heading", "Heading"]] as const)),
                 ["subheading", "Subheading"],

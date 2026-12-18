@@ -34,6 +34,29 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 }
 
+function splitAboutHeading(raw: string): [string, string] {
+  const text = (raw || "TOMMY\nJACOBSON").trim();
+  if (text.includes("\n")) {
+    const [first, ...rest] = text.split("\n");
+    return [first.trim(), rest.join(" ").trim()];
+  }
+  const words = text.split(/\s+/);
+  if (words.length <= 1) return [text, ""];
+
+  const target = Math.floor(text.length * 0.5);
+  let bestIdx = 1;
+  let bestDiff = Infinity;
+  for (let i = 1; i < words.length; i++) {
+    const leftLen = words.slice(0, i).join(" ").length;
+    const diff = Math.abs(leftLen - target);
+    if (diff < bestDiff) {
+      bestDiff = diff;
+      bestIdx = i;
+    }
+  }
+  return [words.slice(0, bestIdx).join(" "), words.slice(bestIdx).join(" ")];
+}
+
 async function AboutPageContent() {
   await connection();
   const [
@@ -69,12 +92,12 @@ async function AboutPageContent() {
   const testimonialsSec = homeSections.find((s) => s.section_key === "testimonials");
   const contactSec = homeSections.find((s) => s.section_key === "contact_cta");
 
-  const heroLines = (heroSec?.heading || "TOMMY\nJACOBSON").split("\n");
+  const [line1, line2] = splitAboutHeading(heroSec?.heading || "TOMMY\nJACOBSON");
 
   return (
     <main className="flex-1 bg-[var(--surface-light,#dbdbd7)] text-[var(--canvas-dark,#0f0f0f)]">
       {/* Light Hero with mix-blend-mode: difference */}
-      <section className="relative min-h-[85vh] lg:min-h-screen flex flex-col justify-between overflow-hidden">
+      <section className="relative min-h-[85svh] lg:min-h-[100svh] bg-[var(--surface-light,#dbdbd7)] flex flex-col justify-between overflow-hidden">
         <SiteHeader
           settings={settings}
           headerNav={headerNav}
@@ -91,35 +114,35 @@ async function AboutPageContent() {
             fallbackKey: "section:about_hero",
           });
           return aboutHeroSources.desktopSrc || aboutHeroSources.mobileSrc ? (
-            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <div className="absolute inset-0 flex items-end justify-center pointer-events-none">
               <ResponsiveImage
                 desktopUrl={heroSec?.media_url}
                 mobileUrl={heroSec?.mobile_media_url}
                 desktopWidth={1200}
                 mobileWidth={900}
-                desktopSizes="60vw"
+                desktopSizes="(min-width: 1024px) 50vw, 100vw"
                 mobileSizes="100vw"
                 fallbackKey="section:about_hero"
                 alt={settings.site_name}
                 loading="eager"
                 fetchPriority="high"
-                pictureClassName="block h-[78%]"
-                className="h-full w-auto object-cover grayscale"
+                pictureClassName="flex h-full max-w-full items-end justify-center"
+                className="h-full w-auto max-w-full lg:max-w-[78vh] object-cover object-top grayscale"
               />
             </div>
           ) : null;
         })()}
 
-        <div className="relative z-10 px-6 lg:px-[48px] pb-12 pt-8 flex flex-col justify-between flex-1">
-          <h1 className="font-display font-semibold uppercase text-[clamp(4.2rem,14vw,12rem)] leading-[0.88em] tracking-[-0.07em] text-white mix-blend-difference my-auto">
-            <span className="block">{heroLines[0]}</span>
-            {heroLines[1] && (
-              <span className="block lg:text-right">{heroLines[1]}</span>
+        <div className="px-6 lg:pl-[5vw] lg:pr-[2.6vw] pt-[clamp(48px,14svh,140px)] pb-[clamp(24px,5.5svh,48px)] flex flex-col justify-end gap-6 flex-1">
+          <h1 className="relative mix-blend-difference font-display font-semibold uppercase text-[18vw] lg:text-[clamp(3.75rem,min(15vw,31svh),17rem)] leading-[0.89em] tracking-[-0.06em] text-white">
+            <span className="block">{line1}</span>
+            {line2 && (
+              <span className="block pl-[10vw] lg:pl-[16vw]">{line2}</span>
             )}
           </h1>
 
           {heroSec?.subheading && (
-            <p className="font-display text-[20px] lg:text-[28px] font-semibold uppercase tracking-[-0.04em] self-end max-w-md text-right">
+            <p className="relative z-10 font-display text-[18px] lg:text-[clamp(19px,1.75vw,26px)] font-semibold uppercase leading-[1.08em] tracking-[-0.04em] self-end max-w-[260px] lg:max-w-[18vw] text-right text-[#0f0f0f] lg:absolute lg:bottom-[clamp(24px,5.5svh,48px)] lg:right-[2.6vw]">
               {heroSec.subheading}
             </p>
           )}
