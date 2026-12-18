@@ -13,12 +13,14 @@ export default function SelectedProjectsSection({
   settings,
   mode = "stack",
   as = "h2",
+  header,
 }: {
   heading?: string;
   projects: ProjectItem[];
   settings: SiteSettings;
   mode?: "stack" | "grid";
   as?: "h1" | "h2";
+  header?: React.ReactNode;
 }) {
   return (
     <ProjectsShowcase
@@ -27,6 +29,7 @@ export default function SelectedProjectsSection({
       mode={mode}
       as={as}
       enabled={isMotionEnabled(settings)}
+      header={header}
     />
   );
 }

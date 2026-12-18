@@ -122,14 +122,14 @@ function ScrubStage({
 
   return (
     <div className="sticky top-0 z-[1] flex h-[100svh] items-center justify-center overflow-hidden bg-[var(--canvas-dark,#0f0f0f)] [--w0:20vw] [--h0:36vw] lg:[--w0:14vw] lg:[--h0:6.2vw]">
-      <Heading className="relative z-[1] w-fit font-display font-semibold uppercase leading-[0.98] tracking-[-0.05em] text-[#dbdbd7] text-[21vw] lg:text-[10.7vw]">
+      <Heading className="relative z-[1] w-fit font-display font-semibold uppercase leading-[1.06] tracking-[-0.06em] text-[#dbdbd7] text-[21vw] lg:text-[min(11.75vw,24.8svh)]">
         <motion.span style={{ x: wordLeft }} className="block will-change-transform">
           {heading[0]}
         </motion.span>
         {heading[1] && (
           <motion.span
             style={{ x: wordRight }}
-            className="block pl-[16%] will-change-transform"
+            className="block pl-[0.54em] will-change-transform"
           >
             {heading[1]}
           </motion.span>
@@ -165,12 +165,14 @@ export default function ProjectsShowcase({
   mode = "stack",
   enabled = true,
   as = "h2",
+  header,
 }: {
   heading?: string;
   projects: ProjectItem[];
   mode?: "stack" | "grid";
   enabled?: boolean;
   as?: "h1" | "h2";
+  header?: React.ReactNode;
 }) {
   const prefersReduced = useReducedMotion();
   const scrubRef = useRef<HTMLDivElement>(null);
@@ -186,11 +188,12 @@ export default function ProjectsShowcase({
   // Reduced motion / animations disabled: no pinning, no scrub, same content.
   if (!enabled || prefersReduced) {
     return (
-      <section className="bg-[var(--canvas-dark,#0f0f0f)] text-[#dbdbd7]">
-        <div className="px-6 py-20 lg:px-[48px] lg:py-32">
-          <Heading className="font-display font-semibold uppercase leading-[0.98] tracking-[-0.05em] text-[21vw] lg:text-[10.7vw]">
+      <section className="relative bg-[var(--canvas-dark,#0f0f0f)] text-[#dbdbd7]">
+        {header}
+        <div className="flex min-h-[60svh] items-center justify-center px-6 py-20 lg:px-[48px] lg:py-32">
+          <Heading className="w-fit font-display font-semibold uppercase leading-[1.06] tracking-[-0.06em] text-[21vw] lg:text-[min(11.75vw,24.8svh)]">
             <span className="block">{lines[0]}</span>
-            {lines[1] && <span className="block pl-[16%]">{lines[1]}</span>}
+            {lines[1] && <span className="block pl-[0.54em]">{lines[1]}</span>}
           </Heading>
         </div>
         <div className="grid grid-cols-1 gap-4 px-4 pb-16 lg:grid-cols-2 lg:px-[24px]">
@@ -204,6 +207,7 @@ export default function ProjectsShowcase({
 
   return (
     <section className="relative bg-[var(--canvas-dark,#0f0f0f)] text-[#dbdbd7]">
+      {header && <div className="absolute inset-x-0 top-0">{header}</div>}
       {/* Stack = pinned stage + (stack mode) the sticky cards. */}
       <div className="relative" style={{ minHeight: `${SCRUB_SVH}svh` }}>
         {/* Invisible scrub driver: progress 0 when the section reaches the
