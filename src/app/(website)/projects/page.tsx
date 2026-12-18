@@ -47,19 +47,20 @@ async function ProjectsPageContent() {
 
   return (
     <main className="flex-1 bg-[var(--canvas-dark,#0f0f0f)] text-[var(--surface-light,#dbdbd7)]">
-      <SiteHeader
-        settings={settings}
-        headerNav={headerNav}
-        mobileNav={mobileNav}
-        theme="dark"
-      />
-
       <SelectedProjectsSection
         heading={heroSec?.heading || "SELECTED\nPROJECTS"}
         projects={projects}
         settings={settings}
         mode="grid"
         as="h1"
+        header={
+          <SiteHeader
+            settings={settings}
+            headerNav={headerNav}
+            mobileNav={mobileNav}
+            theme="dark"
+          />
+        }
       />
       <ContactCtaSection section={contactSec} settings={settings} />
       <SiteFooter
