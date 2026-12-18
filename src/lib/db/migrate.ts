@@ -18,6 +18,7 @@ const COLUMN_MIGRATIONS: Array<{
   { table: "services", column: "mobile_image_url", definition: "TEXT NULL AFTER image_url" },
   { table: "testimonials", column: "mobile_avatar_url", definition: "TEXT NULL AFTER avatar_url" },
   { table: "blog_posts", column: "mobile_cover_image_url", definition: "TEXT NULL AFTER cover_image_url" },
+  { table: "contact_submissions", column: "phone", definition: "VARCHAR(64) NULL AFTER email" },
 ];
 
 export async function runMigrations(): Promise<void> {

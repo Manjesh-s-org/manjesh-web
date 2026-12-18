@@ -1,7 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Check, Smartphone, X } from "lucide-react";
+import { BarChart3, Check, Eye, EyeOff, Smartphone, X } from "lucide-react";
 import type { ImageSpec } from "@/components/admin/ImageUploadField";
 import ResponsiveImagePair from "@/components/admin/ResponsiveImagePair";
 
@@ -12,11 +13,42 @@ const TWO_LINE_HEADING_SECTIONS = new Set([
   "projects_hero",
 ]);
 
-function getSectionImageSpecs(sectionKey: string): {
+function getSectionImageSpecs(sectionKey: string, sectionType?: string): {
   desktop: ImageSpec;
   mobile: ImageSpec;
 } {
+  if (sectionType === "story" || sectionKey.startsWith("about_story")) {
+    return {
+      desktop: {
+        dimensions: "1000 × 1200 px",
+        ratio: "5:6 portrait",
+        formats: "JPG / PNG / WebP",
+        note: "Tall vertical feature image displayed beside the Story heading on the About page (matching reference).",
+      },
+      mobile: {
+        dimensions: "750 × 1000 px",
+        ratio: "3:4 portrait",
+        formats: "JPG / PNG / WebP",
+        note: "Optional vertical portrait crop for mobile (<1024px).",
+      },
+    };
+  }
   switch (sectionKey) {
+    case "about_intro":
+      return {
+        desktop: {
+          dimensions: "1600 × 1000 px",
+          ratio: "16:10 landscape",
+          formats: "JPG / PNG / WebP",
+          note: "Full-width editorial banner image displayed below the About Intro & Stats section. Leave empty to hide.",
+        },
+        mobile: {
+          dimensions: "900 × 1200 px",
+          ratio: "3:4 portrait",
+          formats: "JPG / PNG / WebP",
+          note: "Optional vertical banner crop for mobile screens (<1024px).",
+        },
+      };
     case "hero":
       return {
         desktop: {
@@ -182,7 +214,28 @@ export default function AdminPagesPage() {
     }
   }
 
+  async function toggleSectionVisibility(sec: SectionRow) {
+    const nextEnabled = !Boolean(sec.is_enabled);
+    const res = await fetch("/api/admin/pages", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        ...sec,
+        is_enabled: nextEnabled,
+      }),
+    });
+    if (res.ok) {
+      setFeedback(
+        `${nextEnabled ? "Shown" : "Hidden"} section "${sec.section_key}".`
+      );
+      await load();
+    } else {
+      setFeedback("Failed to update section visibility.");
+    }
+  }
+
   const pageSections = sections.filter((s) => s.page_id === activePageId);
+  const activePage = pages.find((p) => p.id === activePageId);
 
   return (
     <div className="space-y-6">
@@ -218,6 +271,28 @@ export default function AdminPagesPage() {
         ))}
       </div>
 
+      {activePage?.slug === "/about" && (
+        <div className="border border-[#2b2b2b] bg-[#161616] px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <BarChart3 className="w-5 h-5 text-[#d9ff1c] shrink-0" />
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#dbdbd7]">
+                About Page Statistics (350+, 20+, 290+, 25+)
+              </p>
+              <p className="text-[11px] text-[#dbdbd7]/60">
+                Add, edit, reorder, or hide the metric numbers displayed under the Intro section.
+              </p>
+            </div>
+          </div>
+          <Link
+            href="/admin/stats"
+            className="border border-[#d9ff1c] text-[#d9ff1c] px-4 py-2 text-xs font-semibold uppercase tracking-wider hover:bg-[#d9ff1c] hover:text-[#0f0f0f] transition-colors self-start sm:self-auto"
+          >
+            Manage About Stats
+          </Link>
+        </div>
+      )}
+
       <div className="space-y-3">
         {pageSections.map((sec) => (
           <div
@@ -239,7 +314,7 @@ export default function AdminPagesPage() {
                       : "bg-[#2b2b2b] text-[#dbdbd7]/50"
                   }`}
                 >
-                  {sec.is_enabled ? "Enabled" : "Hidden"}
+                  {sec.is_enabled ? "Visible" : "Hidden"}
                 </span>
                 {sec.mobile_media_url && (
                   <span className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 uppercase border border-[#d9ff1c]/50 text-[#d9ff1c]">
@@ -252,15 +327,35 @@ export default function AdminPagesPage() {
                 {sec.heading || sec.body || "(Configured via linked module)"}
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() =>
-                setEditing({ ...sec, is_enabled: Boolean(sec.is_enabled) })
-              }
-              className="border border-[#5c5c5c] px-4 py-2 text-xs uppercase tracking-wider hover:border-[#d9ff1c] hover:text-[#d9ff1c] cursor-pointer self-start"
-            >
-              Edit Section
-            </button>
+            <div className="flex items-center gap-2 self-start sm:self-auto">
+              <button
+                type="button"
+                onClick={() => void toggleSectionVisibility(sec)}
+                title={sec.is_enabled ? "Hide this section" : "Show this section"}
+                className="inline-flex items-center gap-1.5 border border-[#5c5c5c] px-3 py-2 text-xs uppercase tracking-wider hover:border-[#d9ff1c] hover:text-[#d9ff1c] cursor-pointer"
+              >
+                {sec.is_enabled ? (
+                  <>
+                    <EyeOff className="w-3.5 h-3.5" />
+                    Hide
+                  </>
+                ) : (
+                  <>
+                    <Eye className="w-3.5 h-3.5" />
+                    Show
+                  </>
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  setEditing({ ...sec, is_enabled: Boolean(sec.is_enabled) })
+                }
+                className="border border-[#5c5c5c] px-4 py-2 text-xs uppercase tracking-wider hover:border-[#d9ff1c] hover:text-[#d9ff1c] cursor-pointer"
+              >
+                Edit Section
+              </button>
+            </div>
           </div>
         ))}
       </div>
@@ -430,6 +525,69 @@ export default function AdminPagesPage() {
                       </div>
                     );
                   })()}
+
+                {/* Hero Bottom-Left CTA Link Editor */}
+                {editing.section_key === "hero" && (
+                  <div className="border border-[#2b2b2b] bg-[#0f0f0f] p-3.5 space-y-3">
+                    <span className="block text-xs font-semibold uppercase tracking-wider text-[#d9ff1c]">
+                      Hero Bottom-Left Link (CTA)
+                    </span>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label className="block text-xs uppercase tracking-wider text-[#dbdbd7]/70 mb-1">
+                          Link Text
+                        </label>
+                        <input
+                          type="text"
+                          value={String(editing.cta_label ?? "")}
+                          onChange={(e) =>
+                            setEditing({ ...editing, cta_label: e.target.value })
+                          }
+                          placeholder="e.g. VIEW PORTFOLIO"
+                          className="w-full bg-[#161616] border border-[#5c5c5c] px-3 py-2 text-xs text-[#dbdbd7]"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs uppercase tracking-wider text-[#dbdbd7]/70 mb-1">
+                          Link URL
+                        </label>
+                        <input
+                          type="text"
+                          value={String(editing.cta_href ?? "")}
+                          onChange={(e) =>
+                            setEditing({ ...editing, cta_href: e.target.value })
+                          }
+                          placeholder="e.g. /projects or https://..."
+                          className="w-full bg-[#161616] border border-[#5c5c5c] px-3 py-2 text-xs text-[#dbdbd7]"
+                        />
+                      </div>
+                    </div>
+                    <label className="flex items-center gap-3 text-xs uppercase tracking-wider cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={
+                          typeof editing.meta_json?.cta_new_tab === "boolean"
+                            ? editing.meta_json.cta_new_tab
+                            : /^https?:\/\//i.test(String(editing.cta_href ?? "").trim())
+                        }
+                        onChange={(e) =>
+                          setEditing({
+                            ...editing,
+                            meta_json: {
+                              ...(editing.meta_json ?? {}),
+                              cta_new_tab: e.target.checked,
+                            },
+                          })
+                        }
+                        className="accent-[#d9ff1c] w-4 h-4"
+                      />
+                      <span>Open Link in New Tab</span>
+                    </label>
+                    <p className="text-[11px] text-[#dbdbd7]/50">
+                      Supports internal paths (e.g. /projects, /about, /contact) or external URLs (https://...). Leave blank to hide.
+                    </p>
+                  </div>
+                )}
               </div>
             ) : editing.section_key === "marquee" ? (
               (() => {
@@ -536,34 +694,214 @@ export default function AdminPagesPage() {
               })()
             ) : null}
 
-            {(
-              [
-                ["eyebrow", "Eyebrow"],
-                ...(TWO_LINE_HEADING_SECTIONS.has(editing.section_key)
-                  ? []
-                  : ([["heading", "Heading"]] as const)),
-                ["subheading", "Subheading"],
-                ["cta_label", "CTA Label"],
-                ["cta_href", "CTA Link"],
-              ] as const
-            ).map(([key, label]) => (
-              <div key={key}>
-                <label className="block text-xs uppercase tracking-wider text-[#dbdbd7]/70 mb-1">
-                  {label}
+            {(() => {
+              const isStory =
+                editing.section_type === "story" ||
+                editing.section_key.startsWith("about_story");
+              return (
+                [
+                  ["eyebrow", "Eyebrow"],
+                  ...(TWO_LINE_HEADING_SECTIONS.has(editing.section_key)
+                    ? []
+                    : ([["heading", "Heading"]] as const)),
+                  ...(isStory ? [] : ([["subheading", "Subheading"]] as const)),
+                  ...(editing.section_key === "hero" || isStory
+                    ? []
+                    : ([
+                        ["cta_label", "CTA Label"],
+                        ["cta_href", "CTA Link"],
+                      ] as const)),
+                ] as const
+              ).map(([key, label]) => (
+                <div key={key}>
+                  <label className="block text-xs uppercase tracking-wider text-[#dbdbd7]/70 mb-1">
+                    {label}
+                  </label>
+                  <input
+                    type="text"
+                    value={String(editing[key] ?? "")}
+                    onChange={(e) =>
+                      setEditing({ ...editing, [key]: e.target.value })
+                    }
+                    className="w-full bg-[#0f0f0f] border border-[#5c5c5c] px-3 py-2 text-xs"
+                  />
+                </div>
+              ));
+            })()}
+
+            {editing.section_key === "about_intro" && (
+              <div className="border border-[#2b2b2b] bg-[#0f0f0f] p-4 space-y-3">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[#d9ff1c]">
+                    About Intro Display Options
+                  </span>
+                  <Link
+                    href="/admin/stats"
+                    className="text-[11px] uppercase tracking-wider text-[#d9ff1c] hover:underline"
+                  >
+                    Edit Stat Numbers →
+                  </Link>
+                </div>
+                <label className="flex items-center gap-3 text-xs uppercase tracking-wider cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={editing.meta_json?.show_stats !== false}
+                    onChange={(e) =>
+                      setEditing({
+                        ...editing,
+                        meta_json: {
+                          ...(editing.meta_json ?? {}),
+                          show_stats: e.target.checked,
+                        },
+                      })
+                    }
+                    className="accent-[#d9ff1c] w-4 h-4"
+                  />
+                  <span>Show Statistics Bar (350+, 20+, etc.)</span>
                 </label>
-                <input
-                  type="text"
-                  value={String(editing[key] ?? "")}
-                  onChange={(e) =>
-                    setEditing({ ...editing, [key]: e.target.value })
-                  }
-                  className="w-full bg-[#0f0f0f] border border-[#5c5c5c] px-3 py-2 text-xs"
-                />
+                <label className="flex items-center gap-3 text-xs uppercase tracking-wider cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={editing.meta_json?.show_media !== false}
+                    onChange={(e) =>
+                      setEditing({
+                        ...editing,
+                        meta_json: {
+                          ...(editing.meta_json ?? {}),
+                          show_media: e.target.checked,
+                        },
+                      })
+                    }
+                    className="accent-[#d9ff1c] w-4 h-4"
+                  />
+                  <span>Show Intro Banner Image Below Stats</span>
+                </label>
               </div>
-            ))}
+            )}
+
+            {(editing.section_type === "story" ||
+              editing.section_key.startsWith("about_story")) && (
+              <div className="space-y-4">
+                <div className="border border-[#2b2b2b] bg-[#0f0f0f] p-4 space-y-4">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-[#d9ff1c]">
+                      Story Entry 1 (Top)
+                    </span>
+                    <span className="text-[10px] uppercase tracking-wider text-[#dbdbd7]/50">
+                      Auto-numbered (01 / 03...)
+                    </span>
+                  </div>
+                  <div>
+                    <label className="block text-xs uppercase tracking-wider text-[#dbdbd7]/70 mb-1">
+                      Title
+                    </label>
+                    <input
+                      type="text"
+                      value={String(editing.subheading ?? "")}
+                      onChange={(e) =>
+                        setEditing({ ...editing, subheading: e.target.value })
+                      }
+                      placeholder="e.g. MAA COMMUNICATIONS"
+                      className="w-full bg-[#161616] border border-[#5c5c5c] px-3 py-2 text-xs text-[#dbdbd7]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs uppercase tracking-wider text-[#dbdbd7]/70 mb-1">
+                      Description
+                    </label>
+                    <textarea
+                      rows={3}
+                      value={editing.body ?? ""}
+                      onChange={(e) =>
+                        setEditing({ ...editing, body: e.target.value })
+                      }
+                      placeholder="Describe the role, key work, and achievements..."
+                      className="w-full bg-[#161616] border border-[#5c5c5c] px-3 py-2 text-xs text-[#dbdbd7]"
+                    />
+                  </div>
+                </div>
+
+                <div className="border border-[#2b2b2b] bg-[#0f0f0f] p-4 space-y-4">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-[#d9ff1c]">
+                      Story Entry 2 (Bottom — Optional)
+                    </span>
+                    <span className="text-[10px] uppercase tracking-wider text-[#dbdbd7]/50">
+                      Auto-numbered (02 / 04...)
+                    </span>
+                  </div>
+                  <div>
+                    <label className="block text-xs uppercase tracking-wider text-[#dbdbd7]/70 mb-1">
+                      Title
+                    </label>
+                    <input
+                      type="text"
+                      value={String(editing.meta_json?.secondary_title ?? "")}
+                      onChange={(e) =>
+                        setEditing({
+                          ...editing,
+                          meta_json: {
+                            ...(editing.meta_json ?? {}),
+                            secondary_title: e.target.value,
+                          },
+                        })
+                      }
+                      placeholder="e.g. SECOND ROLE OR COMPANY"
+                      className="w-full bg-[#161616] border border-[#5c5c5c] px-3 py-2 text-xs text-[#dbdbd7]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs uppercase tracking-wider text-[#dbdbd7]/70 mb-1">
+                      Description
+                    </label>
+                    <textarea
+                      rows={3}
+                      value={String(editing.meta_json?.secondary_body ?? "")}
+                      onChange={(e) =>
+                        setEditing({
+                          ...editing,
+                          meta_json: {
+                            ...(editing.meta_json ?? {}),
+                            secondary_body: e.target.value,
+                          },
+                        })
+                      }
+                      placeholder="Leave empty if this panel only needs one story entry."
+                      className="w-full bg-[#161616] border border-[#5c5c5c] px-3 py-2 text-xs text-[#dbdbd7]"
+                    />
+                  </div>
+                </div>
+
+                <div className="border border-[#2b2b2b] bg-[#0f0f0f] p-4 space-y-2">
+                  <label className="flex items-center gap-3 text-xs uppercase tracking-wider cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={editing.meta_json?.show_story_image !== false}
+                      onChange={(e) =>
+                        setEditing({
+                          ...editing,
+                          meta_json: {
+                            ...(editing.meta_json ?? {}),
+                            show_story_image: e.target.checked,
+                          },
+                        })
+                      }
+                      className="accent-[#d9ff1c] w-4 h-4"
+                    />
+                    <span>Show Story Feature Image Panel</span>
+                  </label>
+                  <p className="text-[11px] text-[#dbdbd7]/50">
+                    Displays the tall vertical image panel beside the Story section (upload below). Uncheck to hide the image.
+                  </p>
+                </div>
+              </div>
+            )}
 
             {(() => {
-              const specs = getSectionImageSpecs(editing.section_key);
+              const specs = getSectionImageSpecs(
+                editing.section_key,
+                editing.section_type
+              );
               return (
                 <ResponsiveImagePair
                   label="Section Media Image"
@@ -590,19 +928,24 @@ export default function AdminPagesPage() {
               );
             })()}
 
-            <div>
-              <label className="block text-xs uppercase tracking-wider text-[#dbdbd7]/70 mb-1">
-                Body Copy
-              </label>
-              <textarea
-                rows={4}
-                value={editing.body ?? ""}
-                onChange={(e) =>
-                  setEditing({ ...editing, body: e.target.value })
-                }
-                className="w-full bg-[#0f0f0f] border border-[#5c5c5c] px-3 py-2 text-xs"
-              />
-            </div>
+            {!(
+              editing.section_type === "story" ||
+              editing.section_key.startsWith("about_story")
+            ) && (
+              <div>
+                <label className="block text-xs uppercase tracking-wider text-[#dbdbd7]/70 mb-1">
+                  Body Copy
+                </label>
+                <textarea
+                  rows={4}
+                  value={editing.body ?? ""}
+                  onChange={(e) =>
+                    setEditing({ ...editing, body: e.target.value })
+                  }
+                  className="w-full bg-[#0f0f0f] border border-[#5c5c5c] px-3 py-2 text-xs"
+                />
+              </div>
+            )}
 
             <div className="flex justify-end gap-3 pt-2">
               <button

@@ -53,9 +53,21 @@ async function BlogPageContent() {
       />
 
       <section className="px-6 lg:px-[80px] pt-14 pb-24 lg:pt-28 lg:pb-36 space-y-16 lg:space-y-24">
-        <h1 className="font-display font-semibold uppercase text-center text-[clamp(3.6rem,12vw,11.25rem)] leading-[1em] tracking-[-0.06em] max-w-6xl mx-auto">
-          {heroSec?.heading || "THOUGHTS FROM THE STUDIO"}
-        </h1>
+        <div className="space-y-4 text-center max-w-6xl mx-auto">
+          {heroSec?.eyebrow && (
+            <p className="font-display text-[15px] uppercase tracking-wider text-[var(--accent-lime,#d4ff00)]">
+              {heroSec.eyebrow}
+            </p>
+          )}
+          <h1 className="font-display font-semibold uppercase text-[clamp(3.6rem,12vw,11.25rem)] leading-[1em] tracking-[-0.06em]">
+            {heroSec?.heading || "THOUGHTS FROM THE STUDIO"}
+          </h1>
+          {heroSec?.subheading && (
+            <p className="font-body text-[18px] lg:text-[22px] text-[#dbdbd7]/75 max-w-3xl mx-auto">
+              {heroSec.subheading}
+            </p>
+          )}
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-14 lg:gap-x-10 lg:gap-y-20">
           {posts.map((post) => (

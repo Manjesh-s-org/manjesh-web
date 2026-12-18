@@ -6,6 +6,7 @@ import { useState } from "react";
 import {
   LayoutDashboard,
   FileText,
+  BarChart3,
   Briefcase,
   Layers,
   GitBranch,
@@ -27,6 +28,7 @@ import {
 const NAV_ITEMS = [
   { label: "Dashboard", href: "/admin/dashboard", icon: LayoutDashboard },
   { label: "Pages & Sections", href: "/admin/pages", icon: FileText },
+  { label: "About Stats", href: "/admin/stats", icon: BarChart3 },
   { label: "Projects", href: "/admin/projects", icon: Briefcase },
   { label: "Services", href: "/admin/services", icon: Layers },
   { label: "Process", href: "/admin/process", icon: GitBranch },

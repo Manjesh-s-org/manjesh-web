@@ -5,6 +5,31 @@ import { checkRateLimit } from "@/lib/auth/rate-limit";
 import { requireAdminApi } from "@/lib/auth/api-guard";
 import { contactSubmissionSchema } from "@/lib/validations/cms";
 
+let phoneColumnReady: Promise<void> | null = null;
+
+function ensurePhoneColumn(): Promise<void> {
+  if (!phoneColumnReady) {
+    phoneColumnReady = (async () => {
+      const cols = await dbQuery<RowDataPacket[]>(
+        `SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS
+         WHERE TABLE_SCHEMA = DATABASE()
+           AND TABLE_NAME = 'contact_submissions'
+           AND COLUMN_NAME = 'phone'
+         LIMIT 1`
+      );
+      if (cols.length === 0) {
+        await dbExecute(
+          "ALTER TABLE contact_submissions ADD COLUMN phone VARCHAR(64) NULL AFTER email"
+        );
+      }
+    })().catch((err) => {
+      phoneColumnReady = null;
+      throw err;
+    });
+  }
+  return phoneColumnReady;
+}
+
 export async function POST(request: NextRequest) {
   const ip =
     request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
@@ -28,13 +53,16 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    await ensurePhoneColumn();
+
     await dbExecute(
-      `INSERT INTO contact_submissions (name, company, email, message, status, ip_address)
-       VALUES (?, ?, ?, ?, 'unread', ?)`,
+      `INSERT INTO contact_submissions (name, company, email, phone, message, status, ip_address)
+       VALUES (?, ?, ?, ?, ?, 'unread', ?)`,
       [
         parsed.data.name,
         parsed.data.company,
         parsed.data.email,
+        parsed.data.phone,
         parsed.data.message,
         ip,
       ]
@@ -57,14 +85,16 @@ export async function GET(request: NextRequest) {
   const auth = await requireAdminApi();
   if (auth.error) return auth.error;
 
+  await ensurePhoneColumn();
+
   const status = request.nextUrl.searchParams.get("status");
   const rows = status && ["unread", "read", "archived"].includes(status)
     ? await dbQuery<RowDataPacket[]>(
-        "SELECT id, name, company, email, message, status, created_at FROM contact_submissions WHERE status = ? ORDER BY created_at DESC LIMIT 200",
+        "SELECT id, name, company, email, phone, message, status, created_at FROM contact_submissions WHERE status = ? ORDER BY created_at DESC LIMIT 200",
         [status]
       )
     : await dbQuery<RowDataPacket[]>(
-        "SELECT id, name, company, email, message, status, created_at FROM contact_submissions ORDER BY created_at DESC LIMIT 200"
+        "SELECT id, name, company, email, phone, message, status, created_at FROM contact_submissions ORDER BY created_at DESC LIMIT 200"
       );
 
   return NextResponse.json({ items: rows });

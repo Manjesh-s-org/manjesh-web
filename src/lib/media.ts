@@ -8,6 +8,7 @@ export const LOCAL_MEDIA_FALLBACKS: Record<string, string> = {
   "section:hero:mobile": "/media/mjnO04DiymMWxKj9xBE79n0qM0A.jpg",
   "section:intro": "/media/mjnO04DiymMWxKj9xBE79n0qM0A.jpg",
   "section:about_hero": "/media/mjnO04DiymMWxKj9xBE79n0qM0A.jpg",
+  "section:about_story": "/media/mjnO04DiymMWxKj9xBE79n0qM0A.jpg",
 
   // Client logos
   "client:Goipsum": "/media/PKgjZhXrUMJ9mIQd3VBbuz3cp9w.svg",

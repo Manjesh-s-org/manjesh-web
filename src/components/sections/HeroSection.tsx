@@ -154,27 +154,55 @@ export default function HeroSection({
           })()}
         </div>
 
-        {section.cta_label && section.cta_href && (
-          <div className="pt-2 lg:pt-0">
-            <Link
-              href={section.cta_href}
-              className="group hero-cta-link inline-flex items-center gap-2 font-display text-[22px] lg:text-[clamp(21px,1.92vw,28px)] font-semibold leading-[1.08em] tracking-[-0.04em] uppercase text-[var(--accent-lime,#d4ff00)]"
-            >
-              <RollingText
-                text={section.cta_label}
-                className="leading-[1.08em]"
-                enabled={motionOn}
-                triggerOnGroup
-              />
-              <ArrowUpRight
-                strokeWidth={2.4}
-                className={`w-5 h-5 lg:w-[0.95em] lg:h-[0.95em] shrink-0 ${
-                  motionOn ? "hero-cta-arrow" : ""
-                }`}
-              />
-            </Link>
-          </div>
-        )}
+        {section.cta_label &&
+          section.cta_href &&
+          (() => {
+            const rawHref = section.cta_href.trim();
+            const normalizedHref = /^www\./i.test(rawHref)
+              ? `https://${rawHref}`
+              : rawHref;
+            const isExternal = /^(https?:|mailto:|tel:)/i.test(normalizedHref);
+            const openNewTab =
+              typeof section.meta_json?.cta_new_tab === "boolean"
+                ? section.meta_json.cta_new_tab
+                : isExternal;
+            const ctaClasses =
+              "group hero-cta-link inline-flex items-center gap-2 font-display text-[22px] lg:text-[clamp(21px,1.92vw,28px)] font-semibold leading-[1.08em] tracking-[-0.04em] uppercase text-[var(--accent-lime,#d4ff00)]";
+            const ctaContent = (
+              <>
+                <RollingText
+                  text={section.cta_label}
+                  className="leading-[1.08em]"
+                  enabled={motionOn}
+                  triggerOnGroup
+                />
+                <ArrowUpRight
+                  strokeWidth={2.4}
+                  className={`w-5 h-5 lg:w-[0.95em] lg:h-[0.95em] shrink-0 ${
+                    motionOn ? "hero-cta-arrow" : ""
+                  }`}
+                />
+              </>
+            );
+            return (
+              <div className="pt-2 lg:pt-0">
+                {isExternal || openNewTab ? (
+                  <a
+                    href={normalizedHref}
+                    target={openNewTab ? "_blank" : undefined}
+                    rel={openNewTab ? "noopener noreferrer" : undefined}
+                    className={ctaClasses}
+                  >
+                    {ctaContent}
+                  </a>
+                ) : (
+                  <Link href={normalizedHref} className={ctaClasses}>
+                    {ctaContent}
+                  </Link>
+                )}
+              </div>
+            );
+          })()}
       </div>
     </section>
   );

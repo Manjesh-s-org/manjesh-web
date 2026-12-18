@@ -8,6 +8,7 @@ interface MessageRow {
   name: string;
   company: string;
   email: string;
+  phone?: string | null;
   message: string;
   status: "unread" | "read" | "archived";
   created_at: string;
@@ -92,11 +93,19 @@ export default function AdminMessagesPage() {
               className="border border-[#2b2b2b] bg-[#161616] p-5 space-y-3"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div>
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                   <span className="text-sm font-semibold">{m.name}</span>
-                  <span className="text-xs text-[#dbdbd7]/60 ml-2">
+                  <span className="text-xs text-[#dbdbd7]/60">
                     ({m.company}) — {m.email}
                   </span>
+                  {m.phone && (
+                    <a
+                      href={`tel:${m.phone}`}
+                      className="text-xs text-[#d9ff1c] hover:underline"
+                    >
+                      · {m.phone}
+                    </a>
+                  )}
                 </div>
                 <span className="text-[11px] uppercase px-2 py-0.5 bg-[#d9ff1c]/15 text-[#d9ff1c]">
                   {m.status}

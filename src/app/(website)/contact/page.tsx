@@ -30,12 +30,13 @@ export async function generateMetadata(): Promise<Metadata> {
 
 async function ContactPageContent() {
   await connection();
-  const [settings, navItems, socialLinks, contactSections, faqs, posts] =
+  const [settings, navItems, socialLinks, contactSections, blogSections, faqs, posts] =
     await Promise.all([
       getSiteSettings(),
       getNavigationItems(),
       getSocialLinks(),
       getPageSections("/contact"),
+      getPageSections("/blog"),
       getPublishedFaqs(),
       getPublishedBlogPosts(),
     ]);
@@ -46,6 +47,7 @@ async function ContactPageContent() {
   const contactHero = contactSections.find(
     (s) => s.section_key === "contact_hero"
   );
+  const blogHeroSec = blogSections.find((s) => s.section_key === "blog_hero");
 
   return (
     <main className="flex-1 bg-[var(--accent-lime,#d9ff1c)] text-[var(--canvas-dark,#0f0f0f)]">
@@ -78,14 +80,19 @@ async function ContactPageContent() {
         </section>
       )}
 
-      {/* Blog Preview */}
-      {posts.length > 0 && (
+      {/* Blog Preview (synced with /blog CMS section) */}
+      {blogHeroSec && posts.length > 0 && (
         <section className="bg-[var(--canvas-dark,#0f0f0f)] text-[var(--surface-light,#dbdbd7)] px-6 lg:px-[48px] py-20 lg:py-28 space-y-14 lg:space-y-20">
           <div>
-            <Eyebrow label="BLOG" className="mb-4" />
+            <Eyebrow label={blogHeroSec.eyebrow || "BLOG"} className="mb-4" />
             <h2 className="font-display font-semibold uppercase text-[clamp(3.4rem,10.5vw,11.25rem)] leading-[1em] tracking-[-0.06em]">
-              THOUGHTS FROM THE STUDIO
+              {blogHeroSec.heading || "THOUGHTS FROM THE STUDIO"}
             </h2>
+            {blogHeroSec.subheading && (
+              <p className="font-body text-[18px] lg:text-[22px] text-[#dbdbd7]/75 mt-4 max-w-3xl">
+                {blogHeroSec.subheading}
+              </p>
+            )}
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-14 lg:gap-x-10 lg:gap-y-20">
             {posts.slice(0, 4).map((post, idx) => (
