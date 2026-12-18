@@ -111,6 +111,19 @@ export default function ImageUploadField({
   const activeDims =
     previewDims && previewDims.src === value ? previewDims : null;
 
+  const orientationWarning = (() => {
+    if (!activeDims || !spec?.ratio) return null;
+    const actualRatio = activeDims.width / activeDims.height;
+    const lower = spec.ratio.toLowerCase();
+    if (lower.includes("portrait") && actualRatio > 0.92) {
+      return `Current image is ${actualRatio >= 1.08 ? "landscape" : "square"} (${activeDims.width}×${activeDims.height}) — recommended is portrait (${spec.dimensions}). Sides may be cropped to fit.`;
+    }
+    if (lower.includes("landscape") && actualRatio < 1.05) {
+      return `Current image is ${actualRatio <= 0.92 ? "portrait" : "square"} (${activeDims.width}×${activeDims.height}) — recommended is landscape (${spec.dimensions}).`;
+    }
+    return null;
+  })();
+
   return (
     <div className="space-y-2">
       {spec && (
@@ -218,9 +231,16 @@ export default function ImageUploadField({
             </button>
           </div>
           {activeDims && (
-            <span className="text-[10.5px] font-mono text-[#dbdbd7]/55 pb-1">
-              Current: {activeDims.width} × {activeDims.height} px
-            </span>
+            <div className="space-y-0.5 pb-1">
+              <span className="block text-[10.5px] font-mono text-[#dbdbd7]/55">
+                Current: {activeDims.width} × {activeDims.height} px
+              </span>
+              {orientationWarning && (
+                <span className="block text-[10.5px] text-amber-300/90 leading-snug">
+                  {orientationWarning}
+                </span>
+              )}
+            </div>
           )}
         </div>
       )}

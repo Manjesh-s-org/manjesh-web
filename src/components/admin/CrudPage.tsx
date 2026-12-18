@@ -106,6 +106,17 @@ export default function CrudPage<T extends { id?: number }>({
     };
   }, [endpoint, responseKey]);
 
+  useEffect(() => {
+    if (!editing && confirmDeleteId === null) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      if (confirmDeleteId !== null) setConfirmDeleteId(null);
+      else if (editing && !saving) setEditing(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [editing, confirmDeleteId, saving]);
+
   function openCreate() {
     setIsNew(true);
     setEditing({ ...defaultValues });
@@ -308,7 +319,12 @@ export default function CrudPage<T extends { id?: number }>({
 
       {/* Edit / Create Modal */}
       {editing && (
-        <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+        <div
+          className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4"
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget && !saving) setEditing(null);
+          }}
+        >
           <div className="bg-[#161616] border border-[#5c5c5c] w-full max-w-3xl max-h-[90vh] flex flex-col">
             <div className="px-6 py-4 border-b border-[#2b2b2b] flex items-center justify-between">
               <h2 className="text-sm font-semibold uppercase tracking-wider">
@@ -485,7 +501,12 @@ export default function CrudPage<T extends { id?: number }>({
 
       {/* Delete Confirmation */}
       {confirmDeleteId !== null && (
-        <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+        <div
+          className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4"
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) setConfirmDeleteId(null);
+          }}
+        >
           <div className="bg-[#161616] border border-[#5c5c5c] max-w-sm w-full p-6 space-y-4">
             <h3 className="text-sm font-semibold uppercase tracking-wider text-red-300">
               Confirm Deletion
