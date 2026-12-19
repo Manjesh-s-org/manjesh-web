@@ -26,6 +26,12 @@ export const contactSubmissionSchema = z.object({
   name: z.string().trim().min(1, "Name is required").max(120),
   company: z.string().trim().min(1, "Company is required").max(160),
   email: z.string().trim().email("Valid email is required").max(255),
+  phone: z
+    .string()
+    .trim()
+    .min(6, "Phone number is required")
+    .max(40, "Phone number is too long")
+    .regex(/^[+\d\s().-]+$/, "Please enter a valid phone number"),
   message: z.string().trim().min(2, "Message is required").max(4000),
 });
 
@@ -80,7 +86,7 @@ export const pageSectionSchema = z.object({
   subheading: z.string().trim().max(2000).nullable().optional(),
   body: z.string().trim().max(10000).nullable().optional(),
   cta_label: z.string().trim().max(120).nullable().optional(),
-  cta_href: z.string().trim().max(255).nullable().optional(),
+  cta_href: z.string().trim().max(500).nullable().optional(),
   media_url: mediaUrlSchema.nullable().optional(),
   mobile_media_url: mediaUrlSchema.nullable().optional(),
   secondary_media_url: mediaUrlSchema.nullable().optional(),
@@ -198,6 +204,14 @@ export const faqSchema = z.object({
   id: z.number().int().positive().optional(),
   question: z.string().trim().min(1).max(255),
   answer: z.string().trim().min(1).max(3000),
+  sort_order: z.coerce.number().int().default(0),
+  is_published: z.boolean().default(true),
+});
+
+export const aboutStatSchema = z.object({
+  id: z.number().int().positive().optional(),
+  metric_value: z.string().trim().min(1).max(32),
+  metric_label: z.string().trim().min(1).max(120),
   sort_order: z.coerce.number().int().default(0),
   is_published: z.boolean().default(true),
 });

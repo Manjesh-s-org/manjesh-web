@@ -95,55 +95,61 @@ async function ProjectDetailContent({
 
       {/* Metadata Bar */}
       <section className="px-6 lg:px-[48px] py-16 lg:py-24 border-b border-[#5c5c5c] grid grid-cols-1 lg:grid-cols-12 gap-10">
-        <div className="lg:col-span-6 space-y-4">
-          <Eyebrow label="INTRO" />
-          <p className="font-body text-[20px] lg:text-[26px] leading-[1.35em]">
-            {project.description}
-          </p>
-        </div>
+        {(() => {
+          const hasRightMeta = Boolean(
+            project.timeline_text ||
+              (project.external_cta_label &&
+                project.external_cta_url &&
+                !project.external_cta_url.toLowerCase().includes("framer.website"))
+          );
+          return (
+            <>
+              <div
+                className={`${hasRightMeta ? "lg:col-span-8" : "lg:col-span-12"} space-y-4`}
+              >
+                <Eyebrow label="INTRO" />
+                <p className="font-body text-[20px] lg:text-[26px] leading-[1.35em]">
+                  {project.description}
+                </p>
+              </div>
 
-        <div className="lg:col-span-3 space-y-3">
-          <Eyebrow label="DELIVERABLES" />
-          <ul className="space-y-1 font-display text-[18px] uppercase">
-            {project.deliverables.map((d) => (
-              <li key={d}>{d}</li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="lg:col-span-3 space-y-6">
-          {project.timeline_text && (
-            <div className="space-y-2">
-              <Eyebrow label="TIMELINE" />
-              <p className="font-display text-[20px] uppercase">
-                {project.timeline_text} · {project.year}
-              </p>
-            </div>
-          )}
-          {project.external_cta_label &&
-            project.external_cta_url &&
-            !project.external_cta_url.toLowerCase().includes("framer.website") && (
-              project.external_cta_url.startsWith("/") ? (
-                <Link
-                  href={project.external_cta_url}
-                  className="inline-flex items-center gap-2 bg-[#d9ff1c] text-[#0f0f0f] font-display text-[18px] font-semibold uppercase px-5 py-3"
-                >
-                  {project.external_cta_label}
-                  <ArrowUpRight className="w-5 h-5" />
-                </Link>
-              ) : (
-                <a
-                  href={project.external_cta_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-[#d9ff1c] text-[#0f0f0f] font-display text-[18px] font-semibold uppercase px-5 py-3"
-                >
-                  {project.external_cta_label}
-                  <ArrowUpRight className="w-5 h-5" />
-                </a>
-              )
-            )}
-        </div>
+              {hasRightMeta && (
+                <div className="lg:col-span-4 space-y-6">
+                  {project.timeline_text && (
+                    <div className="space-y-2">
+                      <Eyebrow label="TIMELINE" />
+                      <p className="font-display text-[20px] uppercase">
+                        {project.timeline_text} · {project.year}
+                      </p>
+                    </div>
+                  )}
+                  {project.external_cta_label &&
+                    project.external_cta_url &&
+                    !project.external_cta_url.toLowerCase().includes("framer.website") &&
+                    (project.external_cta_url.startsWith("/") ? (
+                      <Link
+                        href={project.external_cta_url}
+                        className="inline-flex items-center gap-2 bg-[#d9ff1c] text-[#0f0f0f] font-display text-[18px] font-semibold uppercase px-5 py-3"
+                      >
+                        {project.external_cta_label}
+                        <ArrowUpRight className="w-5 h-5" />
+                      </Link>
+                    ) : (
+                      <a
+                        href={project.external_cta_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 bg-[#d9ff1c] text-[#0f0f0f] font-display text-[18px] font-semibold uppercase px-5 py-3"
+                      >
+                        {project.external_cta_label}
+                        <ArrowUpRight className="w-5 h-5" />
+                      </a>
+                    ))}
+                </div>
+              )}
+            </>
+          );
+        })()}
       </section>
 
       {/* Editorial Case Study Media */}

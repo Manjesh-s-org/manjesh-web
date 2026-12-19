@@ -18,6 +18,7 @@ export default function ContactCtaSection({
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
   const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [status, setStatus] = useState<{
@@ -34,7 +35,7 @@ export default function ContactCtaSection({
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, company, email, message }),
+        body: JSON.stringify({ name, company, email, phone, message }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -50,6 +51,7 @@ export default function ContactCtaSection({
         setName("");
         setCompany("");
         setEmail("");
+        setPhone("");
         setMessage("");
       }
     } catch {
@@ -168,6 +170,25 @@ export default function ContactCtaSection({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="jane@studio.com"
+                className="w-full bg-transparent border border-[#0f0f0f] p-[12px] font-body text-[18px] leading-[1.2em] text-[#0f0f0f] placeholder:text-[#0f0f0f]/50 rounded-none focus:outline-none focus:shadow-[2px_2px_0px_0px_#0f0f0f] transition-shadow"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="contact-phone"
+                className="block font-display text-[16px] uppercase mb-1.5"
+              >
+                PHONE NUMBER
+              </label>
+              <input
+                id="contact-phone"
+                type="tel"
+                autoComplete="tel"
+                required
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                placeholder="+1 (555) 123-4567"
                 className="w-full bg-transparent border border-[#0f0f0f] p-[12px] font-body text-[18px] leading-[1.2em] text-[#0f0f0f] placeholder:text-[#0f0f0f]/50 rounded-none focus:outline-none focus:shadow-[2px_2px_0px_0px_#0f0f0f] transition-shadow"
               />
             </div>

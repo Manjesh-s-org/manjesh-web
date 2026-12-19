@@ -65,6 +65,7 @@ async function AboutPageContent() {
     socialLinks,
     aboutSections,
     homeSections,
+    blogSections,
     logos,
     stats,
     testimonials,
@@ -75,6 +76,7 @@ async function AboutPageContent() {
     getSocialLinks(),
     getPageSections("/about"),
     getPageSections("/"),
+    getPageSections("/blog"),
     getClientLogos(),
     getAboutStats(),
     getTestimonials(),
@@ -91,63 +93,81 @@ async function AboutPageContent() {
   const marqueeSec = homeSections.find((s) => s.section_key === "marquee");
   const testimonialsSec = homeSections.find((s) => s.section_key === "testimonials");
   const contactSec = homeSections.find((s) => s.section_key === "contact_cta");
+  const blogHeroSec = blogSections.find((s) => s.section_key === "blog_hero");
+
+  const showStats = stats.length > 0 && introSec?.meta_json?.show_stats !== false;
+  const hasIntroBanner =
+    Boolean(introSec) &&
+    introSec?.meta_json?.show_media !== false &&
+    Boolean(introSec?.media_url?.trim() || introSec?.mobile_media_url?.trim());
 
   const [line1, line2] = splitAboutHeading(heroSec?.heading || "TOMMY\nJACOBSON");
 
   return (
     <main className="flex-1 bg-[var(--surface-light,#dbdbd7)] text-[var(--canvas-dark,#0f0f0f)]">
       {/* Light Hero with mix-blend-mode: difference */}
-      <section className="relative min-h-[85svh] lg:min-h-[100svh] bg-[var(--surface-light,#dbdbd7)] flex flex-col justify-between overflow-hidden">
-        <SiteHeader
-          settings={settings}
-          headerNav={headerNav}
-          mobileNav={mobileNav}
-          theme="light"
-        />
+      {heroSec ? (
+        <section className="relative min-h-[85svh] lg:min-h-[100svh] bg-[var(--surface-light,#dbdbd7)] flex flex-col justify-between overflow-hidden">
+          <SiteHeader
+            settings={settings}
+            headerNav={headerNav}
+            mobileNav={mobileNav}
+            theme="light"
+          />
 
-        {(() => {
-          const aboutHeroSources = getResponsiveImageSources({
-            desktopUrl: heroSec?.media_url,
-            mobileUrl: heroSec?.mobile_media_url,
-            desktopWidth: 1200,
-            mobileWidth: 900,
-            fallbackKey: "section:about_hero",
-          });
-          return aboutHeroSources.desktopSrc || aboutHeroSources.mobileSrc ? (
-            <div className="absolute inset-0 flex items-end justify-center pointer-events-none">
-              <ResponsiveImage
-                desktopUrl={heroSec?.media_url}
-                mobileUrl={heroSec?.mobile_media_url}
-                desktopWidth={1200}
-                mobileWidth={900}
-                desktopSizes="(min-width: 1024px) 50vw, 100vw"
-                mobileSizes="100vw"
-                fallbackKey="section:about_hero"
-                alt={settings.site_name}
-                loading="eager"
-                fetchPriority="high"
-                pictureClassName="flex h-full max-w-full items-end justify-center"
-                className="h-full w-auto max-w-full lg:max-w-[78vh] object-cover object-top grayscale"
-              />
-            </div>
-          ) : null;
-        })()}
+          {(() => {
+            const aboutHeroSources = getResponsiveImageSources({
+              desktopUrl: heroSec.media_url,
+              mobileUrl: heroSec.mobile_media_url,
+              desktopWidth: 1200,
+              mobileWidth: 900,
+              fallbackKey: "section:about_hero",
+            });
+            return aboutHeroSources.desktopSrc || aboutHeroSources.mobileSrc ? (
+              <div className="absolute inset-0 flex items-end justify-center pointer-events-none">
+                <ResponsiveImage
+                  desktopUrl={heroSec.media_url}
+                  mobileUrl={heroSec.mobile_media_url}
+                  desktopWidth={1200}
+                  mobileWidth={900}
+                  desktopSizes="(min-width: 1024px) 50vw, 100vw"
+                  mobileSizes="100vw"
+                  fallbackKey="section:about_hero"
+                  alt={settings.site_name}
+                  loading="eager"
+                  fetchPriority="high"
+                  pictureClassName="flex h-full max-w-full items-end justify-center"
+                  className="h-full w-auto max-w-full lg:max-w-[78vh] object-cover object-top grayscale"
+                />
+              </div>
+            ) : null;
+          })()}
 
-        <div className="px-6 lg:pl-[5vw] lg:pr-[2.6vw] pt-[clamp(48px,14svh,140px)] pb-[clamp(24px,5.5svh,48px)] flex flex-col justify-end gap-6 flex-1">
-          <h1 className="relative mix-blend-difference font-display font-semibold uppercase text-[18vw] lg:text-[clamp(3.75rem,min(15vw,31svh),17rem)] leading-[0.89em] tracking-[-0.06em] text-white">
-            <span className="block">{line1}</span>
-            {line2 && (
-              <span className="block pl-[10vw] lg:pl-[16vw]">{line2}</span>
+          <div className="px-6 lg:pl-[5vw] lg:pr-[2.6vw] pt-[clamp(48px,14svh,140px)] pb-[clamp(24px,5.5svh,48px)] flex flex-col justify-end gap-6 flex-1">
+            <h1 className="relative mix-blend-difference font-display font-semibold uppercase text-[18vw] lg:text-[clamp(3.75rem,min(15vw,31svh),17rem)] leading-[0.89em] tracking-[-0.06em] text-white">
+              <span className="block">{line1}</span>
+              {line2 && (
+                <span className="block pl-[10vw] lg:pl-[16vw]">{line2}</span>
+              )}
+            </h1>
+
+            {heroSec.subheading && (
+              <p className="relative z-10 font-display text-[18px] lg:text-[clamp(19px,1.75vw,26px)] font-semibold uppercase leading-[1.08em] tracking-[-0.04em] self-end max-w-[260px] lg:max-w-[18vw] text-right text-[#0f0f0f] lg:absolute lg:bottom-[clamp(24px,5.5svh,48px)] lg:right-[2.6vw]">
+                {heroSec.subheading}
+              </p>
             )}
-          </h1>
-
-          {heroSec?.subheading && (
-            <p className="relative z-10 font-display text-[18px] lg:text-[clamp(19px,1.75vw,26px)] font-semibold uppercase leading-[1.08em] tracking-[-0.04em] self-end max-w-[260px] lg:max-w-[18vw] text-right text-[#0f0f0f] lg:absolute lg:bottom-[clamp(24px,5.5svh,48px)] lg:right-[2.6vw]">
-              {heroSec.subheading}
-            </p>
-          )}
+          </div>
+        </section>
+      ) : (
+        <div className="bg-[var(--surface-light,#dbdbd7)]">
+          <SiteHeader
+            settings={settings}
+            headerNav={headerNav}
+            mobileNav={mobileNav}
+            theme="light"
+          />
         </div>
-      </section>
+      )}
 
       {/* Logo Marquee */}
       <ClientMarqueeSection
@@ -156,49 +176,86 @@ async function AboutPageContent() {
         settings={settings}
       />
 
-      {/* Intro + 4 Stats */}
-      <section className="bg-[var(--canvas-dark,#0f0f0f)] text-[var(--surface-light,#dbdbd7)] px-6 lg:px-[48px] py-20 lg:py-32 space-y-16">
-        {introSec && (
-          <div>
-            {introSec.eyebrow && <Eyebrow label={introSec.eyebrow} className="mb-6" />}
-            <p className="font-body font-medium text-[clamp(1.75rem,4.8vw,4.25rem)] leading-[1.18em] tracking-[-0.03em] max-w-5xl">
-              {introSec.body}
-            </p>
-          </div>
-        )}
-
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 pt-12 border-t border-[#5c5c5c]">
-          {stats.map((st) => (
-            <div key={st.id} className="space-y-2">
-              <p className="font-display text-[48px] lg:text-[72px] font-semibold text-[var(--accent-lime,#d9ff1c)] leading-none tracking-[-0.05em]">
-                {st.metric_value}
-              </p>
-              <p className="font-display text-[15px] lg:text-[18px] uppercase text-[#dbdbd7]/80">
-                {st.metric_label}
+      {/* Intro + Stats (reference: IBM Plex Sans 400 regular, inline indented eyebrow) */}
+      {(introSec || showStats) && (
+        <section className="bg-[var(--canvas-dark,#0f0f0f)] text-[var(--surface-light,#dbdbd7)] px-6 lg:px-[48px] py-20 lg:py-32 space-y-16 lg:space-y-24">
+          {introSec && introSec.body && (
+            <div className="relative">
+              {introSec.eyebrow && (
+                <div className="mb-4 lg:mb-0 lg:absolute lg:top-5 lg:left-0">
+                  <Eyebrow label={introSec.eyebrow} />
+                </div>
+              )}
+              <p className="font-body font-normal text-[clamp(1.85rem,5.55vw,5rem)] leading-[1.16em] tracking-[-0.04em] text-left lg:indent-[14%]">
+                {introSec.body}
               </p>
             </div>
-          ))}
-        </div>
-      </section>
+          )}
+
+          {showStats && (
+            <div
+              className={`grid grid-cols-2 lg:grid-cols-4 gap-8 ${
+                introSec?.body ? "pt-12 border-t border-[#5c5c5c]" : ""
+              }`}
+            >
+              {stats.map((st) => (
+                <div key={st.id} className="space-y-2">
+                  <p className="font-display text-[48px] lg:text-[72px] font-semibold text-[var(--accent-lime,#d9ff1c)] leading-none tracking-[-0.05em]">
+                    {st.metric_value}
+                  </p>
+                  <p className="font-display text-[15px] lg:text-[18px] uppercase text-[#dbdbd7]/80">
+                    {st.metric_label}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* Intro Full-Width Editorial Banner Image (matches Framer .framer-1x8boby-container) */}
+      {hasIntroBanner && introSec && (
+        <section className="relative w-full h-[50vh] sm:h-[68vh] lg:h-[85vh] overflow-hidden bg-[var(--canvas-dark,#0f0f0f)]">
+          <ResponsiveImage
+            desktopUrl={introSec.media_url}
+            mobileUrl={introSec.mobile_media_url}
+            desktopWidth={1920}
+            mobileWidth={1080}
+            desktopSizes="100vw"
+            mobileSizes="100vw"
+            alt={introSec.heading || introSec.eyebrow || "About studio showcase"}
+            loading="lazy"
+            pictureClassName="block h-full w-full"
+            className="h-full w-full object-cover object-center"
+          />
+        </section>
+      )}
 
       {/* The Story */}
       <AboutStorySection storySections={storySections} settings={settings} />
 
       {/* Testimonials */}
-      <TestimonialsSection
-        section={testimonialsSec}
-        testimonials={testimonials}
-        settings={settings}
-      />
+      {testimonialsSec && (
+        <TestimonialsSection
+          section={testimonialsSec}
+          testimonials={testimonials}
+          settings={settings}
+        />
+      )}
 
-      {/* Blog Preview */}
-      {posts.length > 0 && (
+      {/* Blog Preview (synced with /blog CMS section) */}
+      {blogHeroSec && posts.length > 0 && (
         <section className="bg-[var(--canvas-dark,#0f0f0f)] text-[var(--surface-light,#dbdbd7)] px-6 lg:px-[48px] py-20 lg:py-28 space-y-12">
           <div>
-            <Eyebrow label="BLOG" className="mb-4" />
+            <Eyebrow label={blogHeroSec.eyebrow || "BLOG"} className="mb-4" />
             <h2 className="font-display font-semibold uppercase text-[clamp(3rem,8vw,7rem)] leading-[0.95em] tracking-[-0.05em]">
-              THOUGHTS FROM THE STUDIO
+              {blogHeroSec.heading || "THOUGHTS FROM THE STUDIO"}
             </h2>
+            {blogHeroSec.subheading && (
+              <p className="font-body text-[18px] lg:text-[22px] text-[#dbdbd7]/75 mt-4 max-w-3xl">
+                {blogHeroSec.subheading}
+              </p>
+            )}
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-14 lg:gap-x-10 lg:gap-y-20">
             {posts.slice(0, 4).map((post) => (
