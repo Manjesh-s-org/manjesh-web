@@ -90,6 +90,19 @@ export async function POST(request: NextRequest) {
       );
     }
     const d = parsed.data;
+    const baseSlug =
+      d.slug ||
+      d.title
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "") ||
+      `project-${Date.now()}`;
+    const existingSlugRows = await dbQuery<RowDataPacket[]>(
+      "SELECT id FROM projects WHERE slug = ? LIMIT 1",
+      [baseSlug]
+    );
+    const resolvedSlug =
+      existingSlugRows.length > 0 ? `${baseSlug}-${Date.now()}` : baseSlug;
 
     const projectId = await withTransaction(async (conn) => {
       const [res] = await conn.execute<ResultSetHeader>(
@@ -101,7 +114,7 @@ export async function POST(request: NextRequest) {
         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [
           d.title,
-          d.slug,
+          resolvedSlug,
           d.subtitle,
           d.description,
           d.year,
@@ -165,7 +178,7 @@ export async function POST(request: NextRequest) {
       return pid;
     });
 
-    invalidatePublicTags([CACHE_TAGS.PROJECTS], ["/", "/projects", `/projects/${d.slug}`]);
+    invalidatePublicTags([CACHE_TAGS.PROJECTS], ["/", "/projects", `/projects/${resolvedSlug}`]);
     return NextResponse.json({ ok: true, id: projectId });
   } catch (err) {
     console.error("Project create error:", err);
@@ -191,7 +204,7 @@ export async function PUT(request: NextRequest) {
 
     const [prevRows, prevMediaRows] = await Promise.all([
       dbQuery<RowDataPacket[]>(
-        "SELECT thumbnail_url, mobile_thumbnail_url, hero_image_url, mobile_hero_image_url FROM projects WHERE id = ? LIMIT 1",
+        "SELECT slug, thumbnail_url, mobile_thumbnail_url, hero_image_url, mobile_hero_image_url FROM projects WHERE id = ? LIMIT 1",
         [projectId]
       ),
       dbQuery<RowDataPacket[]>(
@@ -199,6 +212,15 @@ export async function PUT(request: NextRequest) {
         [projectId]
       ),
     ]);
+
+    const resolvedSlug =
+      d.slug ||
+      (prevRows[0]?.slug ? String(prevRows[0].slug) : "") ||
+      d.title
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "") ||
+      `project-${projectId}`;
 
     const prevThumb = prevRows[0]?.thumbnail_url ? String(prevRows[0].thumbnail_url) : null;
     const prevMobileThumb = prevRows[0]?.mobile_thumbnail_url
@@ -228,7 +250,7 @@ export async function PUT(request: NextRequest) {
         WHERE id = ?`,
         [
           d.title,
-          d.slug,
+          resolvedSlug,
           d.subtitle,
           d.description,
           d.year,
@@ -292,7 +314,7 @@ export async function PUT(request: NextRequest) {
       }
     });
 
-    invalidatePublicTags([CACHE_TAGS.PROJECTS], ["/", "/projects", `/projects/${d.slug}`]);
+    invalidatePublicTags([CACHE_TAGS.PROJECTS], ["/", "/projects", `/projects/${resolvedSlug}`]);
     await cleanupReplacedMedia(prevThumb, d.thumbnail_url);
     await cleanupReplacedMedia(prevMobileThumb, d.mobile_thumbnail_url);
     await cleanupReplacedMedia(prevHero, d.hero_image_url);

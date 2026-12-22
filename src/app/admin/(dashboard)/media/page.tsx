@@ -125,15 +125,13 @@ export default function AdminMediaPage() {
           </h2>
           <input
             type="text"
-            required
-            placeholder="Asset title"
+            placeholder="Asset title (optional)"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             className="w-full bg-[#0f0f0f] border border-[#5c5c5c] px-3 py-2 text-xs"
           />
           <input
             type="url"
-            required
             placeholder="https://..."
             value={url}
             onChange={(e) => setUrl(e.target.value)}

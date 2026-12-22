@@ -38,54 +38,53 @@ function parseEntryTitle(
   };
 }
 
-function shouldShowStoryImage(section: PageSection, allowFallback: boolean): boolean {
+function shouldShowStoryImage(section: PageSection): boolean {
   if (section.meta_json?.show_story_image === false) return false;
-  const hasUploaded = Boolean(
-    section.media_url?.trim() || section.mobile_media_url?.trim()
-  );
-  return allowFallback ? true : hasUploaded;
+  return Boolean(section.media_url?.trim() || section.mobile_media_url?.trim());
 }
 
 function buildStoryPanels(storySections: PageSection[]) {
   let runningCounter = 1;
-  return storySections.map((st, idx) => {
-    const entries: StoryEntry[] = [];
+  return storySections
+    .map((st, idx) => {
+      const entries: StoryEntry[] = [];
 
-    if (st.subheading?.trim() || st.body?.trim()) {
-      const parsed = parseEntryTitle(st.subheading, runningCounter);
-      entries.push({
-        indexLabel: parsed.indexLabel,
-        title: parsed.title,
-        body: (st.body || "").trim(),
-      });
-      runningCounter += 1;
-    }
+      if (st.subheading?.trim() || st.body?.trim()) {
+        const parsed = parseEntryTitle(st.subheading, runningCounter);
+        entries.push({
+          indexLabel: parsed.indexLabel,
+          title: parsed.title,
+          body: (st.body || "").trim(),
+        });
+        runningCounter += 1;
+      }
 
-    const secondaryTitle =
-      typeof st.meta_json?.secondary_title === "string"
-        ? st.meta_json.secondary_title.trim()
-        : "";
-    const secondaryBody =
-      typeof st.meta_json?.secondary_body === "string"
-        ? st.meta_json.secondary_body.trim()
-        : "";
+      const secondaryTitle =
+        typeof st.meta_json?.secondary_title === "string"
+          ? st.meta_json.secondary_title.trim()
+          : "";
+      const secondaryBody =
+        typeof st.meta_json?.secondary_body === "string"
+          ? st.meta_json.secondary_body.trim()
+          : "";
 
-    if (secondaryTitle || secondaryBody) {
-      const parsed = parseEntryTitle(secondaryTitle, runningCounter);
-      entries.push({
-        indexLabel: parsed.indexLabel,
-        title: parsed.title,
-        body: secondaryBody,
-      });
-      runningCounter += 1;
-    }
+      if (secondaryTitle || secondaryBody) {
+        const parsed = parseEntryTitle(secondaryTitle, runningCounter);
+        entries.push({
+          indexLabel: parsed.indexLabel,
+          title: parsed.title,
+          body: secondaryBody,
+        });
+        runningCounter += 1;
+      }
 
-    return {
-      section: st,
-      entries,
-      showExtraImg: idx > 0 && shouldShowStoryImage(st, false),
-    };
-  });
+      return {
+        section: st,
+        entries,
+        showExtraImg: idx > 0 && shouldShowStoryImage(st),
+      };
+    })
+    .filter((p) => p.entries.length > 0 || p.showExtraImg);
 }
 
 /**
@@ -107,15 +106,21 @@ export default function AboutStorySection({
   const ref = useRef<HTMLElement>(null);
 
   const first = storySections[0];
-  const showLeadImage = first ? shouldShowStoryImage(first, true) : false;
-  const extraImageCount = storySections
-    .slice(1)
-    .filter((st) => shouldShowStoryImage(st, false)).length;
+  const hasIntroEyebrow = Boolean(first?.eyebrow?.trim());
+  const hasIntroHeading = Boolean(first?.heading?.trim());
+  const hasIntroPanel = hasIntroEyebrow || hasIntroHeading;
+  const showLeadImage = first ? shouldShowStoryImage(first) : false;
+  const panels = buildStoryPanels(storySections);
+  const extraImageCount = panels.filter((p) => p.showExtraImg).length;
+  const textPanelCount = panels.filter((p) => p.entries.length > 0).length;
 
   const totalImagePanels = (showLeadImage ? 1 : 0) + extraImageCount;
   const travelVw = Math.max(
     0,
-    INTRO_VW + totalImagePanels * IMAGE_VW + storySections.length * PANEL_VW - 100
+    (hasIntroPanel ? INTRO_VW : 0) +
+      totalImagePanels * IMAGE_VW +
+      textPanelCount * PANEL_VW -
+      100
   );
 
   const { scrollYProgress } = useScroll({
@@ -124,9 +129,9 @@ export default function AboutStorySection({
   });
   const x = useTransform(scrollYProgress, [0, 1], ["0vw", `-${travelVw}vw`]);
 
-  if (!first) return null;
-
-  const panels = buildStoryPanels(storySections);
+  if (!first || (!hasIntroPanel && !showLeadImage && panels.length === 0)) {
+    return null;
+  }
 
   return (
     <section
@@ -157,22 +162,28 @@ export default function AboutStorySection({
             }
           >
             {/* Intro Panel: Eyebrow at top, main display title vertically centered */}
-            <div
-              className={`flex flex-col px-6 py-20 lg:px-[48px] ${
-                horizontal
-                  ? "lg:h-screen lg:w-[50vw] lg:shrink-0 lg:py-[8vh]"
-                  : "lg:py-28"
-              }`}
-            >
-              <Eyebrow label={first.eyebrow || "THE STORY"} className="mb-6 shrink-0" />
-              <div className="my-auto py-4">
-                <h2 className="font-display font-semibold uppercase text-[clamp(3.2rem,8.5vw,7.5rem)] leading-[0.95em] tracking-[-0.05em]">
-                  {first.heading || "BUILT FOR CLARITY AND SCALE"}
-                </h2>
+            {hasIntroPanel && (
+              <div
+                className={`flex flex-col px-6 py-20 lg:px-[48px] ${
+                  horizontal
+                    ? "lg:h-screen lg:w-[50vw] lg:shrink-0 lg:py-[8vh]"
+                    : "lg:py-28"
+                }`}
+              >
+                {hasIntroEyebrow && first.eyebrow && (
+                  <Eyebrow label={first.eyebrow} className="mb-6 shrink-0" />
+                )}
+                {hasIntroHeading && first.heading && (
+                  <div className="my-auto py-4">
+                    <h2 className="font-display font-semibold uppercase text-[clamp(3.2rem,8.5vw,7.5rem)] leading-[0.95em] tracking-[-0.05em]">
+                      {first.heading}
+                    </h2>
+                  </div>
+                )}
               </div>
-            </div>
+            )}
 
-            {/* Lead Vertical Feature Image Panel (matches Framer .framer-jwo5wu-container) */}
+            {/* Lead Vertical Feature Image Panel */}
             {showLeadImage && (
               <div
                 className={`relative overflow-hidden bg-[#1a1a1a] h-[56vh] sm:h-[68vh] ${
@@ -188,7 +199,6 @@ export default function AboutStorySection({
                   mobileWidth={900}
                   desktopSizes="45vw"
                   mobileSizes="100vw"
-                  fallbackKey="section:about_story"
                   alt={first.heading || first.eyebrow || "About story"}
                   loading="lazy"
                   pictureClassName="block h-full w-full"
@@ -205,41 +215,43 @@ export default function AboutStorySection({
                   horizontal ? "flex flex-col lg:flex-row lg:h-screen" : "flex flex-col"
                 }
               >
-                <article
-                  className={`relative flex flex-col justify-center gap-12 lg:gap-[7vh] border-t border-[var(--border-muted,#5c5c5c)] px-6 py-16 lg:px-[4.5vw] lg:py-[8vh] ${
-                    horizontal
-                      ? "lg:h-screen lg:w-[76vw] lg:shrink-0 lg:border-t-0 lg:border-l"
-                      : ""
-                  }`}
-                >
-                  {entries.map((entry, eIdx) => (
-                    <div
-                      key={`${st.id}-${eIdx}`}
-                      className="flex items-start gap-5 sm:gap-8 lg:gap-[3.2vw]"
-                    >
-                      <span className="select-none shrink-0 font-display text-[48px] sm:text-[64px] lg:text-[5.2vw] font-semibold leading-[0.9] tracking-[-0.04em] text-[#dbdbd7]/25 w-[1.35em]">
-                        {entry.indexLabel}
-                      </span>
+                {entries.length > 0 && (
+                  <article
+                    className={`relative flex flex-col justify-center gap-12 lg:gap-[7vh] border-t border-[var(--border-muted,#5c5c5c)] px-6 py-16 lg:px-[4.5vw] lg:py-[8vh] ${
+                      horizontal
+                        ? "lg:h-screen lg:w-[76vw] lg:shrink-0 lg:border-t-0 lg:border-l"
+                        : ""
+                    }`}
+                  >
+                    {entries.map((entry, eIdx) => (
+                      <div
+                        key={`${st.id}-${eIdx}`}
+                        className="flex items-start gap-5 sm:gap-8 lg:gap-[3.2vw]"
+                      >
+                        <span className="select-none shrink-0 font-display text-[48px] sm:text-[64px] lg:text-[5.2vw] font-semibold leading-[0.9] tracking-[-0.04em] text-[#dbdbd7]/25 w-[1.35em]">
+                          {entry.indexLabel}
+                        </span>
 
-                      <div className="min-w-0 flex-1 space-y-4 lg:space-y-5">
-                        {entry.title && (
-                          <div>
-                            <h3 className="font-display text-[30px] sm:text-[38px] lg:text-[3.8vw] font-semibold uppercase leading-[1em] tracking-[-0.04em] text-[var(--accent-lime,#d4ff00)]">
-                              {entry.title}
-                            </h3>
-                            <div className="mt-3 h-[3px] w-[52px] bg-[var(--accent-lime,#d4ff00)] lg:w-[4.4vw]" />
-                          </div>
-                        )}
+                        <div className="min-w-0 flex-1 space-y-4 lg:space-y-5">
+                          {entry.title && (
+                            <div>
+                              <h3 className="font-display text-[30px] sm:text-[38px] lg:text-[3.8vw] font-semibold uppercase leading-[1em] tracking-[-0.04em] text-[var(--accent-lime,#d4ff00)]">
+                                {entry.title}
+                              </h3>
+                              <div className="mt-3 h-[3px] w-[52px] bg-[var(--accent-lime,#d4ff00)] lg:w-[4.4vw]" />
+                            </div>
+                          )}
 
-                        {entry.body && (
-                          <p className="max-w-3xl font-body text-[17px] lg:text-[1.45vw] leading-[1.45em] text-[#dbdbd7]/90 whitespace-pre-line">
-                            {entry.body}
-                          </p>
-                        )}
+                          {entry.body && (
+                            <p className="max-w-3xl font-body text-[17px] lg:text-[1.45vw] leading-[1.45em] text-[#dbdbd7]/90 whitespace-pre-line">
+                              {entry.body}
+                            </p>
+                          )}
+                        </div>
                       </div>
-                    </div>
-                  ))}
-                </article>
+                    ))}
+                  </article>
+                )}
 
                 {showExtraImg && (
                   <div

@@ -28,10 +28,13 @@ export async function generateMetadata(): Promise<Metadata> {
   try {
     const settings = await getSiteSettings();
     const role = [settings.role_line_1, settings.role_line_2]
+      .map((s) => s?.trim())
       .filter(Boolean)
       .join(" & ");
+    const name = settings.site_name?.trim();
+    const title = [name, role].filter(Boolean).join(" — ") || "Studio";
     return {
-      title: role ? `${settings.site_name} — ${role}` : settings.site_name,
+      title,
       description:
         "Shaping strategy, brand identity, and digital work that holds up over time.",
     };

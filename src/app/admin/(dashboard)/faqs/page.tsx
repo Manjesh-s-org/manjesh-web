@@ -25,8 +25,8 @@ export default function AdminFaqsPage() {
         },
       ]}
       fields={[
-        { key: "question", label: "Question", type: "text", required: true },
-        { key: "answer", label: "Answer", type: "textarea", required: true },
+        { key: "question", label: "Question", type: "text" },
+        { key: "answer", label: "Answer", type: "textarea" },
         { key: "sort_order", label: "Sort Order", type: "number" },
         { key: "is_published", label: "Published", type: "boolean" },
       ]}

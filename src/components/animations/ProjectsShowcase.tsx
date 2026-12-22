@@ -24,43 +24,68 @@ const GROW_END = 0.9;
  * original where the card artwork (with its labels) scales as a unit.
  */
 function ProjectCardBody({ project }: { project: ProjectItem }) {
+  const hasImage = Boolean(
+    project.thumbnail_url?.trim() || project.mobile_thumbnail_url?.trim()
+  );
+  const hasCategories = project.categories.length > 0;
+  const hasYear = Boolean(project.year?.trim());
+  const hasTitle = Boolean(project.title?.trim());
+  const hasSubtitle = Boolean(project.subtitle?.trim());
+
   return (
     <>
-      <ResponsiveImage
-        desktopUrl={project.thumbnail_url}
-        mobileUrl={project.mobile_thumbnail_url}
-        desktopWidth={1600}
-        mobileWidth={900}
-        desktopSizes="100vw"
-        mobileSizes="100vw"
-        fallbackKey={`project:${project.slug}`}
-        alt={project.title}
-        loading="lazy"
-        draggable={false}
-        pictureClassName="absolute inset-0 block h-full w-full"
-        className="h-full w-full object-cover"
-      />
+      {hasImage && (
+        <ResponsiveImage
+          desktopUrl={project.thumbnail_url}
+          mobileUrl={project.mobile_thumbnail_url}
+          desktopWidth={1600}
+          mobileWidth={900}
+          desktopSizes="100vw"
+          mobileSizes="100vw"
+          alt={project.title || "Project"}
+          loading="lazy"
+          draggable={false}
+          pictureClassName="absolute inset-0 block h-full w-full"
+          className="h-full w-full object-cover"
+        />
+      )}
       <div className="absolute inset-0 bg-gradient-to-t from-[#0f0f0f]/55 via-transparent to-[#0f0f0f]/20" />
 
-      <div className="absolute inset-x-0 top-0 flex items-start justify-between p-[5cqw] lg:p-[2.6cqw]">
-        <div className="flex flex-col font-display uppercase leading-[1.1] text-[#dbdbd7] text-[3.3cqw] lg:text-[1cqw]">
-          {project.categories.map((cat) => (
-            <span key={cat}>{cat}</span>
-          ))}
+      {(hasCategories || hasYear) && (
+        <div
+          className={`absolute inset-x-0 top-0 flex items-start ${
+            hasCategories ? "justify-between" : "justify-end"
+          } p-[5cqw] lg:p-[2.6cqw]`}
+        >
+          {hasCategories && (
+            <div className="flex flex-col font-display uppercase leading-[1.1] text-[#dbdbd7] text-[3.3cqw] lg:text-[1cqw]">
+              {project.categories.map((cat) => (
+                <span key={cat}>{cat}</span>
+              ))}
+            </div>
+          )}
+          {hasYear && (
+            <span className="font-display font-semibold uppercase leading-none tracking-[-0.04em] text-[#dbdbd7]/55 text-[6.5cqw] lg:text-[3.4cqw]">
+              {project.year}
+            </span>
+          )}
         </div>
-        <span className="font-display font-semibold uppercase leading-none tracking-[-0.04em] text-[#dbdbd7]/55 text-[6.5cqw] lg:text-[3.4cqw]">
-          {project.year}
-        </span>
-      </div>
+      )}
 
-      <div className="absolute inset-x-0 bottom-0 flex flex-col items-start gap-[2cqw] p-[5cqw] lg:flex-row lg:items-end lg:gap-[2.4cqw] lg:p-[2.6cqw]">
-        <h3 className="font-display font-semibold uppercase leading-[0.92] tracking-[-0.04em] text-[#dbdbd7] text-[12cqw] lg:text-[5.4cqw]">
-          {project.title}
-        </h3>
-        <p className="font-body leading-[1.3] text-[#dbdbd7]/90 max-w-[55cqw] lg:max-w-[22cqw] text-[4cqw] lg:text-[1.15cqw] lg:pb-[0.5cqw]">
-          {project.subtitle}
-        </p>
-      </div>
+      {(hasTitle || hasSubtitle) && (
+        <div className="absolute inset-x-0 bottom-0 flex flex-col items-start gap-[2cqw] p-[5cqw] lg:flex-row lg:items-end lg:gap-[2.4cqw] lg:p-[2.6cqw]">
+          {hasTitle && (
+            <h3 className="font-display font-semibold uppercase leading-[0.92] tracking-[-0.04em] text-[#dbdbd7] text-[12cqw] lg:text-[5.4cqw]">
+              {project.title}
+            </h3>
+          )}
+          {hasSubtitle && (
+            <p className="font-body leading-[1.3] text-[#dbdbd7]/90 max-w-[55cqw] lg:max-w-[22cqw] text-[4cqw] lg:text-[1.15cqw] lg:pb-[0.5cqw]">
+              {project.subtitle}
+            </p>
+          )}
+        </div>
+      )}
 
       <ArrowUpRight
         aria-hidden="true"
@@ -120,21 +145,27 @@ function ScrubStage({
     (t) => `calc(var(--h0) * ${(1 - t).toFixed(4)} + 100svh * ${t.toFixed(4)})`
   );
 
+  const hasHeading = Boolean(heading[0]?.trim() || heading[1]?.trim());
+
   return (
     <div className="sticky top-0 z-[1] flex h-[100svh] items-center justify-center overflow-hidden bg-[var(--canvas-dark,#0f0f0f)] [--w0:20vw] [--h0:36vw] lg:[--w0:14vw] lg:[--h0:6.2vw]">
-      <Heading className="relative z-[1] w-fit font-display font-semibold uppercase leading-[1.06] tracking-[-0.06em] text-[#dbdbd7] text-[21vw] lg:text-[min(11.75vw,24.8svh)]">
-        <motion.span style={{ x: wordLeft }} className="block will-change-transform">
-          {heading[0]}
-        </motion.span>
-        {heading[1] && (
-          <motion.span
-            style={{ x: wordRight }}
-            className="block pl-[0.54em] will-change-transform"
-          >
-            {heading[1]}
-          </motion.span>
-        )}
-      </Heading>
+      {hasHeading && (
+        <Heading className="relative z-[1] w-fit font-display font-semibold uppercase leading-[1.06] tracking-[-0.06em] text-[#dbdbd7] text-[21vw] lg:text-[min(11.75vw,24.8svh)]">
+          {heading[0] && (
+            <motion.span style={{ x: wordLeft }} className="block will-change-transform">
+              {heading[0]}
+            </motion.span>
+          )}
+          {heading[1] && (
+            <motion.span
+              style={{ x: wordRight }}
+              className="block pl-[0.54em] will-change-transform"
+            >
+              {heading[1]}
+            </motion.span>
+          )}
+        </Heading>
+      )}
 
       {first && (
         <motion.div
@@ -160,7 +191,7 @@ function ScrubStage({
  * observer) and are applied via `transform`/size on a single element.
  */
 export default function ProjectsShowcase({
-  heading = "SELECTED\nPROJECTS",
+  heading = "",
   projects,
   mode = "stack",
   enabled = true,
@@ -181,26 +212,34 @@ export default function ProjectsShowcase({
     offset: ["start start", "end end"],
   });
 
-  const lines = heading.split("\n");
+  const lines = (heading || "").trim() ? (heading || "").split("\n") : [];
   const Heading = as;
   const [first, ...rest] = projects;
+
+  if (projects.length === 0 && lines.length === 0 && !header) {
+    return null;
+  }
 
   // Reduced motion / animations disabled: no pinning, no scrub, same content.
   if (!enabled || prefersReduced) {
     return (
       <section className="relative bg-[var(--canvas-dark,#0f0f0f)] text-[#dbdbd7]">
         {header}
-        <div className="flex min-h-[60svh] items-center justify-center px-6 py-20 lg:px-[48px] lg:py-32">
-          <Heading className="w-fit font-display font-semibold uppercase leading-[1.06] tracking-[-0.06em] text-[21vw] lg:text-[min(11.75vw,24.8svh)]">
-            <span className="block">{lines[0]}</span>
-            {lines[1] && <span className="block pl-[0.54em]">{lines[1]}</span>}
-          </Heading>
-        </div>
-        <div className="grid grid-cols-1 gap-4 px-4 pb-16 lg:grid-cols-2 lg:px-[24px]">
-          {projects.map((p) => (
-            <ProjectCardLink key={p.id} project={p} className="aspect-[4/5] lg:aspect-[16/10]" />
-          ))}
-        </div>
+        {lines.length > 0 && (
+          <div className="flex min-h-[60svh] items-center justify-center px-6 py-20 lg:px-[48px] lg:py-32">
+            <Heading className="w-fit font-display font-semibold uppercase leading-[1.06] tracking-[-0.06em] text-[21vw] lg:text-[min(11.75vw,24.8svh)]">
+              {lines[0] && <span className="block">{lines[0]}</span>}
+              {lines[1] && <span className="block pl-[0.54em]">{lines[1]}</span>}
+            </Heading>
+          </div>
+        )}
+        {projects.length > 0 && (
+          <div className="grid grid-cols-1 gap-4 px-4 pb-16 lg:grid-cols-2 lg:px-[24px]">
+            {projects.map((p) => (
+              <ProjectCardLink key={p.id} project={p} className="aspect-[4/5] lg:aspect-[16/10]" />
+            ))}
+          </div>
+        )}
       </section>
     );
   }

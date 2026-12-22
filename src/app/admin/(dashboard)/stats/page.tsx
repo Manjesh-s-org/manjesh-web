@@ -9,8 +9,8 @@ export default function AdminAboutStatsPage() {
       subtitle="Manage the key metrics displayed below the Intro section on the About page."
       endpoint="/api/admin/stats"
       defaultValues={{
-        metric_value: "10+",
-        metric_label: "YEARS EXPERIENCE",
+        metric_value: "",
+        metric_label: "",
         sort_order: 1,
         is_published: true,
       }}
@@ -38,14 +38,12 @@ export default function AdminAboutStatsPage() {
           key: "metric_value",
           label: "Metric Value",
           type: "text",
-          required: true,
           placeholder: "e.g. 350+ or 12+",
         },
         {
           key: "metric_label",
           label: "Metric Label",
           type: "text",
-          required: true,
           placeholder: "e.g. COMPLETED PROJECTS",
         },
         { key: "sort_order", label: "Sort Order", type: "number" },

@@ -8,7 +8,7 @@ import type { ProjectItem, SiteSettings } from "@/types/cms";
  * Content stays fully database-driven; only presentation lives here.
  */
 export default function SelectedProjectsSection({
-  heading = "SELECTED\nPROJECTS",
+  heading = "",
   projects,
   settings,
   mode = "stack",

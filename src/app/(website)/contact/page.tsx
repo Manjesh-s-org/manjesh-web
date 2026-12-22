@@ -49,6 +49,10 @@ async function ContactPageContent() {
   );
   const blogHeroSec = blogSections.find((s) => s.section_key === "blog_hero");
 
+  const visibleFaqs = faqs.filter(
+    (f) => f.question?.trim() || f.answer?.trim()
+  );
+
   return (
     <main className="flex-1 bg-[var(--accent-lime,#d9ff1c)] text-[var(--canvas-dark,#0f0f0f)]">
       <SiteHeader
@@ -66,7 +70,7 @@ async function ContactPageContent() {
       />
 
       {/* FAQ Section: 2-column layout on desktop */}
-      {faqs.length > 0 && (
+      {visibleFaqs.length > 0 && (
         <section className="px-6 lg:px-[48px] py-16 lg:py-28 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
           <div className="lg:col-span-5">
             <Eyebrow label="FAQ" className="mb-3" />
@@ -75,7 +79,7 @@ async function ContactPageContent() {
             </h2>
           </div>
           <div className="lg:col-span-7">
-            <FaqAccordion faqs={faqs} />
+            <FaqAccordion faqs={visibleFaqs} />
           </div>
         </section>
       )}
@@ -83,17 +87,25 @@ async function ContactPageContent() {
       {/* Blog Preview (synced with /blog CMS section) */}
       {blogHeroSec && posts.length > 0 && (
         <section className="bg-[var(--canvas-dark,#0f0f0f)] text-[var(--surface-light,#dbdbd7)] px-6 lg:px-[48px] py-20 lg:py-28 space-y-14 lg:space-y-20">
-          <div>
-            <Eyebrow label={blogHeroSec.eyebrow || "BLOG"} className="mb-4" />
-            <h2 className="font-display font-semibold uppercase text-[clamp(3.4rem,10.5vw,11.25rem)] leading-[1em] tracking-[-0.06em]">
-              {blogHeroSec.heading || "THOUGHTS FROM THE STUDIO"}
-            </h2>
-            {blogHeroSec.subheading && (
-              <p className="font-body text-[18px] lg:text-[22px] text-[#dbdbd7]/75 mt-4 max-w-3xl">
-                {blogHeroSec.subheading}
-              </p>
-            )}
-          </div>
+          {(blogHeroSec.eyebrow?.trim() ||
+            blogHeroSec.heading?.trim() ||
+            blogHeroSec.subheading?.trim()) && (
+            <div>
+              {blogHeroSec.eyebrow?.trim() && (
+                <Eyebrow label={blogHeroSec.eyebrow} className="mb-4" />
+              )}
+              {blogHeroSec.heading?.trim() && (
+                <h2 className="font-display font-semibold uppercase text-[clamp(3.4rem,10.5vw,11.25rem)] leading-[1em] tracking-[-0.06em]">
+                  {blogHeroSec.heading}
+                </h2>
+              )}
+              {blogHeroSec.subheading?.trim() && (
+                <p className="font-body text-[18px] lg:text-[22px] text-[#dbdbd7]/75 mt-4 max-w-3xl">
+                  {blogHeroSec.subheading}
+                </p>
+              )}
+            </div>
+          )}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-14 lg:gap-x-10 lg:gap-y-20">
             {posts.slice(0, 4).map((post, idx) => (
               <BlogCard

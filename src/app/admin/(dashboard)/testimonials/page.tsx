@@ -40,10 +40,10 @@ export default function AdminTestimonialsPage() {
         },
       ]}
       fields={[
-        { key: "headline", label: "Headline", type: "text", required: true },
-        { key: "quote", label: "Quote", type: "textarea", required: true },
-        { key: "client_name", label: "Client Name", type: "text", required: true },
-        { key: "designation", label: "Designation / Company", type: "text", required: true },
+        { key: "headline", label: "Headline", type: "text" },
+        { key: "quote", label: "Quote", type: "textarea" },
+        { key: "client_name", label: "Client Name", type: "text" },
+        { key: "designation", label: "Designation / Company", type: "text" },
         {
           key: "avatar_url",
           mobileKey: "mobile_avatar_url",

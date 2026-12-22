@@ -27,9 +27,9 @@ export default function AdminProcessPage() {
         },
       ]}
       fields={[
-        { key: "step_number", label: "Step Number (01–04)", type: "text", required: true },
-        { key: "title", label: "Step Title", type: "text", required: true },
-        { key: "description", label: "Description", type: "textarea", required: true },
+        { key: "step_number", label: "Step Number (01–04)", type: "text" },
+        { key: "title", label: "Step Title", type: "text" },
+        { key: "description", label: "Description", type: "textarea" },
         { key: "sort_order", label: "Sort Order", type: "number" },
         { key: "is_published", label: "Published", type: "boolean" },
       ]}

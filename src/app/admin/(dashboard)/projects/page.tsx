@@ -67,17 +67,16 @@ export default function AdminProjectsPage() {
         },
       ]}
       fields={[
-        { key: "title", label: "Project Title", type: "text", required: true },
-        { key: "slug", label: "Slug", type: "text", required: true, placeholder: "fringe-sports" },
-        { key: "year", label: "Year", type: "text", required: true },
-        { key: "subtitle", label: "Card Subtitle", type: "textarea", required: true },
-        { key: "description", label: "Case Study Description", type: "textarea", required: true },
+        { key: "title", label: "Project Title", type: "text" },
+        { key: "slug", label: "Slug", type: "text", placeholder: "auto-generated if left blank" },
+        { key: "year", label: "Year", type: "text" },
+        { key: "subtitle", label: "Card Subtitle", type: "textarea" },
+        { key: "description", label: "Case Study Description", type: "textarea" },
         {
           key: "thumbnail_url",
           mobileKey: "mobile_thumbnail_url",
           label: "Project Card Cover Image",
           type: "image",
-          required: true,
           spec: {
             dimensions: "1920 × 1200 px",
             ratio: "16:10 or 16:9 landscape",

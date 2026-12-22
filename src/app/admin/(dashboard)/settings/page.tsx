@@ -33,8 +33,13 @@ export default function AdminSettingsPage() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(form),
     });
+    const data = await res.json().catch(() => ({}));
     setSaving(false);
-    setFeedback(res.ok ? "Settings saved and live cache updated." : "Failed to save settings.");
+    setFeedback(
+      res.ok
+        ? "Settings saved and live cache updated."
+        : data.error || "Failed to save settings."
+    );
   }
 
   if (!form) return <div className="text-xs text-[#dbdbd7]/60">Loading settings...</div>;
