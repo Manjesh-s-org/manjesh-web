@@ -45,13 +45,16 @@ export async function POST(request: NextRequest) {
     // External URL registration
     if (contentType.includes("application/json")) {
       const body = await request.json();
-      const title = String(body?.title || "").trim();
       const url = String(body?.url || "").trim();
+      const title =
+        String(body?.title || "").trim() ||
+        url.split("/").pop()?.split("?")[0] ||
+        "";
       const altText = String(body?.alt_text || "").trim();
 
-      if (!title || !url.startsWith("https://")) {
+      if (!url.startsWith("https://")) {
         return NextResponse.json(
-          { error: "Valid title and https:// URL are required" },
+          { error: "Valid https:// URL is required" },
           { status: 400 }
         );
       }

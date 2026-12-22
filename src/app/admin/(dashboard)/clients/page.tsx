@@ -36,7 +36,7 @@ export default function AdminClientsPage() {
         },
       ]}
       fields={[
-        { key: "name", label: "Client Name", type: "text", required: true },
+        { key: "name", label: "Client Name", type: "text" },
         {
           key: "logo_url",
           mobileKey: "mobile_logo_url",

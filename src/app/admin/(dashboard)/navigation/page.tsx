@@ -32,8 +32,8 @@ export default function AdminNavigationPage() {
           },
         ]}
         fields={[
-          { key: "label", label: "Link Label", type: "text", required: true },
-          { key: "href", label: "Destination Path", type: "text", required: true },
+          { key: "label", label: "Link Label", type: "text" },
+          { key: "href", label: "Destination Path", type: "text" },
           {
             key: "location",
             label: "Location",
@@ -66,9 +66,9 @@ export default function AdminNavigationPage() {
           { key: "url", label: "URL" },
         ]}
         fields={[
-          { key: "platform", label: "Platform", type: "text", required: true },
-          { key: "label", label: "Display Label", type: "text", required: true },
-          { key: "url", label: "URL", type: "text", required: true },
+          { key: "platform", label: "Platform", type: "text" },
+          { key: "label", label: "Display Label", type: "text" },
+          { key: "url", label: "URL", type: "text" },
           { key: "sort_order", label: "Sort Order", type: "number" },
           { key: "is_published", label: "Published", type: "boolean" },
         ]}

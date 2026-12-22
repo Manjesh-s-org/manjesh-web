@@ -22,9 +22,9 @@ export default function AdminSeoPage() {
         { key: "robots_directive", label: "Robots" },
       ]}
       fields={[
-        { key: "route_path", label: "Route Path (e.g. / or /about)", type: "text", required: true },
-        { key: "meta_title", label: "Meta Title", type: "text", required: true },
-        { key: "meta_description", label: "Meta Description", type: "textarea", required: true },
+        { key: "route_path", label: "Route Path (e.g. / or /about)", type: "text" },
+        { key: "meta_title", label: "Meta Title", type: "text" },
+        { key: "meta_description", label: "Meta Description", type: "textarea" },
         { key: "canonical_url", label: "Canonical URL", type: "text" },
         {
           key: "og_image_url",
@@ -37,7 +37,7 @@ export default function AdminSeoPage() {
             note: "Social link preview image for WhatsApp, LinkedIn, X, and Facebook.",
           },
         },
-        { key: "robots_directive", label: "Robots Directive", type: "text", required: true },
+        { key: "robots_directive", label: "Robots Directive", type: "text" },
       ]}
     />
   );

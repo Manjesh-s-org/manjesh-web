@@ -4,6 +4,7 @@ import ResponsiveImage from "@/components/ui/ResponsiveImage";
 /**
  * Renders the dynamic brand monogram (e.g. TJ, MJ, BJ, CJ) from site_settings.brand_mark,
  * or custom desktop/mobile logo images if configured in site_settings.
+ * Returns null if neither logo nor brand_mark is configured.
  */
 export default function BrandMark({
   settings,
@@ -14,7 +15,7 @@ export default function BrandMark({
   className?: string;
   variant?: "default" | "header";
 }) {
-  if (settings.logo_url || settings.mobile_logo_url) {
+  if (settings.logo_url?.trim() || settings.mobile_logo_url?.trim()) {
     return (
       <ResponsiveImage
         desktopUrl={settings.logo_url}
@@ -23,7 +24,7 @@ export default function BrandMark({
         mobileWidth={240}
         desktopSizes="180px"
         mobileSizes="140px"
-        alt={settings.site_name}
+        alt={settings.site_name || "Brand logo"}
         loading="eager"
         pictureClassName="inline-flex items-center"
         className={`${
@@ -35,7 +36,8 @@ export default function BrandMark({
     );
   }
 
-  const mark = (settings.brand_mark || "TJ").trim().toUpperCase();
+  const mark = (settings.brand_mark || "").trim().toUpperCase();
+  if (!mark) return null;
 
   return (
     <span

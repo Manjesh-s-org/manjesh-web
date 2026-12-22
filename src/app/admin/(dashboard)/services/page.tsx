@@ -9,11 +9,11 @@ export default function AdminServicesPage() {
       subtitle="Manage service offerings, pricing, deliverables pills, and desktop & mobile imagery."
       endpoint="/api/admin/services"
       defaultValues={{
-        sequence_number: "05",
+        sequence_number: "",
         title: "",
         description: "",
-        price_amount: "$3,000",
-        price_label: "STARTING FROM",
+        price_amount: "",
+        price_label: "",
         image_url: "",
         mobile_image_url: "",
         features: [],
@@ -41,16 +41,15 @@ export default function AdminServicesPage() {
         },
       ]}
       fields={[
-        { key: "sequence_number", label: "Sequence (e.g. 01)", type: "text", required: true },
-        { key: "title", label: "Service Title", type: "text", required: true },
-        { key: "price_label", label: "Price Label", type: "text", required: true },
-        { key: "price_amount", label: "Starting Price", type: "text", required: true },
+        { key: "sequence_number", label: "Sequence (e.g. 01)", type: "text" },
+        { key: "title", label: "Service Title", type: "text" },
+        { key: "price_label", label: "Price Label", type: "text", placeholder: "e.g. STARTING FROM (leave blank to hide)" },
+        { key: "price_amount", label: "Starting Price", type: "text", placeholder: "e.g. $3,000 (leave blank to hide price section)" },
         {
           key: "image_url",
           mobileKey: "mobile_image_url",
           label: "Editorial Service Image",
           type: "image",
-          required: true,
           spec: {
             dimensions: "900 × 1350 px",
             ratio: "2:3 tall portrait",
@@ -66,7 +65,7 @@ export default function AdminServicesPage() {
           mobileHelpText: "Optional (<1024px) for stacked mobile service cards. Falls back to desktop image if blank.",
         },
         { key: "features", label: "Feature Pills (comma-separated)", type: "tags" },
-        { key: "description", label: "Description", type: "textarea", required: true },
+        { key: "description", label: "Description", type: "textarea" },
         { key: "sort_order", label: "Sort Order", type: "number" },
         { key: "is_published", label: "Published", type: "boolean" },
       ]}

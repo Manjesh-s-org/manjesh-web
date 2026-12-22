@@ -111,15 +111,15 @@ async function HomePageContent() {
         />
       )}
 
-      {projectsSec && (
+      {projectsSec && projects.length > 0 && (
         <SelectedProjectsSection
-          heading={projectsSec.heading || "SELECTED\nPROJECTS"}
+          heading={projectsSec.heading || ""}
           projects={projects}
           settings={settings}
         />
       )}
 
-      {servicesSec && (
+      {servicesSec && services.length > 0 && (
         <ServicesSection
           section={servicesSec}
           services={services}

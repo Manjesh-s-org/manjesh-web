@@ -32,6 +32,19 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: parsed.error.issues[0]?.message }, { status: 400 });
   }
   const d = parsed.data;
+  const baseSlug =
+    d.slug ||
+    d.title
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "") ||
+    `post-${Date.now()}`;
+  const existingSlugRows = await dbQuery<RowDataPacket[]>(
+    "SELECT id FROM blog_posts WHERE slug = ? LIMIT 1",
+    [baseSlug]
+  );
+  const resolvedSlug =
+    existingSlugRows.length > 0 ? `${baseSlug}-${Date.now()}` : baseSlug;
 
   const res = await dbExecute(
     `INSERT INTO blog_posts (
@@ -40,7 +53,7 @@ export async function POST(request: NextRequest) {
     ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     [
       d.title,
-      d.slug,
+      resolvedSlug,
       d.excerpt,
       d.content_markdown,
       d.cover_image_url || null,
@@ -48,12 +61,12 @@ export async function POST(request: NextRequest) {
       d.author_name,
       d.author_role,
       JSON.stringify(d.tags),
-      d.published_at || new Date().toISOString().slice(0, 10),
+      d.published_at || null,
       d.is_published ? 1 : 0,
       d.sort_order,
     ]
   );
-  invalidatePublicTags([CACHE_TAGS.BLOG], ["/blog", "/about", "/contact", `/blog/${d.slug}`]);
+  invalidatePublicTags([CACHE_TAGS.BLOG], ["/blog", "/about", "/contact", `/blog/${resolvedSlug}`]);
   return NextResponse.json({ ok: true, id: res.insertId });
 }
 
@@ -69,9 +82,17 @@ export async function PUT(request: NextRequest) {
   const d = parsed.data;
 
   const prevRows = await dbQuery<RowDataPacket[]>(
-    "SELECT cover_image_url, mobile_cover_image_url FROM blog_posts WHERE id = ? LIMIT 1",
+    "SELECT slug, cover_image_url, mobile_cover_image_url FROM blog_posts WHERE id = ? LIMIT 1",
     [d.id]
   );
+  const resolvedSlug =
+    d.slug ||
+    (prevRows[0]?.slug ? String(prevRows[0].slug) : "") ||
+    d.title
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "") ||
+    `post-${d.id}`;
   const prevUrl = prevRows[0]?.cover_image_url ? String(prevRows[0].cover_image_url) : null;
   const prevMobileUrl = prevRows[0]?.mobile_cover_image_url
     ? String(prevRows[0].mobile_cover_image_url)
@@ -85,7 +106,7 @@ export async function PUT(request: NextRequest) {
     WHERE id = ?`,
     [
       d.title,
-      d.slug,
+      resolvedSlug,
       d.excerpt,
       d.content_markdown,
       d.cover_image_url || null,
@@ -99,7 +120,7 @@ export async function PUT(request: NextRequest) {
       d.id,
     ]
   );
-  invalidatePublicTags([CACHE_TAGS.BLOG], ["/blog", "/about", "/contact", `/blog/${d.slug}`]);
+  invalidatePublicTags([CACHE_TAGS.BLOG], ["/blog", "/about", "/contact", `/blog/${resolvedSlug}`]);
   await cleanupReplacedMedia(prevUrl, d.cover_image_url);
   await cleanupReplacedMedia(prevMobileUrl, d.mobile_cover_image_url);
   return NextResponse.json({ ok: true });

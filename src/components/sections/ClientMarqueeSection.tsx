@@ -42,16 +42,17 @@ export default function ClientMarqueeSection({
 }) {
   const meta = marqueeSection?.meta_json ?? null;
   const rawMode = meta?.display_mode;
+  const validLogos = logos.filter(
+    (l) => l.logo_url?.trim() || l.mobile_logo_url?.trim() || l.name?.trim()
+  );
   const displayMode: "text" | "logos" =
     rawMode === "text" || rawMode === "logos"
       ? rawMode
-      : logos.length > 0
+      : validLogos.length > 0
         ? "logos"
         : "text";
 
-  const parsedTexts = parseMarqueeTexts(meta?.marquee_texts);
-  const textItems =
-    parsedTexts.length > 0 ? parsedTexts : DEFAULT_MARQUEE_TEXTS;
+  const textItems = parseMarqueeTexts(meta?.marquee_texts);
 
   const showHeading =
     typeof meta?.show_heading === "boolean"
@@ -61,23 +62,40 @@ export default function ClientMarqueeSection({
   const motionOn = isMotionEnabled(settings);
   const hasMarqueeContent =
     Boolean(marqueeSection) &&
-    (displayMode === "text" ? textItems.length > 0 : logos.length > 0);
+    (displayMode === "text" ? textItems.length > 0 : validLogos.length > 0);
 
-  const marqueeLogoItems = [...logos, ...logos];
+  const marqueeLogoItems = [...validLogos, ...validLogos];
   const marqueeTextItems = [...textItems, ...textItems];
+
+  const hasIntroEyebrow = Boolean(introSection?.eyebrow?.trim());
+  const hasIntroBody = Boolean(introSection?.body?.trim());
+  const hasIntroMedia = Boolean(
+    introSection?.media_url?.trim() || introSection?.mobile_media_url?.trim()
+  );
+  const hasIntroHeading = Boolean(introSection?.heading?.trim());
+  const hasIntroSubheading = Boolean(introSection?.subheading?.trim());
+  const hasAuthorBar = hasIntroMedia || hasIntroHeading || hasIntroSubheading;
+  const hasIntroContent =
+    Boolean(introSection) && (hasIntroEyebrow || hasIntroBody || hasAuthorBar);
+
+  if (!hasMarqueeContent && !hasIntroContent) return null;
 
   return (
     <section className="bg-[var(--surface-light,#dbdbd7)] text-[var(--canvas-dark,#0f0f0f)]">
       {/* Marquee Strip (supports both Text/Titles mode and Client Logos mode) */}
       {hasMarqueeContent && (
         <div
-          className={`border-b border-[var(--border-muted,#5c5c5c)] overflow-hidden ${
+          className={`${
+            hasIntroContent
+              ? "border-b border-[var(--border-muted,#5c5c5c)]"
+              : ""
+          } overflow-hidden ${
             displayMode === "text" && !showHeading
               ? "py-5 lg:py-7"
               : "py-6 lg:py-8"
           }`}
         >
-          {showHeading && marqueeSection?.heading && (
+          {showHeading && marqueeSection?.heading?.trim() && (
             <div className="px-6 lg:px-[48px] mb-5">
               <p className="font-display text-[16px] uppercase tracking-normal text-[#0f0f0f]/80">
                 {marqueeSection.heading}
@@ -126,7 +144,7 @@ export default function ClientMarqueeSection({
                     : "flex flex-wrap items-center gap-12 px-6 lg:px-[48px]"
                 }
               >
-                {(motionOn ? marqueeLogoItems : logos).map((logo, idx) => {
+                {(motionOn ? marqueeLogoItems : validLogos).map((logo, idx) => {
                   const hasLogoUrl = Boolean(
                     logo.logo_url?.trim() || logo.mobile_logo_url?.trim()
                   );
@@ -143,8 +161,7 @@ export default function ClientMarqueeSection({
                           mobileWidth={240}
                           desktopSizes="160px"
                           mobileSizes="120px"
-                          fallbackKey={`client:${logo.name}`}
-                          alt={logo.alt_text || logo.name}
+                          alt={logo.alt_text || logo.name || "Client logo"}
                           pictureClassName="block h-full"
                           className="h-full w-auto object-contain"
                         />
@@ -163,60 +180,91 @@ export default function ClientMarqueeSection({
       )}
 
       {/* Editorial Intro Statement */}
-      {introSection && (
+      {hasIntroContent && introSection && (
         <div className="px-6 lg:px-[48px] py-16 lg:py-28">
-          <div>
-            <div className="relative">
-              {introSection.eyebrow && (
-                <div className="mb-4 lg:mb-0 lg:absolute lg:top-5 lg:left-0">
-                  <Eyebrow label={introSection.eyebrow} />
-                </div>
-              )}
-              <p className="font-body font-medium text-[clamp(1.85rem,5.55vw,5rem)] leading-[1.16em] tracking-[-0.04em] text-left lg:indent-[14%]">
-                {introSection.body}
-              </p>
-            </div>
-          </div>
-
-          {/* Author Bar */}
-          <div className="mt-14 lg:mt-20 pt-8 border-t border-[var(--border-muted,#5c5c5c)] flex items-center justify-between gap-6">
-            <div className="flex items-center gap-4">
-              <ResponsiveImage
-                desktopUrl={introSection.media_url}
-                mobileUrl={introSection.mobile_media_url}
-                desktopWidth={240}
-                mobileWidth={160}
-                desktopSizes="56px"
-                mobileSizes="56px"
-                fallbackKey="section:intro"
-                alt={introSection.heading || "Author"}
-                pictureClassName="block w-14 h-14 shrink-0"
-                className="w-14 h-14 rounded-full object-cover grayscale"
-              />
-              <div>
-                <p className="font-display text-[22px] lg:text-[26px] font-semibold uppercase leading-[1.1em] tracking-[-0.04em]">
-                  {introSection.heading}
-                </p>
-                <p className="font-display text-[14px] lg:text-[16px] uppercase tracking-normal text-[#0f0f0f]/70 mt-0.5">
-                  {introSection.subheading}
-                </p>
+          {(hasIntroEyebrow || hasIntroBody) && (
+            <div>
+              <div className="relative">
+                {hasIntroEyebrow && introSection.eyebrow && (
+                  <div
+                    className={
+                      hasIntroBody
+                        ? "mb-4 lg:mb-0 lg:absolute lg:top-5 lg:left-0"
+                        : "mb-4"
+                    }
+                  >
+                    <Eyebrow label={introSection.eyebrow} />
+                  </div>
+                )}
+                {hasIntroBody && (
+                  <p
+                    className={`font-body font-medium text-[clamp(1.85rem,5.55vw,5rem)] leading-[1.16em] tracking-[-0.04em] text-left ${
+                      hasIntroEyebrow ? "lg:indent-[14%]" : ""
+                    }`}
+                  >
+                    {introSection.body}
+                  </p>
+                )}
               </div>
             </div>
+          )}
 
-            {/* Closing Quote Mark SVG */}
-            <svg
-              viewBox="0 0 63 56"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              className="w-11 h-10 lg:w-[63px] lg:h-[56px] text-[var(--accent-lime,#d9ff1c)] shrink-0"
-              aria-hidden="true"
+          {/* Author Bar */}
+          {hasAuthorBar && (
+            <div
+              className={`${
+                hasIntroEyebrow || hasIntroBody
+                  ? "mt-14 lg:mt-20 pt-8 border-t border-[var(--border-muted,#5c5c5c)]"
+                  : ""
+              } flex items-center justify-between gap-6`}
             >
-              <path
-                d="M0 0H26V28C26 43 17 52 2 56L0 47C9 44 13 38 14 28H0V0ZM37 0H63V28C63 43 54 52 39 56L37 47C46 44 50 38 51 28H37V0Z"
-                fill="currentColor"
-              />
-            </svg>
-          </div>
+              <div className="flex items-center gap-4">
+                {hasIntroMedia && (
+                  <ResponsiveImage
+                    desktopUrl={introSection.media_url}
+                    mobileUrl={introSection.mobile_media_url}
+                    desktopWidth={240}
+                    mobileWidth={160}
+                    desktopSizes="56px"
+                    mobileSizes="56px"
+                    alt={introSection.heading || "Author"}
+                    pictureClassName="block w-14 h-14 shrink-0"
+                    className="w-14 h-14 rounded-full object-cover grayscale"
+                  />
+                )}
+                {(hasIntroHeading || hasIntroSubheading) && (
+                  <div>
+                    {hasIntroHeading && (
+                      <p className="font-display text-[22px] lg:text-[26px] font-semibold uppercase leading-[1.1em] tracking-[-0.04em]">
+                        {introSection.heading}
+                      </p>
+                    )}
+                    {hasIntroSubheading && (
+                      <p className="font-display text-[14px] lg:text-[16px] uppercase tracking-normal text-[#0f0f0f]/70 mt-0.5">
+                        {introSection.subheading}
+                      </p>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              {/* Closing Quote Mark SVG */}
+              {hasIntroBody && (
+                <svg
+                  viewBox="0 0 63 56"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="w-11 h-10 lg:w-[63px] lg:h-[56px] text-[var(--accent-lime,#d9ff1c)] shrink-0"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M0 0H26V28C26 43 17 52 2 56L0 47C9 44 13 38 14 28H0V0ZM37 0H63V28C63 43 54 52 39 56L37 47C46 44 50 38 51 28H37V0Z"
+                    fill="currentColor"
+                  />
+                </svg>
+              )}
+            </div>
+          )}
         </div>
       )}
     </section>

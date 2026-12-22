@@ -79,45 +79,69 @@ export default function ContactCtaSection({
             : "bg-[var(--accent-lime,#d4ff00)] text-[var(--canvas-dark,#0f0f0f)] px-5 py-20 md:px-10 lg:p-[80px] grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start"
         }
       >
-        {fullBleedLime && settings ? (
-          <div className="lg:col-span-4 order-2 lg:order-1 flex flex-col items-start gap-0 font-display text-[22px] lg:text-[clamp(21px,1.92vw,28px)] font-semibold uppercase leading-[1.08em] tracking-[-0.04em]">
-            <a href={`mailto:${settings.contact_email}`}>
-              <RollingText
-                text={settings.contact_email}
-                className="leading-[1.08em]"
-                enabled={motionOn}
-              />
-            </a>
-            <a href={`tel:${settings.contact_phone}`}>
-              <RollingText
-                text={settings.contact_phone}
-                className="leading-[1.08em]"
-                enabled={motionOn}
-              />
-            </a>
-          </div>
-        ) : (
-          <div className="lg:col-span-6">
-            <h2 className="font-display font-semibold uppercase text-[clamp(3.4rem,11vw,11.25rem)] leading-[0.95em] tracking-[-0.06em]">
-              {section?.heading || "HAVE A PROJECT IN MIND?"}
-            </h2>
-          </div>
-        )}
+        {(() => {
+          const hasEmail = Boolean(settings?.contact_email?.trim());
+          const hasPhone = Boolean(settings?.contact_phone?.trim());
+          const hasDirectContact = fullBleedLime && Boolean(settings) && (hasEmail || hasPhone);
+          const hasHeading = Boolean(section?.heading?.trim());
+          const hasBody = Boolean(section?.body?.trim());
 
-        <div
-          className={`${
-            fullBleedLime ? "lg:col-span-8 order-1 lg:order-2" : "lg:col-span-6"
-          } space-y-8`}
-        >
-          {fullBleedLime && (
-            <h1 className="font-display font-semibold uppercase text-[clamp(3.6rem,11.4vw,12rem)] leading-[0.98em] tracking-[-0.06em]">
-              {section?.heading || "HAVE A PROJECT IN MIND?"}
-            </h1>
-          )}
-          <p className="font-body text-[18px] lg:text-[20px] leading-[1.35em]">
-            {section?.body ||
-              "Feel free to reach out and inquire about appointment or ask a question. Fill out the form with a short description of your idea, including placement and approximate size."}
-          </p>
+          return (
+            <>
+              {fullBleedLime ? (
+                hasDirectContact && (
+                  <div className="lg:col-span-4 order-2 lg:order-1 flex flex-col items-start gap-0 font-display text-[22px] lg:text-[clamp(21px,1.92vw,28px)] font-semibold uppercase leading-[1.08em] tracking-[-0.04em]">
+                    {hasEmail && settings && (
+                      <a href={`mailto:${settings.contact_email}`}>
+                        <RollingText
+                          text={settings.contact_email}
+                          className="leading-[1.08em]"
+                          enabled={motionOn}
+                        />
+                      </a>
+                    )}
+                    {hasPhone && settings && (
+                      <a href={`tel:${settings.contact_phone}`}>
+                        <RollingText
+                          text={settings.contact_phone}
+                          className="leading-[1.08em]"
+                          enabled={motionOn}
+                        />
+                      </a>
+                    )}
+                  </div>
+                )
+              ) : (
+                hasHeading && (
+                  <div className="lg:col-span-6">
+                    <h2 className="font-display font-semibold uppercase text-[clamp(3.4rem,11vw,11.25rem)] leading-[0.95em] tracking-[-0.06em]">
+                      {section!.heading}
+                    </h2>
+                  </div>
+                )
+              )}
+
+              <div
+                className={`${
+                  fullBleedLime
+                    ? hasDirectContact
+                      ? "lg:col-span-8 order-1 lg:order-2"
+                      : "lg:col-span-12 order-1"
+                    : hasHeading
+                      ? "lg:col-span-6"
+                      : "lg:col-span-12"
+                } space-y-8`}
+              >
+                {fullBleedLime && hasHeading && (
+                  <h1 className="font-display font-semibold uppercase text-[clamp(3.6rem,11.4vw,12rem)] leading-[0.98em] tracking-[-0.06em]">
+                    {section!.heading}
+                  </h1>
+                )}
+                {hasBody && (
+                  <p className="font-body text-[18px] lg:text-[20px] leading-[1.35em]">
+                    {section!.body}
+                  </p>
+                )}
 
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
@@ -231,10 +255,13 @@ export default function ContactCtaSection({
             >
               {submitting
                 ? "SENDING..."
-                : section?.cta_label || "BOOK A CALL"}
+                : section?.cta_label?.trim() || "BOOK A CALL"}
             </button>
           </form>
         </div>
+            </>
+          );
+        })()}
       </div>
     </section>
   );

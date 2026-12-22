@@ -25,7 +25,8 @@ function getMobileViewportServerSnapshot(): boolean | null {
 }
 
 function splitHeroHeading(raw: string): [string, string] {
-  const text = (raw || "WE EVOLOVE\nBRANDS FORWARD").trim();
+  const text = (raw || "").trim();
+  if (!text) return ["", ""];
   if (text.includes("\n")) {
     const [first, ...rest] = text.split("\n");
     return [first.trim(), rest.join(" ").trim()];
@@ -66,13 +67,16 @@ export default function HeroSection({
 
   const motionOn = isMotionEnabled(settings);
   const [line1, line2] = splitHeroHeading(section.heading || "");
+  const hasHeading = Boolean(line1 || line2);
+  const hasHeroMedia = Boolean(
+    section.media_url?.trim() || section.mobile_media_url?.trim()
+  );
+
   const heroSources = getResponsiveImageSources({
     desktopUrl: section.media_url,
     mobileUrl: section.mobile_media_url,
     desktopWidth: 1920,
     mobileWidth: 1080,
-    fallbackKey: "section:hero",
-    mobileFallbackKey: "section:hero:mobile",
   });
 
   const activeFluidUrl =
@@ -89,7 +93,6 @@ export default function HeroSection({
     }
   }, [activeFluidUrl]);
   const fluidReady = Boolean(activeFluidUrl && fluidReadyUrl === activeFluidUrl);
-  const hasHeroMedia = Boolean(heroSources.desktopSrc || heroSources.mobileSrc);
 
   return (
     <section
@@ -104,8 +107,6 @@ export default function HeroSection({
             mobileUrl={section.mobile_media_url}
             desktopWidth={1920}
             mobileWidth={1080}
-            fallbackKey="section:hero"
-            mobileFallbackKey="section:hero:mobile"
             alt={section.heading || "Hero portrait"}
             loading="eager"
             fetchPriority="high"
@@ -131,31 +132,32 @@ export default function HeroSection({
       {/* Hero Display Headline & Bottom CTA */}
       <div className="relative z-10 px-6 pb-10 pt-8 lg:pl-[7.7vw] lg:pr-[2.6vw] lg:pt-0 lg:pb-[clamp(32px,7.5vh,56px)] flex flex-col justify-between flex-1">
         <div className="my-auto">
-          {(() => {
-            const rawScale = Number(section.meta_json?.heading_scale ?? 100);
-            const scale = Number.isFinite(rawScale)
-              ? Math.min(150, Math.max(50, rawScale))
-              : 100;
-            return (
-              <h1
-                style={
-                  scale === 100
-                    ? undefined
-                    : {
-                        fontSize: `calc(clamp(4.1rem,min(12.6vw,26.2vh),11.875rem) * ${scale / 100})`,
-                      }
-                }
-                className="font-display font-semibold uppercase text-[var(--accent-lime,#d4ff00)] text-[clamp(4.1rem,min(12.6vw,26.2vh),11.875rem)] leading-[0.9em] tracking-[-0.07em]"
-              >
-                <span className="block">{line1}</span>
-                {line2 && <span className="block lg:pl-[10.9vw]">{line2}</span>}
-              </h1>
-            );
-          })()}
+          {hasHeading &&
+            (() => {
+              const rawScale = Number(section.meta_json?.heading_scale ?? 100);
+              const scale = Number.isFinite(rawScale)
+                ? Math.min(150, Math.max(50, rawScale))
+                : 100;
+              return (
+                <h1
+                  style={
+                    scale === 100
+                      ? undefined
+                      : {
+                          fontSize: `calc(clamp(4.1rem,min(12.6vw,26.2vh),11.875rem) * ${scale / 100})`,
+                        }
+                  }
+                  className="font-display font-semibold uppercase text-[var(--accent-lime,#d4ff00)] text-[clamp(4.1rem,min(12.6vw,26.2vh),11.875rem)] leading-[0.9em] tracking-[-0.07em]"
+                >
+                  {line1 && <span className="block">{line1}</span>}
+                  {line2 && <span className="block lg:pl-[10.9vw]">{line2}</span>}
+                </h1>
+              );
+            })()}
         </div>
 
-        {section.cta_label &&
-          section.cta_href &&
+        {section.cta_label?.trim() &&
+          section.cta_href?.trim() &&
           (() => {
             const rawHref = section.cta_href.trim();
             const normalizedHref = /^www\./i.test(rawHref)

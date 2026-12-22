@@ -341,6 +341,7 @@ export default function CrudPage<T extends { id?: number }>({
 
             <form
               onSubmit={handleSave}
+              noValidate
               className="p-6 overflow-y-auto space-y-4 flex-1"
             >
               {fields.map((f) => {
